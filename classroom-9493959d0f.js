@@ -1914,7 +1914,7 @@ function volume(o,G,t,m,draw){
    }
   }
  }
- for(let a of G.starts){if(a.t>t||a.f<lo||a.f>hi)continue;
+ for(let a of G.starts){if(a.t>t||a.f<lo||a.f>hi||t>=a.ends)continue;
  if(G.flow?.sample){towerPlume(a,t,o,puff);continue}
  let delta=t-a.t;for(let j=0;j<10;j++){
  let s=(t*1.536+j/10)%1;if(s*2.345>o.vv*delta)continue;
@@ -2034,13 +2034,13 @@ function overlay(canvas,back,frame,m,o,G,t,tex,q={}){
  dotOn(c,x-.326*fs,y,fs*.185,known?hue:'#b8c5c8')
  }}
  for(let a of G.starts){
- if(a.spread&&a!==live.latestSpread)continue;
+ if(t>=a.ends||a.spread&&a!==live.latestSpread)continue;
  if(live.latestSpread?.pile&&a!==live.latestSpread)continue;
  if(a.pile&&!floorGates(o,a.f)[stairFuels[a.s]])continue;
  if(o.cam==='specialview'&&(a.p[0]<5.8||a.p[0]>26.3))continue;
  if(a.f<m.opts.start||a.f>m.opts.end||t<a.t)continue;
  let [x,y]=project(a.p);if(x<0||x>w||y<0||y>h)continue;
- let fs=Math.min(ft*.94,sc*2.05),txt=a.spread?(a.f+1)+'F 延燒':G.flow?.roomHeat?.rooms.some(r=>r.source===a&&t>=r.flashAt)?'閃燃示意':a===G.starts[0]?'起火點':'第二起火點',side=x>w*.61?-1:1;
+ let fs=Math.min(ft*.94,sc*2.05),txt=a.spread?(a.f+1)+'F 延燒':G.flow?.roomHeat?.rooms.some(r=>r.source===a&&t>=r.flashAt)?'閃燃示意':t>=a.smokeAt?'達標引燃':a===G.starts[0]?'起火點':'第二起火點',side=x>w*.61?-1:1;
  if(live.latestSpread&&a===G.starts[0])side=-1;
  if(a.s==='classroom')side=-1;
  if(a.s==='outdoor'&&o.cam==='balcony'){side=1;txt=(a.f+1)+'F 起火點'}
@@ -2109,7 +2109,8 @@ function towerFlameClip(g,f,a){
  g.clip();
  return {...f,eye:null}
 }
-// Show a hot ceiling layer, then near-simultaneous ignition at furnishing
+// Show whole-room fire from either cue without inferring window flame
+// or a thermal flashover from the smoke threshold. Clip flames at furnishing
 // height. The section clip and the 3D depth buffer keep fire in its room.
 function towerFlashDraw(g,f,m,o,G,t){
  for(const room of G.flow?.roomHeat?.rooms||[]){
@@ -2117,15 +2118,16 @@ function towerFlashDraw(g,f,m,o,G,t){
   if(source.f<(m.opts.start??0)||source.f>(m.opts.end??15)||t<source.t)continue;
   if(o.cam==='specialview'&&source.s!=='classroom')continue;
   const state=room.thermalAt(t);
-  const hot=state.flashed?1:clamp((state.upperC-420)/180,0,1);
+  const involved=state.smokeInvolved||state.flashed;
+  const hot=involved?1:clamp((state.upperC-420)/180,0,1);
   const size=clamp((atSample(room.power,t-source.t)-1500)/3500,0,1);
   if(!hot&&!size)continue;
-  const age=t-flashAt,w=a.r-a.l,n=Math.ceil(w/1.2);
+  const age=t-Math.min(flashAt,room.smokeAt),w=a.r-a.l,n=Math.ceil(w/1.2);
   const tx=source.p[0],z=a.z;
   g.save();const pane=towerFlameClip(g,f,a);
   // Footprint of the local fire grows with prescribed heat release, even
   // if ventilation keeps the upper layer below the flashover indicator.
-  if(size>0&&!state.flashed)for(let dir of [-1,1])for(let j=1;j<=3;j++){
+  if(size>0&&!involved)for(let dir of [-1,1])for(let j=1;j<=3;j++){
    const extent=clamp(3.6*size-j+.75,0,1);
    if(!extent)continue;
    const x=tx+dir*j*.49;
@@ -2142,7 +2144,7 @@ function towerFlashDraw(g,f,m,o,G,t){
   glow.addColorStop(.58,'rgba(246,73,8,'+hot*.39+')');
   glow.addColorStop(1,'rgba(246,73,8,0)');
   g.fillStyle=glow;g.fillRect(-rad,-rad,2*rad,2*rad);g.restore();
-  if(state.flashed)for(let k=0;k<n;k++){
+  if(involved)for(let k=0;k<n;k++){
    const x=a.l+(k+.5)*w/n,dist=Math.abs(x-tx)/(w*.5);
    const swell=.88+.12*Math.sin(k*5.3+t*4.12);
    const end=clamp((age+.24-.38*dist+.04*Math.sin(k*2.45))/.72,0,1);
@@ -2727,7 +2729,7 @@ function towerStroke(canvas,back,f,m,o,G,t,tex,q){
   const [x,y]=p([a.pile?stairPiles[a.s][0]:a.p[0],0,a.f*3.6+1]);
   if(x>0&&x<w){
    const fs=Math.min(ft*.82,sc*1.91);
-   const label=smoke?'放煙':a.pile?'紙箱起火':a.spread?(a.f+1)+'F 延燒':G.flow?.roomHeat?.rooms.some(r=>r.source===a&&t>=r.flashAt)?'閃燃示意':'起火點';
+   const label=smoke?'放煙':a.pile?'紙箱起火':a.spread?(a.f+1)+'F 延燒':G.flow?.roomHeat?.rooms.some(r=>r.source===a&&t>=r.flashAt)?'閃燃示意':t>=a.smokeAt?'達標引燃':'起火點';
    printOn(g,label,x,y-(a.f<15?1.94:-1.52)*fs,fs,smoke?pencil:burnt,'center',760,sc*5.31)
   }
  }
@@ -3193,6 +3195,7 @@ function paint(quick){
  if(hoveredGate&&panes[0]?.frame&&!panes.some(p=>p.frame?.gateHits?.includes(hoveredGate)))dropGate();
  let stats=paintPane(0,$('cv'),quick);if(duo)paintPane(1,$('cvB'),quick);if(!stats)return;if(hasVent(opt))updateVent();if(opt.section){sectionFeedback(stats);return}if(inStudio()){frameFeedback(stats);layerReading(stats);return}
  syncLandingControl();
+ syncSmokeLimits();
  if(comparingLandings()){
   show('heatTower',false);
   for(let i=0;i<2;i++){
@@ -3204,6 +3207,9 @@ function paint(quick){
    const height=sm&&sm.c>.001?(sm.h<.015?'室內煙層近地面':'室內煙層離地 '+sm.h.toFixed(2)+' m'):'尚未蓄煙';
    const stair=p.G.node(k,f).bin,passed=opt.time>=stair.t;
    const status=on?(on.f+1)+'F 紙箱起火':has?'堆放紙箱':passed&&p.G.flow.sample(stair,opt.time).vol>.001?'淨空，只有煙':'平台淨空';
+   const liveId=i?'smokeNowB':'smokeNowA';
+   const local=p.G.flow.sample(stair,opt.time).index;
+   if(!$(liveId).hidden)put(liveId,(sm?'室內 '+sm.index.toFixed(1)+'%　':'')+'平台 '+local.toFixed(1)+'%'+(has?(on?' · 紙箱起火':' · 有雜物'):' · 淨空'));
    const el=$(i?'capB':'capA'),text=(f+1)+'F 梯門'+(open?'開啟':'關閉')+'　'+(opt.closureLesson&&room?height:status);
    if(el.textContent!==text)el.textContent=text;
    el.style.color=opt.closureLesson?(open?'#a63e0a':'#006c69'):on?'#a63e0a':has?'#834f0c':'#006c69'
@@ -3245,7 +3251,9 @@ function play(v){if(v&&displayOnly())return;running=v;last=0;put('play',v?'暫�
 function atTime(t){play(false);opt.time=clamp(t,0,horizon());refreshPlayhead();request()}
 function navigate(i){if(!isBoat()&&!inStudio()){if(i===ix())loadScenario(startSchool());else atTime(opt.time+Math.sign(i-ix()));return}if(inStudio()){nextTopic(i);return}let ship=isBoat();let n=ship?boats.length:cases.length;
  i=(i+n)%n;loadScenario(ship?newBoat(i):initial(i))}
-function loadScenario(s){play(false);picking=false;opt={...s};duo=!!s.landingPair;cs=emptyCamera();$('extras').open=false;$('side').scrollTop=0;rebuild(true)}
+function loadScenario(s){play(false);picking=false;opt={...s};
+ if(liveBuilding(opt)&&!inStudio())opt.smokeLimit??=80;
+ duo=!!s.landingPair;cs=emptyCamera();$('extras').open=false;$('side').scrollTop=0;rebuild(true)}
 function tab(which){
  const curr=currentTab();if(onlyPenetrations||which===curr)return;
  memo[curr]={s:opt,pair:duo,cam:cs,stack:gateStack,msg:gateMessage,guide:lessonContext(),detailBack,preferredLine};
@@ -3304,7 +3312,7 @@ function refreshTitle(){updateModes();syncOrbit();syncDoorLegend();if(inStudio()
  put('gateHelp',demo?'點圖上的構件或標字，觀察開口處的構造變化。':opt.scope==='all'?'同名開口套用於各層，從切換的時刻開始生效。':'未選樓層的出入口與牆面按完整分隔。外牆層間縫仍套用各層。');
  put('setTitle',demo?'切換構造狀態':'切換開口與通道');
  if(demo||opt.cam==='roof'){put('live',demo?'構造展示':'屋頂設備展示');put('wetResult',demo?'牆面的四處開口可分別操作。':'切回樓層剖面可播放煙流。');put('feedback',demo?'點選門、窗、管線與風管，觀察區劃牆上的四處開口。':'屋頂展示水箱、機房及空調設備。')}
- html('caution','<strong>教學示意</strong>　起火居室上層煙氣估溫達 600°C 且持續 3 秒即示範閃燃。時間為教學假設，未推算門扇失效或避難時限。');
+ html('caution','<strong>教學示意</strong>　濃煙引燃採自訂指數。閃燃另以上層煙氣估溫達 600°C 且持續 3 秒標示。兩者都不能用來判定避難時限。');
  $('floor').value=opt.f;$('source').value=opt.src;$('horizontal').value=opt.vh;$('vertical').value=opt.vv;$('rate').value=String(opt.rate);
  put('event2',opt.secondary?sl(opt.secondary.time)+' 秒　'+(opt.secondary.f+1)+'F '+rnames[opt.secondary.src]:'未加入其他火源');$('remove').disabled=!opt.secondary;
  }
@@ -3330,6 +3338,52 @@ function ratesChanged(){
  for(let p of panes){p.o.vh=opt.vh;p.o.vv=opt.vv;p.G=smokeModel(p.o);p.drawn='';p.picture=null}
  panes.inputs=sceneInputs(opt);values();listActions();request()
 }
+// Both panes share one teaching rule. Commit changes at the playhead,
+// leaving the door, exhaust and previous ignition histories in place.
+let limitPreview=false,limitShown=null;
+function previewSmokeLimit(value){
+ const a=value?'居室 '+value+'%':'關閉',b=value?'雜物 '+clutterLimit(value)+'%':'沿用受熱條件';
+ put('roomThreshold',a);put('pileThreshold',b);
+ put('pileReduction',value?'堆放雜物時降低 60%':'紙箱持續受煙熱 30 秒');
+ $('smokeLimit').setAttribute('aria-valuetext',a+'，'+b)
+}
+function syncSmokeLimits(force=false){
+ const available=liveBuilding(opt)&&!inStudio();
+ const value=available?towerLimitAt(opt,opt.time):null;
+ if(available&&value&&!comparingLandings()&&panes[0]?.G?.flow?.sample){
+  const G=panes[0].G,f=opt.f,k=nearbyLanding(opt),room=G.node(opt.src,f)?.bin,has=floorGates(opt,f)[stairFuels[k]];
+  const roomLevel=room?.room?'室內 '+G.flow.sample(room,opt.time).index.toFixed(1)+'%':'';
+  const landing=G.node(k,f)?.bin;
+  const stairLevel=landing&&(has||opt.src===k)?'平台 '+G.flow.sample(landing,opt.time).index.toFixed(1)+'%':'';
+  const levels=[roomLevel,stairLevel].filter(Boolean).join('　');
+  show('limitMeter',!!levels);
+  if(levels)put('limitMeter',(f+1)+'F 即時指數　'+levels)
+ }else show('limitMeter',false);
+ if(!force&&limitShown===value)return;
+ limitShown=value;
+ show('limitPanel',available);show('stairRule',available);
+ for(const id of ['smokeNowA','smokeNowB'])show(id,available&&!!value&&comparingLandings());
+ if(!available){limitPreview=false;return}
+ if(!limitPreview){$('smokeLimit').value=String(value);previewSmokeLimit(value)}
+ put('stairRule',value?'示意引燃　居室 '+value+'% · 雜物 '+clutterLimit(value)+'%':'濃煙引燃已關閉')
+}
+tap('stairRule',()=>{panel(true);$('smokeLimit').focus?.({preventScroll:true})});
+$('smokeLimit').oninput=e=>{limitPreview=+e.target.value!==towerLimitAt(opt,opt.time);previewSmokeLimit(+e.target.value)};
+$('smokeLimit').onpointercancel=$('smokeLimit').onblur=()=>{if(limitPreview){limitPreview=false;syncSmokeLimits(true)}};
+on('smokeLimit',e=>{
+ limitPreview=false;
+ const value=+e.target.value,t=opt.time;
+ if(!liveBuilding(opt)||inStudio()||!Number.isInteger(value)||value<0||value>100||value===towerLimitAt(opt,t)){
+  syncSmokeLimits(true);return
+ }
+ const log=(opt.limitLog||[]).filter(row=>row[0]<t-1e-9);
+ if(log.length>=4096){syncSmokeLimits(true);return}
+ recordTap();
+ if(!t)opt.smokeLimit=value;
+ else if((log.at(-1)?.[1]??opt.smokeLimit??0)!==value)log.push([t,value]);
+ opt.limitLog=log;
+ gateCommit(value?'濃煙門檻 '+value+'% · 雜物 '+clutterLimit(value)+'%':'已關閉濃煙引燃')
+});
 function rebuild(full,keepFlow=false){
  if(liningPair()){duo=true;opt.proof='a';delete opt.alt;delete opt.flashAt;delete opt.rightFlashAt}
  play(false);if(!duo||!hasVent(opt))opt.fanCompare=false;if(!duo||opt.real||opt.fanCompare)delete opt.alt;if(!opt.fanCompare)delete opt.refFan;// Keep the control diagram independent when the playhead crosses a change on the left.
@@ -3339,9 +3393,7 @@ function rebuild(full,keepFlow=false){
  refreshTitle();if(full){refreshGate();$('floorB').value=opt.secondary?.f??Math.min(15,opt.f+1);$('sourceB').value=opt.secondary?.src??(opt.src==='lab'?'read':'lab')}else syncChecks();
  if(!isBoat()&&!opt.real)panes[0].holdTime=Math.ceil(opt.time||0);
  values();gateSync();demoUI();listActions();show('detailLink',false);sectionTitle();penTabs();layerPanel();
- const showRule=comparingLandings()||opt.cam==='stairs'||!inStudio()&&!isBoat()&&Object.values(stairFuels).some(k=>floorMask(opt,k));
- show('stairRule',showRule);
- if(showRule)put('stairRule','教學設定 · 煙量達門檻且紙箱受熱 '+towerPileSeconds+' 秒引燃');
+ syncSmokeLimits(true);
  request()
 }
 function flip(){
@@ -4041,7 +4093,7 @@ function playPart(a,force,index=0){
  }
  if(a.role==='stairFuel'&&!open&&pileBurning(a,index)){
   // Removing already burning fuel begins a fresh trial. Door clicks never erase the past.
-  opt.time=0;clearActions(opt);gateCommit('已重設並淨空 · '+a.name,true);return
+  clearActions(opt);opt.time=0;gateCommit('已重設並淨空 · '+a.name,true);return
  }
  const name=a.name;
  const words=actionWords[a.role]||actionWords.door;
@@ -4157,7 +4209,7 @@ function unitStair(){return ['special','outdoor','safe','open'][opt.unit]}
 function stairAction(key){return stairState(key,opt)}
 function singleAction(k,i){return gateUnit(opt,k,i)}
 let gateStack=[],gateMessage='',gateOwner=null,gateSignature='',hoveredGate=null;
-const gateFingerprint=()=>JSON.stringify([opt.unit,opt.mask,opt.pipeFloor,opt.upperWindow,opt.extraLandings,opt.heat,opt.wetSource,opt.bits,opt.valves,opt.scope,opt.f,opt.targetFloor,opt.defects,opt.gateRows,opt.alt,opt.ventLog,opt.refFan]);
+const gateFingerprint=()=>JSON.stringify([opt.unit,opt.mask,opt.pipeFloor,opt.upperWindow,opt.extraLandings,opt.heat,opt.wetSource,opt.bits,opt.valves,opt.scope,opt.f,opt.targetFloor,opt.defects,opt.gateRows,opt.alt,opt.ventLog,opt.refFan,opt.smokeLimit,opt.limitLog]);
 function gateHint(){return hintFor()}
 function gateLabel(t='',active=false){
  let el=$('gateInfo');$('gateBar').setAttribute('data-alert',t&&t.includes('上限')?'yes':'no');el.textContent=t||gateMessage||gateHint();el.className=active||!t&&gateMessage?'active':''
@@ -4507,6 +4559,7 @@ function validateSteps(d,s,expect){
  useCode(d,lastAt(d.steps,d.time)[1])
 }
 function clearActions(o){
+ if(o.limitLog){o.smokeLimit=towerLimitAt(o,o.time);delete o.limitLog}
  delete o.steps;delete o.flashAt;delete o.rightFlashAt;delete o.ventLog;delete o.refFan;
  if(o.alt){o.alt={...o.alt};delete o.alt.steps;delete o.alt.ventLog}
 }
@@ -4559,6 +4612,9 @@ function timeMarks(){
   }
   for(let [t,on]of p.o.ventLog||[])a.push([t,prefix+'進排風'+(on?'啟動':'停止')])
  }
+ if(liveBuilding(opt)&&!inStudio())for(const [t,value] of opt.limitLog||[]){
+  if(t>0)a.push([t,value?'濃煙引燃　居室 '+value+'% · 雜物 '+clutterLimit(value)+'%':'已關閉濃煙引燃'])
+ }
  return a.sort((a,b)=>a[0]-b[0])
 }
 let actionTicks=[],stepText='';
@@ -4566,7 +4622,11 @@ function listActions(){
  actionTicks=timeMarks();stepText='';
  const end=horizon(),on=actionTicks.length>0,guide=lessonContext();
  const marks=panes.map(p=>p.G?.flow?.flashAt).filter(t=>Number.isFinite(t)&&t<=end);
- const ignitions=panes.flatMap(p=>p.G?.flow?.roomHeat?.spread||[]).filter(s=>s.t<=end);
+ const ignitions=panes.flatMap(p=>{
+  const h=p.G?.flow?.roomHeat;
+  if(!h)return [];
+  return [...h.spread,...h.smokeEvents.filter(e=>e.t!==e.source.t)]
+ }).filter(s=>s.t<=end);
  show('eventTicks',on||!!guide||marks.length||ignitions.length);show('historyTray',on);
  html('eventTicks',ignitions.map(s=>'<i class="spread" style="left:'+(100*s.t/end).toFixed(3)+'%"></i>').join('')+marks.map(t=>'<i class="auto" style="left:'+(100*t/end).toFixed(3)+'%"></i>').join('')+(guide?guide.stops.map(([t])=>'<i class="stop" style="left:'+Math.min(100,100*t/end).toFixed(3)+'%"></i>').join(''):'')+actionTicks.map(([t])=>'<i style="left:'+Math.min(100,100*t/end).toFixed(3)+'%"></i>').join(''));
  html('historyLog',actionTicks.map(([t,label])=>'<button data-when="'+t+'"><b>'+stepStamp(t)+'</b> '+label+'</button>').join(''));
@@ -4601,6 +4661,17 @@ function cellLoad(a,t){return t<a.t?0:atSample(a.col,t)}
 // functions for the small sections and the linked building. SI units.
 // Lower air is an ambient reservoir. No pressure or oxygen balance is solved.
 const gasRho=1.204,gasCp=1.005,gasT=293.15,gasK=8700;
+// A teacher-controlled relative smoke index, NOT a flammability limit.
+// Normalize soot to the room volume or one metre of the ascending core
+// at a landing. A roof landing is a reservoir. Use tenths for the slider,
+// comparison labels and solver alike to avoid rounding a near miss into a hit.
+function towerSmokeIndex(a,soot){
+ if(!(soot>0))return 0;
+ const ref=a.shaft&&a.level<N-1?a.flowArea*1:a.V;
+ return Math.round(-1000*Math.expm1(-gasK*soot/ref))/10
+}
+function towerLimitAt(o,t){return lastAt(o.limitLog,t)?.[1]??o.smokeLimit??0}
+function clutterLimit(value){return value*4/10}
 const gasVolume=(m,E)=>(m+E/(gasCp*gasT))/gasRho;
 function coolGas(a,dt){
  a.E*=Math.exp(-dt/65);
@@ -4882,7 +4953,7 @@ function towerBin(a){
 function transit(o,network){
  if(network.unit)return upperLayers(o,network);
  const {bins,links,origins,vent,frames,node}=network,dt=1/smokeHz,ops=o.ventLog||[],auto=o.ventBase!=='off';
- const lastChange=Math.max(frames.at(-1)[0],ops.at(-1)?.[0]||0,o.secondary?.time||0);
+ const lastChange=Math.max(frames.at(-1)[0],ops.at(-1)?.[0]||0,o.secondary?.time||0,o.limitLog?.at(-1)?.[0]||0);
  const tail=Math.max(125,Math.ceil(72/o.vh+56/o.vv));
  // Reserve time for delayed arrival via an exhausted lobby and for
  // successive landing fires. A late change can start a new chain.
@@ -4914,7 +4985,7 @@ function transit(o,network){
  }
  // Fire origin and flashover are tracked separately for each furnished room.
  // A room already affected by smoke keeps that inventory when it ignites.
- const heat={rooms:[],piles:[],spread:[],flashAt:Infinity,at:heatAt},radiation=[];
+ const heat={rooms:[],piles:[],spread:[],smokeEvents:[],flashAt:Infinity,at:heatAt},radiation=[];
  const burning=new Set(),fires=[],pending=origins.slice().sort((a,b)=>a.t-b.t);
  function startFire(s){
   const a=s.a.bin;
@@ -4924,6 +4995,7 @@ function transit(o,network){
    if(later>=0)origins.splice(later,1);
    origins.push(s)
   }
+  if(a.fire?.smokeOnly)a.fire.ends=s.t;
   a.fire=s;fires.push(s);burning.add(s.a);
   if(!a.room)return;
   s.time=s.t+(a.H-(s.p[2]-a.geo.z))/o.vv;
@@ -4932,7 +5004,7 @@ function transit(o,network){
    const open=!!flags[win.id];
    if(windowHistory.at(-1)?.[1]!==open)windowHistory.push([t,open])
   }
-  const room={source:s,speed:o.vv,geo:a.geo,flashAt:Infinity,hotSince:Infinity,hot:series(),power:series(),
+  const room={source:s,speed:o.vv,geo:a.geo,flashAt:Infinity,smokeAt:Infinity,hotSince:Infinity,hot:series(),power:series(),
    layerAt:t=>sample(a,t),
    windowAge(t){
     const w=lastAt(windowHistory,t);
@@ -4941,10 +5013,28 @@ function transit(o,network){
    thermalAt(t){
     const flashed=t>=this.flashAt;
     return {upperC:flashed?null:20+sample(a,t).dT,hotFor:flashed?3:atSample(this.hot,t),
-     flashed,flashAt:this.flashAt,flashEligible:t>=s.t,flashLimit:3,thresholdC:600,fireFloor:s.f+1}
+     smokeInvolved:t>=this.smokeAt,smokeAt:this.smokeAt,flashed,flashAt:this.flashAt,flashEligible:t>=s.t,flashLimit:3,thresholdC:600,fireFloor:s.f+1}
    }};
   a.roomFire=room;heat.rooms.push(room);
   towerExposure(room,node,frames,radiation,burning)
+ }
+ // A threshold event is a separate teaching cue. Never set flashAt from
+ // smoke. In an already burning room it expands the existing source once.
+ function checkFurnishings(a,t,limit){
+  if(!a.room||!limit||a.roomFire?.smokeAt<=t||a.roomFire?.flashAt<=t)return;
+  const score=towerSmokeIndex(a,a.S);
+  if(score<limit)return;
+  let room=a.roomFire;
+  if(!room){
+   const n=node(a.k,a.level);
+   const fire={a:n,s:a.k,f:a.level,t,p:[n.p[0],n.p[1],a.geo.z+.515],
+    spread:'濃煙達標示意',from:a.via?(a.via.right===a?a.via.left.id:a.via.right.id):null};
+   startFire(fire);heat.spread.push(fire);room=a.roomFire
+  }
+  if(!room||t<room.source.t)return;
+  const source=room.source;
+  source.smokeAt=room.smokeAt=t;
+  heat.smokeEvents.push({t,source,score,limit})
  }
  const checkPiles=towerPileStepper(o,network,heat,startFire);
  function heatAt(t){
@@ -4972,7 +5062,7 @@ function transit(o,network){
  }
  function sample(a,t){
   const ok=t>=a.t,c=ok?cellLoad(a,t):0,soot=ok?atSample(a.soot,t):0,vol=c*a.V;
-  return {c,vol,h:a.H*(1-c),soot,dT:ok?atSample(a.thermal,t):0,
+  return {c,vol,h:a.H*(1-c),soot,index:towerSmokeIndex(a,soot),dT:ok?atSample(a.thermal,t):0,
    opacity:vol>1e-7?-Math.expm1(-gasK*soot/vol):0}
  }
  // All sinks and transfers withdraw the same fraction of each inventory.
@@ -5053,7 +5143,9 @@ function transit(o,network){
   for(const s of fires)if(t+1e-9>=s.time)activate(s.a.bin,t,s.a.p,null);
   held=0;
   for(const a of cells){snapshot(a,i);held+=a.S}
-  if(checkPiles)checkPiles(i,frames[fi]);
+  const limit=towerLimitAt(o,t);
+  if(limit)for(const a of cells)checkFurnishings(a,t,limit);
+  if(checkPiles)checkPiles(i,frames[fi],limit);
   madeLog[i]=made;heldLog[i]=held;movingLog[i]=Math.max(0,moving);
   outsideLog[i]=outside;overflowLog[i]=overflow;ventLog[i]=removed;ventVolume[i]=pumped;
   if(i===max-1)break;
@@ -5231,7 +5323,13 @@ function lightTowerPile(o,source){
 // continue after the door closes. It cannot flash over an entire stair.
 function towerFirePower(s,t){
  if(t<s.t)return 0;
- return s.pile?towerPilePower(s,t):s.smokeOnly?0:Math.min(5000,1055*((t-s.t)/75)**2)
+ if(s.pile)return towerPilePower(s,t);
+ if(s.smokeOnly)return 0;
+ const base=Math.min(5000,1055*((t-s.t)/75)**2);
+ if(!(t>=s.smokeAt))return base;
+ // Widespread burning starts immediately. Ramp the existing burner to the
+ // same cap to avoid an instantaneous jump in smoke inventory or heat.
+ return base+(5000-base)*Math.min(1,(t-s.smokeAt)/15)
 }
 function towerPilePower(source,t){
  return t<source.t?0:60+540*Math.min(1,(t-source.t)/45)**2
@@ -5271,24 +5369,33 @@ function towerPileStepper(o,network,heat,addSource){
   }
  }
  if(!sites.length)return null;
- return (i,frame)=>{
+ return (i,frame,limit)=>{
   const t=i/smokeHz,c=frame[4];
   for(const site of sites){
    if(site.fire)continue;
    const {a,manual,room,bit,below,door,outer,fuelKey}=site;
    let source=manual;
    if(!manual||t+1e-9<manual.t){
-    const sameFloor=room.fire&&!room.fire.smokeOnly&&room.fire.t<=t+1e-9&&(c[door]&bit)&&(outer<0||(c[outer]&bit));
-    // Only the directly adjoining lower landing can transfer heat upward.
-    // The next floor starts its own full interval when this one ignites.
-    const from=sameFloor?room.fire:below?.fire;
-    if(!from||!(c[fuelKey]&bit)||!a.bin.smoky){
+    if(limit){
      site.first=-1;
-     continue
+     if(!(c[fuelKey]&bit))continue;
+     const score=towerSmokeIndex(a.bin,a.bin.S),target=clutterLimit(limit);
+     if(score<target)continue;
+     source=lightTowerPile(o,{a,s:a.k,f:a.i,t,spread:a.label+'紙箱（濃煙達標示意）',smokeAt:t});
+     heat.smokeEvents.push({t,source,score,limit:target})
+    }else{
+     const sameFloor=room.fire&&!room.fire.smokeOnly&&room.fire.t<=t+1e-9&&(c[door]&bit)&&(outer<0||(c[outer]&bit));
+     // Only the directly adjoining lower landing can transfer heat upward.
+     // The next floor starts its own full interval when this one ignites.
+     const from=sameFloor?room.fire:below?.fire;
+     if(!from||!(c[fuelKey]&bit)||!a.bin.smoky){
+      site.first=-1;
+      continue
+     }
+     if(site.first<0)site.first=i;
+     if(i-site.first<towerPileSeconds*smokeHz)continue;
+     source=lightTowerPile(o,{a,s:a.k,f:a.i,t,spread:a.label+'紙箱',from:from.a.id});
     }
-    if(site.first<0)site.first=i;
-    if(i-site.first<towerPileSeconds*smokeHz)continue;
-    source=lightTowerPile(o,{a,s:a.k,f:a.i,t,spread:a.label+'紙箱',from:from.a.id});
     heat.spread.push(source);
     addSource(source)
    }
@@ -6058,7 +6165,7 @@ function startDemo(key){
  play(false);picking=false;panel(false);detailBack=null;cs=emptyCamera();
  opt=i===-1?initial(0):i>14?sectionLesson(i):newTheme(i);
  duo=['pair','ring','duct','lining'].includes(key);
- if(i===-1){opt.cam='main';opt.rate=4}
+ if(i===-1){opt.cam='main';opt.rate=4;opt.smokeLimit=80}
  opt.line=true;opt.time=stops[0][0];opt.labels=true;
  if(i===0||i===7){
   opt.rate=i===7?4:2;
@@ -6123,7 +6230,7 @@ function snapshot(){
  can.toBlob(x=>download(x,(isBoat()?'船舶分艙':'建築煙流')+'_'+(inStudio()?chapters[opt.unit][1]:isBoat()?boats[ix()][0]:cases[ix()][0])+'.png'));request()
 }
 function config(){
- dialog('備課與匯出','<h3>目前的教學情境</h3><p>將起火點、時間、開口狀態、速度、第二火源和視角存成一份設定。下次在本教材讀入，就能回到這個畫面。</p><div class="flow"><button class="major" id="outJSON">儲存情境</button><button id="inJSON">讀入情境</button></div><h3>簡報素材</h3><div class="flow"><button id="outPNG">儲存目前畫面 PNG</button><button id="outGLB">匯出 3D 模型 GLB</button></div><p>PNG 含標題、秒數與圖解。GLB 匯出目前左側剖面的幾何物件，包括門扇與設備。煙流、文字與互動功能請使用 HTML。</p><p id="ioNote" role="status"></p>');
+ dialog('備課與匯出','<h3>目前的教學情境</h3><p>將起火點、時間、開口狀態、速度、濃煙引燃門檻、第二火源和視角存成一份設定。下次在本教材讀入，就能回到這個畫面。</p><div class="flow"><button class="major" id="outJSON">儲存情境</button><button id="inJSON">讀入情境</button></div><h3>簡報素材</h3><div class="flow"><button id="outPNG">儲存目前畫面 PNG</button><button id="outGLB">匯出 3D 模型 GLB</button></div><p>PNG 含標題、秒數與圖解。GLB 匯出目前左側剖面的幾何物件，包括門扇與設備。煙流、文字與互動功能請使用 HTML。</p><p id="ioNote" role="status"></p>');
  if(opt.section)show('outGLB',false);
  tap('outJSON',()=>download(new Blob([JSON.stringify({version:4,model:opt,duo,cs},null,1)],{type:'application/json'}),'防火區劃_'+(inStudio()?chapters[opt.unit][1]:isBoat()?boats[ix()][0]:cases[ix()][0])+'.json'));
  tap('inJSON',()=>$('reader').click());tap('outPNG',()=>{$('modal').close();snapshot()});
@@ -6203,6 +6310,19 @@ function validated(c){
  }
  const num=(n,l,h)=>{expect(Number.isFinite(n)&&n>=l&&n<=h);return n};
  o.vh=num(s.vh,.1,2);o.vv=num(s.vv,.1,6);o.time=num(s.time,0,10000);o.rate=num(s.rate,.1,48);o.line=!!s.line&&['main','elev'].includes(s.cam);
+ if(!ship){
+  // Preserve the original heat-only behaviour for saved pre-slider lessons.
+  expect(s.smokeLimit===undefined||int(s.smokeLimit,100));o.smokeLimit=s.smokeLimit??0;
+  if(s.limitLog!==undefined){
+   expect(Array.isArray(s.limitLog)&&s.limitLog.length<=4096);
+   let prev=-1;
+   o.limitLog=s.limitLog.map(e=>{
+    expect(Array.isArray(e)&&e.length===2&&int(e[1],100));
+    const when=num(e[0],0,10000);expect(when>prev);prev=when;
+    return [when,e[1]]
+   })
+  }
+ }
  o.labels=!!s.labels;o.smoke=s.smoke!==false;
  if(s.secondary){let v=s.secondary;expect(sources.includes(v.src)&&int(v.f,15));o.secondary={f:v.f,src:v.src,time:num(v.time,0,10000)}}
  let a=c.cs||emptyCamera(),b=emptyCamera();b.scale=num(a.scale,.5,5.55);b.panX=num(a.panX,-100,100);b.panY=num(a.panY,-100,100);
@@ -6345,16 +6465,18 @@ function showThermal(id,st,p,tower=false){
  const flow=p.G.flow,threshold=flow?.thresholdC||600;
  const at=st.flashAt??p.G.flow?.flashAt;
  const spread=tower&&st.latestSpread;
- const reading=spread?(spread.f+1)+'F '+rnames[spread.s]+(spread.pile?'紙箱起火':'延燒'):st.flashed?(tower?(st.fireFloor||opt.f+1)+'F ':'')+'閃燃示意 · '+sl(at)+' 秒':name+' '+(temp<threshold?Math.min(threshold-1,Math.round(temp)):Math.floor(temp))+'°C';
+ const reading=spread?(spread.f+1)+'F '+rnames[spread.s]+(spread.pile?'紙箱起火':'延燒'):st.flashed?(tower?(st.fireFloor||opt.f+1)+'F ':'')+'閃燃示意 · '+sl(at)+' 秒':st.smokeInvolved?st.fireFloor+'F 達標引燃 · '+Math.round(temp)+'°C':name+' '+(temp<threshold?Math.min(threshold-1,Math.round(temp)):Math.floor(temp))+'°C';
  if(n.textContent!==reading)n.textContent=reading;
- n.className='thermo'+(spread||st.flashed?' flash':temp>=threshold-90?' hot':'');
- n.style.setProperty?.('--warm',spread||st.flashed?'100%':Math.round(clamp((temp-20)/(threshold-20),0,1)*100)+'%');
+ n.className='thermo'+(spread||st.flashed||st.smokeInvolved?' flash':temp>=threshold-90?' hot':'');
+ n.style.setProperty?.('--warm',spread||st.flashed||st.smokeInvolved?'100%':Math.round(clamp((temp-20)/(threshold-20),0,1)*100)+'%');
 }
 function heatNotes(){
  return '<h3>閃燃的示範條件</h3><p>起火居室累積熱量後，高溫煙層與受熱表面向室內輻射熱，使多處可燃物接近同時起火。單憑煙的多少，無法判斷是否閃燃。</p>'+
- '<p>全棟及一般主題剖面借用上層煙氣約 600°C 作為指標，連續 3 秒才切換成閃燃畫面。3 秒是本教材為濾掉短暫高溫所設的條件。時間軸上的秒數來自本次設定，不能據此判斷可用避難時間。僅有煙通過的梯間、井道與戶外平台不觸發。</p>'+
+ '<p>全棟及一般主題剖面借用上層煙氣約 600°C 作為指標，連續 3 秒才標為閃燃示意。3 秒是本教材為濾掉短暫高溫所設的條件。時間軸上的秒數來自本次設定，不能據此判斷可用避難時間。僅有煙通過的梯間、井道與戶外平台不觸發。</p>'+
  '<h3>16 層全棟</h3><p>起火居室採快速增長的示範火源，75 秒達 1,055 kW，繼續成長至 5,000 kW。各空間按尺寸計算上層煙氣、顯熱及碳煙，煙通過開口時一併帶走熱量。樓梯按設定速度向上傳煙，最上層可蓄煙。假設供氧充足，未計門扇燒損。</p>'+
- '<h3>樓梯平台的紙箱</h3><p>點平台可堆放或移除紙箱。淨空的梯間只傳煙。平台有紙箱時，須煙量達門檻且有持續熱源滿 '+towerPileSeconds+' 秒，才示範紙箱起火。熱源來自同層起火居室開啟的梯門（特別安全梯須兩道門同時開啟），或正下方同一座樓梯已起火的紙箱。每層獨立計時，任一條件中斷便重新計時。</p>'+
+ '<h3>濃煙引燃門檻</h3><p>這是全棟教學開關。相對指數由碳煙存量換算，居室與頂層以該區體積為基準，其他梯間取平台處一公尺高的流動煙柱。指數與煙層高度分開計算，不能用來預測引燃或人員可承受的濃度。</p>'+
+ '<p>有可燃物的居室達標即示範全面燃燒，火源在 15 秒內增至上限，既有火源不重複計算。平台堆放雜物時，門檻只取居室的 40%，達標立即引燃。調整只從當下生效。提高門檻或關閉此功能不會熄滅已點燃的火源。</p>'+
+ '<h3>樓梯平台的紙箱</h3><p>點平台可堆放或移除紙箱。淨空的梯間只傳煙。滑到最左側關閉濃煙引燃後，紙箱須同時有煙及持續熱源滿 '+towerPileSeconds+' 秒，才示範紙箱起火。熱源來自同層起火居室開啟的梯門（特別安全梯須兩道門同時開啟），或正下方同一座樓梯已起火的紙箱。每層獨立計時，任一條件中斷便重新計時。</p>'+
  '<p>在此模型中，關門即停止新煙穿門。已越過門口的煙仍可在梯間移動，已點燃的紙箱仍會產煙。點「重設並淨空」會保留目前門況，從零秒重新示範。紙箱火源假設在 45 秒內由 60 kW 增至 600 kW，未計燃料耗盡。煙量門檻、時間和功率皆屬教學設定，不能據此推算真實引燃時間。</p>'+
  '<h3>跨房與跨層延燒</h3><p>下列居室延燒另採受熱量計算，假設開口旁有可燃物。閱覽區與實作教室可經連通門或牆頂空隙互相受熱。陽臺側鄰戶可經上下層開啟的外窗或外牆層間縫傳熱。關閉通道後，未起火的可燃物逐漸冷卻，已引燃的火源會自行發展。其他通道只示範煙流。</p>'+
  '<p>教學假設採熱煙層的等效輻射熱通量，估算溫度最高取 600°C。連通門、牆頂空隙、上下層外窗及外牆縫的傳熱係數分別設為 0.58、0.44、0.47、0.43，取同一處最強的傳熱路徑。超過 10 kW/m² 的部分累積受熱量，按 55 秒時間常數衰減，達 125 kJ/m² 示範引燃。這些是情境設定，沒有對應特定材料的實測引燃條件，不能用來預測火災時間。</p>'+
@@ -6515,7 +6637,7 @@ function openEntry(key){
  if(room)switchTopic(room[0]);
  else if(boat)loadScenario(newBoat(boat[0]));
  else if(key==='clutter'||key==='clear'||key==='compare'||key==='closure'){
-  const s={...initial(7),f:3,cam:'stairs',line:false,scope:'fire',rate:key==='closure'?1:2,time:key==='closure'?90:108};
+  const s={...initial(7),f:3,cam:'stairs',line:false,scope:'fire',rate:key==='closure'?1:2,time:key==='closure'?90:103};
   const first=1<<s.f;
   setFloorMask(s,'safe',first);setFloorMask(s,'fuelSafe',key==='clear'?0:first|(first<<1)|(first<<2));
   if(key==='compare'||key==='closure'){

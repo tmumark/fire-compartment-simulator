@@ -193,7 +193,17 @@ figcaption{display:flex;align-items:center;justify-content:center;gap:.3em .95em
 #readBar .measure{gap:.55em;color:var(--sub);white-space:nowrap}
 .measure b{font-size:1.12em;color:var(--ink);min-width:4.45em}
 #readBar #sLevel{color:var(--teal)}
-#stairRule{color:var(--sub);font-weight:600;text-align:center}
+#stairRule{color:var(--teal);font-weight:650;text-align:center;font-size:.96em;padding:.31em .54em;border-color:#c7dbd9}
+#stairRule:after{content:" ›";font-weight:800}
+.smokeNow{flex-basis:100%;font-size:.9em;color:var(--sub);font-weight:580}
+#limitPanel{padding:.9em 0;border-top:1px solid var(--line)}
+#limitPanel .split{align-items:center}
+#limitPanel .split label{font-weight:760}
+#limitPanel output{font-weight:720;color:var(--teal)}
+#smokeLimit{display:block;margin:.45em 0;width:100%;height:1.5em}
+#limitPanel p{font-size:.92em;color:var(--sub);margin:.18em 0}
+#pileThreshold{color:#a03e14}
+#limitPanel #limitExplain{margin:.45em 0 0;font-size:.86em}
 #shortStatus{padding:.2em .36em;border:none;background:none;color:var(--ink)}
 #shortStatus:disabled{opacity:1}
 #shortStatus:enabled:hover{color:var(--teal);background:#eaf2f1}
@@ -434,8 +444,8 @@ body.projector #stage{padding-block:0}
 <button class="link" id="returnFloor" hidden>回到全棟</button><button id="gateUndo" title="復原上一次圖上操作（⌘ / Ctrl + Z）" disabled aria-label="復原操作"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5 3 11l6 6M4 11h10c4 0 7 2 7 7"/></svg></button>
 </div></div><div id="number">起火位置</div><div id="tools"><button id="detailLink" hidden>放大看膨脹封堵</button><button id="setPoint" title="選起火點（I）">選起火點</button><button id="inkTab" title="切換單線圖（V）">單線圖</button><button id="solidTab" title="切換立體圖（V）">立體圖</button><select id="camera" aria-label="觀察角度"></select><select id="pairKind" aria-label="單圖或情境對照"></select></div></div>
 <div id="gateBar" hidden><p id="gateInfo" role="status" aria-live="polite"></p></div>
-<div id="stage"><div id="area"><figure><figcaption><span hidden id="capA">目前設定</span><span id="heatA" class="thermo" hidden></span></figcaption><div class="box" id="box"><canvas id="cv" aria-label="預設拖曳平移，選旋轉後拖曳轉動模型。可用滾輪或雙指縮放。點選圖中元件或標示切換狀態。"></canvas><div hidden aria-hidden="true" id="gateFocus" class="selectionBox"></div></div></figure>
-<figure id="ref" hidden><figcaption><span id="capB">對照情境</span><span id="heatB" class="thermo" hidden></span></figcaption><div class="box"><canvas id="cvB" aria-label="同步對照模型，可直接點選部位"></canvas><div hidden aria-hidden="true" id="gateFocusB" class="selectionBox"></div></div></figure></div>
+<div id="stage"><div id="area"><figure><figcaption><span hidden id="capA">目前設定</span><span id="heatA" class="thermo" hidden></span><span class="smokeNow" id="smokeNowA" hidden></span></figcaption><div class="box" id="box"><canvas id="cv" aria-label="預設拖曳平移，選旋轉後拖曳轉動模型。可用滾輪或雙指縮放。點選圖中元件或標示切換狀態。"></canvas><div hidden aria-hidden="true" id="gateFocus" class="selectionBox"></div></div></figure>
+<figure id="ref" hidden><figcaption><span id="capB">對照情境</span><span id="heatB" class="thermo" hidden></span><span class="smokeNow" id="smokeNowB" hidden></span></figcaption><div class="box"><canvas id="cvB" aria-label="同步對照模型，可直接點選部位"></canvas><div hidden aria-hidden="true" id="gateFocusB" class="selectionBox"></div></div></figure></div>
 <div id="pickNotice" hidden>點選起火位置</div></div>
 <div id="pairRead" hidden><div id="readingA"></div><div id="readingB"></div></div>
 <div id="readBar"><div id="doorSet"><span id="doorLegend"><span class="doorOn">開啟</span><span class="doorOff">關閉</span></span>
@@ -450,7 +460,7 @@ body.projector #stage{padding-block:0}
  
  
 </div>
-<span id="stairRule" hidden></span><div id="resultStrip"><button type="button" id="heatTower" class="thermo" hidden></button><span id="heatRoom" class="thermo" hidden></span><div id="ventBar" hidden>
+<button type="button" id="stairRule" title="調整濃煙引燃門檻" hidden></button><div id="resultStrip"><button type="button" id="heatTower" class="thermo" hidden></button><span id="heatRoom" class="thermo" hidden></span><div id="ventBar" hidden>
 <button id="ventHelp" class="link" title="進排風原理、操作紀錄與教學假設">排煙室</button>
 <span id="ventRead"></span>
 <span class="ventMeter" title="點排煙室查看計算假設">積煙<span id="ventLoad"><span id="ventLevel"></span></span></span>
@@ -465,6 +475,13 @@ body.projector #stage{padding-block:0}
 <div id="drawerTop"><h2>模擬設定</h2><button id="dismissTools" class="link" aria-label="收起模擬設定">收起</button></div>
 <div class="flow utility"><button class="link" id="law">原理與法規</button><button class="link" id="guide">講師手冊</button><button class="link" id="save">備課與匯出</button><button class="link" id="fs">全螢幕</button></div>
 <div class="flow utility"><button hidden id="minus" aria-label="縮小" class="zoom">－</button><button hidden id="plus" aria-label="放大" class="zoom">＋</button><button hidden id="home">復位</button><button id="markers" aria-pressed="true">標示</button><button id="smoke" aria-pressed="true">煙流</button><button id="arrivalLabels" aria-pressed="false" hidden>逐層秒數</button></div>
+<section id="limitPanel" hidden>
+<div class="split"><label for="smokeLimit">濃煙引燃門檻</label><output for="smokeLimit" id="roomThreshold"></output></div>
+<input id="smokeLimit" type="range" min="0" max="100" step="1" value="80" aria-label="濃煙引燃門檻" aria-describedby="limitExplain">
+<div class="split"><span id="pileReduction">堆放雜物時降低 60%</span><output for="smokeLimit" id="pileThreshold"></output></div>
+<p id="limitMeter" hidden></p>
+<p id="limitExplain">教學用相對指數，達標即引燃。調整從當下生效，滑到最左側可關閉。淨空樓梯只傳煙。</p>
+</section>
 <details id="notes"><summary>說明與計算依據</summary>
 <h1 id="title">防火區劃</h1><p id="feedback"></p><p id="teachNote"></p><p id="lessonLine"></p><div class="extraMeasure"><div class="measure"><b id="sourceArea"></b><span id="boxSize"></span></div>
  </div><div class="extraMeasure"><div class="measure"><span id="sVolumeName">熱煙層體積</span><b id="sVolume"></b></div>
@@ -511,7 +528,7 @@ body.projector #stage{padding-block:0}
 </div><details id="rates"><summary>調整煙流速度</summary>
 <label>水平<input type="range" id="horizontal" min=".1" max="2" step=".05" value=".8"><output id="showH"></output></label><label>垂直<input type="range" id="vertical" min=".1" max="6" step=".1" value="3.6"><output id="showV"></output></label>
 <p class="hint">速度為教學假設。1 倍播放時，每過 1 秒，模型就推進 1 秒。</p><button id="defaultRate">還原本模式速度</button></details>
-<details id="ignition"><summary>手動示範第二起火點</summary><p class="hint">在目前時間插入另一處火源，演示延燒後的煙流。煙通過不會自動判定引燃。</p>
+<details id="ignition"><summary>手動示範第二起火點</summary><p class="hint">在目前時間插入另一處火源，演示延燒後的煙流。</p>
 <div class="row"><select id="floorB" aria-label="第二起火樓層"></select><select id="sourceB" aria-label="第二起火位置"></select></div>
 <div class="flow" style="margin-top:.55em"><button id="ignite">在此刻起火</button><button id="remove">移除</button></div><p id="event2" class="muted"></p></details>
 <button id="resetLesson" class="wide">還原本情境</button>
@@ -519,4 +536,4 @@ body.projector #stage{padding-block:0}
 </aside></div>
 <dialog id="modal"><div class="split closeRow"><h2 id="dialogTitle"></h2><button id="close">關閉</button></div><div id="dialogBody"></div></dialog><input type="file" id="reader" accept=".json,application/json" hidden>
 <noscript>這份教材需要用支援 JavaScript 的瀏覽器開啟。</noscript>
-<script src="classroom-c7ad6edf68.js"></script></body></html>
+<script src="classroom-9493959d0f.js"></script></body></html>
