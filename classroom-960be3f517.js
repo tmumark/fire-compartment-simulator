@@ -1844,7 +1844,7 @@ function overlay(canvas,back,frame,m,o,G,t,tex,q={}){
  let overview=['main','elev','exterior','shaft'].includes(o.cam),z=m.opts.start,base=o.cam==='shaft'?-18.41:-36.2;
  if(overview&&frame.label){
  let fs=Math.min(sc*1.685,w*.03);
- if(o.cam==='main'||o.cam==='elev'){
+ if(o.showArrivalTimes&&(o.cam==='main'||o.cam==='elev')){
  let xx=project([40.95,-1.85,.06])[0]+fs*1.54;
  if(w-xx>fs*6.47){
  let top=project([40.95,-1.9,56.5])[1],bot=project([40.95,-1.9,1.45])[1],r=fs*.154;
@@ -2197,7 +2197,7 @@ function plumeSprite(t,j){
 }
 function insetFire(g,f,p,age,factor,width=1,seed=0,lean=0){
  if(factor<=.018)return;let [x,y]=f.project(p),s=f.sc*factor,w=s*2.61*width,h=s*(2.741+.385*Math.sin(7.51*age+seed*4.133));
- g.save();if(f.eye)visibleFire(g,f,p,4.2);g.translate(x,y);if(lean)g.rotate(lean);if(seed<0){g.scale(1,-1);seed=-seed;g.globalAlpha=.787}let glow=g.createRadialGradient(0,-h*.29,.021,0,-h*.29,h*.666);
+ g.save();if(f.eye)visibleFire(g,f,p,4.2,f.eye.windowFire?Math.hypot(w*.5,h*1.02)+3:Infinity);g.translate(x,y);if(lean)g.rotate(lean);if(seed<0){g.scale(1,-1);seed=-seed;g.globalAlpha=.787}let glow=g.createRadialGradient(0,-h*.29,.021,0,-h*.29,h*.666);
  glow.addColorStop(0,'rgba(255,137,8,.68)');glow.addColorStop(.44,'rgba(254,89,7,.30)');glow.addColorStop(1,'rgba(241,74,9,0)');
  g.fillStyle=glow;g.fillRect(-h,-1.29*h,h*2,h*2);g.drawImage(plumeSprite(age,seed),-.5*w,-h,w,h*1.02);g.restore()
 }
@@ -2288,7 +2288,7 @@ function paintStudio(canvas,back,f,m,o,G,t,tex,args={}){
  g.restore()}
  }
  if(volumeMask)volumeMask.finish();
- if(f.eye)f.eye.lining=id==='lining';
+ if(f.eye){f.eye.lining=id==='lining';f.eye.windowFire=id==='outside'&&st.ceiling<=0}
  let at=id==='lining'?[src.p[0],src.p[1],src.p[2]+.28]:src.p;
  g.save();clipCell(g,f,room);
  if(id==='lining'&&o.proof==='a'&&G.flow?.extraPower){
@@ -2808,7 +2808,7 @@ function jumpSpecial(){
  rebuild(true,true);if(was)play(true)
 }
 
-const $=id=>document.getElementById(id),tap=(id,fn)=>$(id).onclick=fn, on=(id,fn)=>$(id).onchange=fn, show=(id,v)=>$(id).hidden=!v, put=(id,s)=>$(id).textContent=s, html=(id,s)=>$(id).innerHTML=s;
+const $=id=>document.getElementById(id),tap=(id,fn)=>$(id).onclick=fn, on=(id,fn)=>$(id).onchange=fn, show=(id,v)=>{const el=$(id);if(el.hidden!==!v)el.hidden=!v}, put=(id,s)=>{const el=$(id);if(el.textContent!==String(s))el.textContent=s}, html=(id,s)=>{const el=$(id);if(el.tagName==='SELECT'&&el.__choices===s)return;if(el.tagName==='SELECT')el.__choices=s;el.innerHTML=s};
 let picking=false,preferredLine=false;const inStudio=()=>opt.cam==='studio';
 const isBoat=()=>opt.variant==='ship',displayOnly=()=>isBoat()||['demo','roof'].includes(opt.cam),down=(id,v)=>$(id).setAttribute('aria-pressed',String(!!v));
 let opt=initial(),memo={},duo=false,cs=emptyCamera(),raf=0,running=false,last=0,fast=false,t0=0,panes=[],cache={},fog=new Image(),extraOpen=false;
@@ -2823,6 +2823,58 @@ const startSchool=()=>({...initial(8),defects:{...initial(8).defects,duct:true},
 function liningPair(o=opt){return o.cam==='studio'&&o.unit===14}
 const compareSettings=o=>{if(liningPair(o))return {...o,proof:'d',alt:undefined};if(fanPair()&&o===opt)return o.refFan?{...o,...o.refFan,refFan:undefined,fanCompare:false}:fanReference(o);if(duo&&o.alt&&!o.real)return pinRight(o);if(o.section)return {...o,mask:0,steps:undefined};if(o.cam==='studio')return {...opposite(o),steps:undefined};let clone={...o,steps:undefined};if(isBoat()){clone.valves=undefined;clone.bits=marineMask(o)?0:boats[o.topic][2]||15;clone.dry=false}
  else{clone.gateRows=undefined;clone.defects=Object.entries(o.defects).some(([k,v])=>k!=='duct'&&v)?{}:makeDef(cases[o.lesson][5])}return clone}
+// Hold one parked view per scene. The solver and geometry may only be reused
+// for identical inputs. Time, camera and display switches are checked again
+// when painting, so a cached picture cannot mask changes in the simulation.
+const panePool=new Map(),poolLimit=128*1024*1024;
+function sceneId(o){
+ return o.variant==='ship'?'ship:'+o.topic:o.cam==='studio'?'unit:'+sectionIndex(o):'school'
+}
+function sceneInputs({time,rate,labels,smoke,...model}){
+ return JSON.stringify([duo,model])
+}
+function parkScene(group){
+ if(!group.inputs||group.some(p=>p.o.section||p.G?.maxTime>480))return;
+ let bytes=0;
+ for(const p of group){
+  // Keep the depth map. Transient smoke buffers are rebuilt on demand.
+  const eye=p.frame?.eye;
+  if(eye){eye.surface=eye.pix=eye.rgba=null;bytes+=eye.Z.byteLength}
+  bytes+=p.bg.width*p.bg.height*8;
+  for(const g of p.m.groups||[])bytes+=g.v.length*10+(g.calc?.byteLength||0)+(g.colors?.byteLength||0);
+ }
+ if(bytes>poolLimit)return;
+ for(const p of group){
+  if(!p.screen||!p.drawn||p.picture)continue;
+  const snap=document.createElement('canvas');
+  snap.width=p.screen.width;snap.height=p.screen.height;
+  snap.getContext('2d').drawImage(p.screen,0,0);
+  p.picture=snap;p.screen=null
+ }
+ group.bytes=bytes;
+ panePool.set(group.scene,group);
+ let cost=0;for(const view of panePool.values())cost+=view.bytes;
+ while(panePool.size>6||cost>poolLimit){
+  const [key,view]=panePool.entries().next().value;
+  cost-=view.bytes;panePool.delete(key)
+ }
+}
+function scenePanes(previous,keepFlow){
+ const scene=sceneId(opt),inputs=sceneInputs(opt);
+ if(previous.length&&previous.scene!==scene){
+  const found=panePool.get(scene);
+  panePool.delete(scene);
+  parkScene(previous);
+  if(!keepFlow&&found?.inputs===inputs&&found.every(p=>!p.G||p.G.maxTime>=opt.time)){
+   for(const p of found){p.o.time=opt.time;p.o.rate=opt.rate}
+   return found
+  }
+ }
+ const result=[fresh(opt,keepFlow&&previous[0]?.G)];
+ if(duo)result.push(fresh(compareSettings(opt),keepFlow&&previous[1]?.G));
+ result.scene=scene;result.inputs=inputs;
+ return result
+}
 function fresh(v,previous){let obj={...v,defects:{...v.defects}},m;
  // The section uses the opening graph directly. Build the large mesh only for 3D and GLB.
  if(v.section||fullLine(v)||v.cam==='studio'&&v.line){obj.start=0;obj.end=15;m={opts:obj,sectionOnly:true}}else m=create(obj);
@@ -2840,10 +2892,20 @@ function still(key){
 function paintPane(i,canvas,quick=false,dims=null){
  let p=panes[i];if(!p)return;
  let rect=canvas.getBoundingClientRect(),d=quick?Math.min(.92,820/Math.max(rect.width,rect.height)):Math.min(Math.max(devicePixelRatio||1,1.5),2020/Math.max(1,rect.width,rect.height));
- let W=dims?dims[0]:Math.max(2,Math.round(rect.width*d)),H=dims?dims[1]:Math.max(2,Math.round(rect.height*d)),key=[W,H,cs.scale,cs.panX,cs.panY,cs.view?.join(),cs.moved,opt.labels,opt.line,quick].join('|');
+ let W=dims?dims[0]:Math.max(2,Math.round(rect.width*d)),H=dims?dims[1]:Math.max(2,Math.round(rect.height*d)),key=[W,H,cs.scale,cs.panX,cs.panY,cs.view?.join(),cs.moved,opt.labels,opt.line,quick,opt.showArrivalTimes].join('|');
  p.o.labels=opt.labels;p.o.smoke=opt.smoke;
  if(p.o.section)return paintSection(canvas,p,opt.time,W,H,fog);
  if(!inStudio()&&!isBoat()&&typeof syncDamperArt==='function')key+=syncDamperArt(p,opt.time);
+ if(p.key)key+='|image'+(cache[p.key]?.naturalWidth||0);
+ const stamp=[key,opt.time,opt.smoke!==false,picking,fog.naturalWidth,cs.detail].join('|');
+ if(!dims&&!quick&&key===p.res&&p.drawn===stamp){
+  if(p.picture){
+   if(canvas.width!==W)canvas.width=W;if(canvas.height!==H)canvas.height=H;
+   canvas.getContext('2d').drawImage(p.picture,0,0);p.picture=null;p.screen=canvas
+  }
+  if(p.screen===canvas)return displayOnly()?null:p.G.at(opt.time)
+ }
+ p.picture=null;p.screen=dims||quick?null:canvas;p.drawn=p.screen?stamp:'';
  if(key!==p.res){
  let im=still(p.key);
  if(!dims&&i===0&&hoveredGate)dropGate();p.o.line=opt.line;p.frame=inStudio()?classroomBack(p.bg,p.m,p.o,p.G,cs,W,H,im,quick):fullLine(opt)?towerBack(p.bg,p.m,p.o,cs,W,H):background(p.bg,p.m,p.o,cs,W,H,im,quick);p.res=key}
@@ -2868,6 +2930,7 @@ function paint(quick){
  let G=panes[0].G,ti=opt.time,isFl=stats.highest&&ti>=stats.entry;
  $('seek').value=ti;put('time',sl(ti)+' 秒');
  let high=stats.highest,lead=high?high.z.toFixed(1)+' m':'尚未上升';
+ put('shortStatus',opt.smoke===false?'已隱藏煙流':isFl?'煙前緣 '+lead+' · '+stats.top+'F':(opt.f+1)+'F 起火');
  put('live',isFl?'最高豎向煙前緣 '+lead+'　達 '+stats.top+'F':'起火層 '+(opt.f+1)+'F　尚無跨層煙流');
  let ar=G.arrivals[15].first;put('entry',isFinite(stats.entry)?sl(stats.entry)+' 秒':'未連通');put('top',ar?sl(ar.t)+' 秒':'未連通');
  let txt=isFl?''+rnames[high.k]+'的煙前緣距一樓地面 '+lead+'。':'';
@@ -2894,7 +2957,19 @@ function atTime(t){play(false);opt.time=clamp(t,0,horizon());refreshPlayhead();r
 function navigate(i){if(!isBoat()&&!inStudio()){if(i===ix())loadScenario(startSchool());else atTime(opt.time+Math.sign(i-ix()));return}if(inStudio()){nextTopic(i);return}let ship=isBoat();let n=ship?boats.length:cases.length;
  i=(i+n)%n;loadScenario(ship?newBoat(i):initial(i))}
 function loadScenario(s){play(false);picking=false;opt={...s};duo=false;cs=emptyCamera();$('extras').open=false;$('side').scrollTop=0;rebuild(true)}
-function tab(which){if(onlyPenetrations)return;let curr=currentTab();if(which===curr)return;memo[curr]={s:{...opt},pair:duo,cam:cs};let last=memo[which];if(last){picking=false;play(false);opt={...last.s};duo=last.pair;cs=last.cam;$('side').scrollTop=0;rebuild(true)}else if(which==='unit')switchTopic(0);else loadScenario(which==='ship'?newBoat():startSchool())}
+function tab(which){
+ const curr=currentTab();if(onlyPenetrations||which===curr)return;
+ memo[curr]={s:opt,pair:duo,cam:cs,stack:gateStack,msg:gateMessage,guide:lessonContext(),detailBack,preferredLine};
+ const last=memo[which];
+ if(!last){
+  if(which==='unit')switchTopic(0);else loadScenario(which==='ship'?newBoat():startSchool());
+  return
+ }
+ picking=false;play(false);opt=last.s;duo=last.pair;cs=last.cam;
+ preferredLine=last.preferredLine;detailBack=last.detailBack;walkthrough=last.guide;
+ gateOwner=opt;gateStack=last.stack;gateMessage=last.msg;gateSignature=gateFingerprint();
+ $('side').scrollTop=0;rebuild(true)
+}
 function refreshGate(){if(inStudio())return;
  let small=isBoat()?optsBoat.map((d,i)=>[i,...d]):defects;
  let keys=opt.cam==='demo'?cases[detailLesson][5].split(' '):isBoat()?(opt.topic===0||opt.topic===4?[0,1,2,3]:[opt.topic-1]):[...new Set([...cases[opt.lesson][5].split(' '),...fieldIds.filter(k=>opt.defects[k])])].filter(k=>fieldIds.includes(k));
@@ -2914,7 +2989,7 @@ function syncChecks(){if(inStudio())return;
  input.nextElementSibling.textContent=arr[on?0:1];input.setAttribute('aria-label',arr[0]);floorCheck(input,k)}
  let b=!!(isBoat()?marineMask(opt):fieldIds.some(k=>k!=='duct'&&opt.defects[k]));
  put('restore',b?'全部分隔':'重現缺口');put('compare',duo?'回到單一模型':b?'並排比較分隔完整時':'並排比較有缺口時');
- put('capA',b?'目前設定':'分隔完整');put('capB',b?'分隔完整':'預設缺口')
+ if(!isBoat()||!duo){put('capA',b?'目前設定':'分隔完整');put('capB',b?'分隔完整':'預設缺口')}
 }
 function refreshTitle(){updateModes();syncOrbit();syncDoorLegend();if(inStudio()){refreshTheme();return}
  let ship=isBoat(),v=ship?boats[opt.topic]:cases[opt.lesson],demo=opt.cam==='demo',dry=ship&&opt.dry,cls=ship?boats:cases;
@@ -2961,13 +3036,14 @@ function values(){cueList();
 function ratesChanged(){
  stopDemo();
  opt.vh=+$('horizontal').value;opt.vv=+$('vertical').value;
- for(let p of panes){p.o.vh=opt.vh;p.o.vv=opt.vv;p.G=smokeModel(p.o)}values();listActions();request()
+ for(let p of panes){p.o.vh=opt.vh;p.o.vv=opt.vv;p.G=smokeModel(p.o);p.drawn='';p.picture=null}
+ panes.inputs=sceneInputs(opt);values();listActions();request()
 }
 function rebuild(full,keepFlow=false){
  show('ductMeter',false);if(liningPair()){duo=true;opt.proof='a';delete opt.alt;delete opt.flashAt;delete opt.rightFlashAt}
  play(false);if(!duo||!hasVent(opt))opt.fanCompare=false;if(!duo||opt.real||opt.fanCompare)delete opt.alt;if(!opt.fanCompare)delete opt.refFan;// Keep the control diagram independent when the playhead crosses a change on the left.
  if(duo&&liveBuilding(opt)&&!fanPair()&&!liningPair()&&!opt.alt)opt.alt=copyParts(compareSettings(opt));
- const old=panes;panes=[fresh(opt,keepFlow&&old[0]?.G)];if(duo)panes.push(fresh(compareSettings(opt),keepFlow&&old[1]?.G));
+ panes=scenePanes(panes,keepFlow);
  for(let p of panes)still(p.key);
  refreshTitle();if(full){refreshGate();$('floorB').value=opt.secondary?.f??Math.min(15,opt.f+1);$('sourceB').value=opt.secondary?.src??(opt.src==='lab'?'read':'lab')}else syncChecks();
  if(!isBoat()&&!opt.real)panes[0].holdTime=Math.ceil(opt.time||0);
@@ -2996,7 +3072,7 @@ function camChange(cam){
 }
 function toggleDuo(){if(opt.section||(!inStudio()&&!isBoat()))return;stopDemo();if(inStudio()&&opt.real&&!duo)opt.proof="a";if(inStudio()&&(opt.real&&[12,13].includes(opt.unit)||!opt.real&&!numPaths(opt.unit)))return;if(!isBoat()&&opt.cam==='roof'||isBoat()&&opt.dry)return;duo=!duo;cs=emptyCamera();rebuild(false)}
 tap('compare',toggleDuo);tap('flip',flip);tap('restore',flip);
-tap('focusPair',jumpSpecial);tap('schoolTab',()=>tab('school'));tap('boatTab',()=>tab('ship'));
+tap('focusPair',jumpSpecial);tap('schoolTab',()=>{panel(false);tab('school')});tap('boatTab',()=>{panel(false);tab('ship')});
 function ix(){if(inStudio())return sectionIndex(opt);return isBoat()?opt.topic:opt.lesson}
 for(let id of ['next','next2'])tap(id,()=>navigate(ix()+1));for(let id of ['prev','prev2'])tap(id,()=>navigate(ix()-1));
 tap('resetLesson',()=>navigate(ix()));on('lesson',e=>{navigate(+e.target.value);e.target.blur()});on('camera',e=>{camChange(e.target.value);e.target.blur()});
@@ -3014,7 +3090,7 @@ tap('ignite',()=>{let f=+$('floorB').value,src=$('sourceB').value;
  if(f===opt.f&&src===opt.src){put('event2','此位置已有火源，請選其他位置。');return}
  opt.secondary={f,src,time:opt.time};rebuild(false)});
 tap('remove',()=>{opt.secondary=null;rebuild(false)});
-function project(){panel(false);let now=document.body.classList.toggle('projector');put('project',now?'顯示控制':'投影模式');down('project',now);request()}
+function project(){panel(false);let now=document.body.classList.toggle('projector');put('project',now?'退出投影':'投影');$('project').title=now?'退出投影':'投影模式';down('project',now);request()}
 tap('project',project);
 if(!document.fullscreenEnabled)show('fs',false);
 tap('fs',()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.());document.addEventListener('fullscreenchange',()=>{put('fs',document.fullscreenElement?'離開全螢幕':'全螢幕');request()});
@@ -3064,7 +3140,7 @@ function nextTopic(i){
  let a=unitSeries,ix=a.indexOf(sectionIndex(opt));
  let step=i-sectionIndex(opt);switchTopic(a[((ix<0?0:ix)+step+a.length)%a.length],!opt.real)
 }
-function arm(status){picking=status;play(false);updateModes();gateSync();$('area').className=$('area').className.replace(' picker','')+(picking?' picker':'');request()}
+function arm(status){picking=status;show('pickNotice',status);play(false);updateModes();gateSync();$('area').className=$('area').className.replace(' picker','')+(picking?' picker':'');request()}
 function startPick(){
  if(isBoat()||opt.section)return;
  stopDemo();
@@ -3148,10 +3224,9 @@ function themeNote(o){
 function sourceWord(o,G){return o.exact?G.layout.zones[o.exact.z].label+'（圖上選點）':chapters[o.unit][o.point+3]}
 function refreshTheme(){
  let o=opt,i=o.unit,real=o.real,chapter=chapters[i],G=panes[0].G,dual=real?[11,14].includes(i):!!numPaths(i),recordIndex=recordSeries.indexOf(i);
- let subset=unitSeries,short=unitSeries;
+ let subset=unitSeries;
  const name=n=>n===60?'07　冷氣風管防火閘板':n===70?'08　塑膠管受熱與膨脹封堵':n===14?'牆面裝修與閃燃':nPad(n)+'　'+chapters[n][1];
  html('units',subset.map(n=>'<option value="'+n+'">'+name(n)+'</option>').join(''));$('units').value=String(sectionIndex(opt));
- html('fastChoices',short.map(n=>'<button data-topic="'+n+'" aria-pressed="'+(sectionIndex(opt)===n)+'">'+name(n)+'</button>').join(''));
  show('ignSet',!real);show('experimental',real);show('sample',real&&dual);show('fuel',real&&i===14);show('contrast',dual);show('configSet',numPaths(i)>0);
  put('contrast',duo?'回到單圖':real?'兩組同步比較':'並排比較分隔狀態');
  if(real){
@@ -3242,13 +3317,13 @@ function explain(){
  if(opt.section||opt.unit===7){modelHelp();return}
  dialog('操作與煙層推演','<p>點圖中門扇或標字切換，開門後煙會從當下繼續流動。V 切換立體與單線，空白鍵播放，R 從頭播。閃燃由起火居室的上層煙氣估溫觸發，秒數僅供教學。</p>'+layerNotes())
 }
-tap('unitTab',()=>tab('unit'));
+tap('unitTab',()=>{panel(false);tab('unit')});
 tap('unitPrev',()=>nextTopic(sectionIndex(opt)-1));tap('unitNext',()=>nextTopic(sectionIndex(opt)+1));
 on('units',e=>{switchTopic(+e.target.value,!opt.real);e.target.blur()});
-$('fastChoices').onclick=e=>{let b=e.target.closest('[data-topic]');if(b)switchTopic(+b.dataset.topic)};
+$('fastChoices').onclick=e=>{let b=e.target.closest('[data-topic]');if(b){panel(false);switchTopic(+b.dataset.topic)}};
 tap('inkTab',()=>setView(true));tap('solidTab',()=>setView(false));
-tap('setPoint',startPick);tap('pick',startPick);
-on('choosePos',e=>{if(+e.target.value>=0)setSrc(+e.target.value);e.target.blur()});
+tap('setPoint',startPick);tap('pick',()=>{panel(false);startPick()});
+on('choosePos',e=>{if(+e.target.value>=0){panel(false);setSrc(+e.target.value)};e.target.blur()});
 $('switchControls').onclick=e=>{let b=e.target.closest('[data-state]');if(!b)return;let [k,v]=b.dataset.state.split('').map(Number);
  editPanel(chapters[opt.unit][6+k]+(v?'連通':'分隔'),()=>{let bit=1<<k;if(opt.unit===9&&k===0)delete opt.upperWindow;opt.mask=v?(opt.mask|bit):(opt.mask&~bit);picking=false})};
 tap('changeGate',()=>editPanel('切換分隔狀態',()=>{delete opt.upperWindow;delete opt.extraLandings;opt.mask=refMask(opt.unit,opt.mask)}));
@@ -3499,14 +3574,14 @@ on('ventMode',e=>{if(['auto','off'].includes(e.target.value))chooseFan(e.target.
 const stateCopy=a=>JSON.parse(JSON.stringify(a));
 function panel(on){
  if(on&&document.body.classList.contains('projector'))project();
- show('side',on);$('openPanel').setAttribute('aria-expanded',String(on));
+ show('side',on);show('panelShade',on);
+ if('inert' in $('workspace'))$('workspace').inert=on;
+$('openPanel').setAttribute('aria-expanded',String(on));
  if(on)$('side').scrollTop=0
 }
 tap('returnFloor',restoreCamera);
 tap('openPanel',()=>panel($('side').hidden));tap('dismissTools',()=>panel(false));
-document.addEventListener('pointerdown',e=>{
- if(!$('side').hidden&&!$('side').contains(e.target)&&!$('openPanel').contains(e.target)&&!$('modal').open)panel(false)
-});
+tap('panelShade',()=>panel(false));
 on('pairKind',e=>{
  stopDemo();const what=e.target.value,playing=running;delete opt.alt;delete opt.refFan;
  if(what==='vent'){duo=true;opt.fanCompare=true}
@@ -3516,7 +3591,7 @@ on('pairKind',e=>{
 function directUI(){
  const study=inStudio(),ship=isBoat(),group=canTouchGate()&&!ship&&(study?!!unitStair():opt.cam!=='demo');
  show('advStairs',group);show('advAir',hasVent(opt)&&!picking);
- show('chapterChoice',study);show('lessonChoice',ship);show('number',study||ship);show('demoBox',study);show('ventMatch',study&&hasVent(opt));
+ show('chapterChoice',study);show('lessonChoice',ship);show('number',!study&&!ship);show('demoBox',study);show('ventMatch',study&&hasVent(opt));
  let canPair=study?(opt.real?[11,14].includes(opt.unit):!!numPaths(opt.unit)):!opt.dry&&opt.cam!=='roof';
  show('pairKind',canPair&&(ship||study));show('gateActions',canTouchGate());
  const mode=duo?(fanPair()?'vent':'both'):'single',names={single:'單圖',both:ship?'分艙對照':'分隔對照'};
@@ -3788,7 +3863,7 @@ let gateStack=[],gateMessage='',gateOwner=null,gateSignature='',hoveredGate=null
 const gateFingerprint=()=>JSON.stringify([opt.unit,opt.mask,opt.pipeFloor,opt.upperWindow,opt.extraLandings,opt.heat,opt.wetSource,opt.bits,opt.valves,opt.scope,opt.f,opt.targetFloor,opt.defects,opt.gateRows,opt.alt,opt.ventLog,opt.refFan]);
 function gateHint(){return hintFor()}
 function gateLabel(t='',active=false){
- let el=$('gateInfo');el.textContent=t||gateMessage||gateHint();el.className=active||!t&&gateMessage?'active':''
+ let el=$('gateInfo');$('gateBar').setAttribute('data-alert',t&&t.includes('上限')?'yes':'no');el.textContent=t||gateMessage||gateHint();el.className=active||!t&&gateMessage?'active':''
 }
 function dropGate(){
  if(hoveredGate){hoveredGate=null;if(canTouchGate())gateLabel()}
@@ -4171,7 +4246,7 @@ function listActions(){
  show('eventTicks',on||!!guide||marks.length);show('historyTray',on);
  html('eventTicks',marks.map(t=>'<i class="auto" style="left:'+(100*t/end).toFixed(3)+'%"></i>').join('')+(guide?guide.stops.map(([t])=>'<i class="stop" style="left:'+Math.min(100,100*t/end).toFixed(3)+'%"></i>').join(''):'')+actionTicks.map(([t])=>'<i style="left:'+Math.min(100,100*t/end).toFixed(3)+'%"></i>').join(''));
  html('historyLog',actionTicks.map(([t,label])=>'<button data-when="'+t+'"><b>'+stepStamp(t)+'</b> '+label+'</button>').join(''));
- put('zero',on?'重播操作':'從頭播')
+ $('zero').title=on?'重播操作（R）':'從頭播（R）'
 }
 function liveHint(){
  if(!liveBuilding(opt)||picking||hoveredGate||!actionTicks.length)return;
@@ -5107,12 +5182,12 @@ function sectionTitle(){
  show('detailLink',can&&!picking);
  show('fastChoices',!focus);show('deeper',!focus&&opt.unit!==14);show('sequence',!focus);
  if(!can&&!focus)return;
- put('detailLink',focus?(pipe?'返回管道間':'返回風管'):pipe?'放大看膨脹封堵':'放大看閘板');
+ put('detailLink',focus?(pipe?'返回管道間':'返回風管'):pipe?'放大封堵':'放大閘板');
  if(!focus)return;
  for(let k of ['rates','setPoint','solidTab','inkTab','pairKind','contrast','ignSet'])show(k,false);
  $('units').value=String(sectionIndex(opt));
  put('title',pipe?'塑膠管熔損時，套環內的膨脹材向內封住孔洞':'冷氣風管的防火閘板達 '+hvacLimit+'°C 自動關閉');
- put('number','貫穿部構造放大');put('zero','從頭播');
+ put('number','貫穿部構造放大');$('zero').title='從頭播（R）';
  put('trackTitle','構造示意');put('speednote','動畫進度，不代表實際受熱時間');
  put('end','100%');put('resetCase','重播構造示意');
  put('teachNote',pipe?'套環固定在受火側，限制膨脹方向，使膨脹材往中心擠壓軟化的塑膠管。管外原有的環形縫隙和管子熔掉後留下的孔洞，要分開看。':'兩側防火閘板都依感溫元件作動。閘板關閉後，比較管外留縫與完整填塞。點火焰可停止或恢復加熱，點閘板可暫停觀察。');
@@ -5481,7 +5556,7 @@ function demoUI(){
 }
 function stopDemo(){
  if(!walkthrough)return;
- walkthrough=null;show('leaveDemo',false);put('play',running?'暫停':'播放')
+ walkthrough=null;$('gateBar').setAttribute('data-guided','no');show('leaveDemo',false);put('play',running?'暫停':'播放')
 }
 function pauseBefore(oldTime,target){
  let a=lessonContext();if(!a)return target;
@@ -5741,10 +5816,13 @@ function smokePass(f,g,t,tex,zones=[]){
  }
  return {fill,puff,finish}
 }
-function visibleFire(g,f,p,extent){
+function visibleFire(g,f,p,extent,radius=Infinity){
  if(!f.eye)return;
  const [x,y,d]=f.project(p),{Z,offset,D}=f.eye,r=f.sc*extent;
- const x0=Math.max(0,Math.floor(x-r)),x1=Math.min(f.w,Math.ceil(x+r)),top=Math.max(0,Math.floor(y-2*r)),bot=Math.min(f.h,Math.ceil(y+r));
+ // Only test rows touched by this rotated flame, including its halo. The
+ // halo ends at .956 h and the sprite's farthest corner is inside radius.
+ const rx=Math.min(r,radius),ry=Math.min(2*r,radius);
+ const x0=Math.max(0,Math.floor(x-rx)),x1=Math.min(f.w,Math.ceil(x+rx)),top=Math.max(0,Math.floor(y-ry)),bot=Math.min(f.h,Math.ceil(y+rx));
  g.beginPath();
  for(let yy=top;yy<bot;yy++){
   let first=-1;
@@ -5790,6 +5868,7 @@ function layerNotes(){
 }
 const regularPowerOptions=$('powerSet').innerHTML;
 function layerPanel(){
+ syncDeck();
  const G=panes[0].G,enabled=!!G?.flow?.layerModel;
  const lining=enabled&&opt.unit===14;
  const tower=!inStudio()&&!isBoat()&&!displayOnly();
@@ -5814,7 +5893,7 @@ function layerReading(st){
     showThermal(i?'heatB':'heatA',s,p);
     const q=Math.round(atSample(flow.power,t)),extra=Math.round(atSample(flow.extraPower,t));
     const power='總熱釋放率 '+q+' kW'+(i?'（石膏板 0 kW）':'（含木牆 '+extra+' kW）');
-    const smoke='煙層離地 '+z.h.toFixed(2)+' m　室內碳煙 '+(1000*z.soot).toFixed(2)+' g';
+    const smoke='煙層離地 '+z.h.toFixed(2)+' m　室內碳煙 '+(1000*z.soot).toFixed(2)+'\u00a0g';
     refresh(i?'readingB':'readingA',s.flashed?'室內多處同時起火\n閃燃後的火勢為示意':power+'\n'+smoke)
    }
    return
@@ -5845,4 +5924,88 @@ tap('physics',()=>{play(false);dialog('煙層高度與火源設定',layerNotes()
 tap('watchSmoke',()=>startDemo('doors'));
 tap('heatInfo',()=>{play(false);dialog('閃燃與火源設定',heatNotes())});
 
-const entryKey=typeof location==="undefined"?"":new URLSearchParams(location.search).get("demo");if(entryKey==="pipes")switchTopic(70);else if(entryKey==="unit")switchTopic(0);else if(entryKey==="lining")switchTopic(14);else if(entryKey==="outside")switchTopic(1);else if(entryKey==="damper")switchTopic(60);else if(entryKey==="stairs")switchTopic(2);else if(lessons.some(x=>x[0]===entryKey))startDemo(entryKey);else loadScenario(startSchool())
+// One shared selector for screen, projection and phone. Keys are stable in saved lessons.
+const cutawayDeck=[
+ [0,'unit','特別安全梯','M2 19h5v-4h5v-4h5V7h5M2 5h8v5M6 5v5M2 5v10'],
+ [1,'outside','戶外安全梯','M2 21V3h10v7H8v4h4v-4M9 21h4v-4h4v-4h4V9M15 7h6M5 6h3'],
+ [2,'stairs','室內安全梯','M2 21V3h20v18H2Zm2-4h4v-4h5V9h5V6'],
+ [4,'area','面積區劃','M3 3h18v18H3zM12 3v7m0 11v-6M3 11h5m8 2h5'],
+ [60,'damper','風管閘板','M9 3h6v5H9zM9 16h6v5H9zM2 8h20M2 16h20M12 8v8M7 12h-4m3-2 2 2-2 2'],
+ [7,'pipeshaft','管道間','M3 7h4M3 17h4M17 7h4m-4 10h4M7 2v20m10-20v20m-5-3V5M9.5 8 12 5l2.5 3'],
+ [70,'pipes','膨脹封堵','M9 2v8H2v4h7v8m6-20v8h7v4h-7v8M6 6v4m12-4v4M6 18v-4m12 4v-4M9 12h6'],
+ [14,'lining','裝修與閃燃','M3 20V4h18v16M8 4v9m4-9v5M6 20h10m-4 0c-4-4 2-5 2-9 5 4 5 8 2 9']
+];
+const vesselDeck=boats.map((b,n)=>[n,'ship'+n,['分艙總覽','面積區劃','層間區劃','豎道區劃','乾艙拆層'][n],[
+ 'M2 12h20l-5 7H6zM6 12V7h12v5M10 7V4h4v3',
+ 'M2 9h20v9H2zM9 9v9m6-9v9','M3 5h18M3 12h18M3 19h18M6 5v14m12-14v14',
+ 'M3 5h6v14H3m18 0h-6V5h6M12 3v18','M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5'
+][n]]);
+let deckMode='',deckCurrent='',deckLocation='';
+function syncDeck(){
+ const mode=currentTab(),i=ix(),ship=mode==='ship',unit=mode==='unit',a=ship?vesselDeck:cutawayDeck;
+ const item=mode==='school'?null:a.find(row=>row[0]===i),key=item?.[1]||'school';
+ const guided=lessonContext();
+ const tabTitle=mode==='school'?'16 層全棟 · '+(opt.f+1)+'F '+rnames[opt.src]:(ship?'船舶分艙 · ':'')+(item?.[2]||'主題剖面');
+ const dock=$('topicDock');
+ if(deckMode!==mode){
+   $('work').setAttribute('data-mode',mode);
+   for(const [id,name] of [['unitTab','unit'],['schoolTab','school'],['boatTab','ship']])down(id,mode===name);
+   show('topicDock',!!item);
+   html('topicDock',!item?'':a.map(([v,k,n,d])=>'<button data-scene="'+v+'" id="scene-'+k+'"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg><span>'+n+'</span></button>').join(''));
+   deckMode=mode
+ }
+ if(deckCurrent!==key){
+  if(item)for(const el of dock.querySelectorAll?.('button')||[])el.setAttribute('aria-pressed',String(+el.dataset.scene===i));
+  $('workspace').scrollTop=0;
+  if(!$('side').hidden)panel(false);
+  $('notes').open=false;
+  deckCurrent=key
+ }
+ $('mast').setAttribute('data-current',tabTitle);
+ $('gateBar').setAttribute('data-guided',guided?'yes':'no');
+ show('number',mode==='school');show('pickNotice',picking);
+ show('readBar',!(opt.section||liningPair()));
+ show('physics',unit&&!opt.section&&!liningPair());
+ $('work').setAttribute('data-detail',opt.cam==='specialview'?'yes':'no');
+ $('work').setAttribute('data-study',unit&&!opt.section&&!liningPair()?'yes':'no');
+ show('arrivalLabels',mode==='school'&&!opt.line&&opt.cam==='main');
+ down('arrivalLabels',!!opt.showArrivalTimes);
+ if(mode==='school')show('doorSelection',opt.cam==='specialview'&&!duo);
+ if(mode!=='school')show('doorSelection',false);
+ $('shortStatus').disabled=mode!=='school';
+ $('shortStatus').title=mode==='school'?'查看逐層到達時間':'';
+
+ show('gateUndo',canTouchGate()&&!guided);
+ if(ship)put('shortStatus',duo?'':!isFlooding(opt)?'乾艙':'進水 '+(panes[0].m.opts.affected||[]).length+' / 12 艙');
+ else if(unit||displayOnly())put('shortStatus','');
+ if(ship&&duo)show('readBar',false);
+ // URL describes the scene only. A classroom demonstration does not create a history entry for every control.
+ const id=guided?lessons.find(v=>v[3]===guided.stops)?.[0]||key:key;
+ if(id!==deckLocation&&typeof window.history?.replaceState==='function'&&/^https?:$/.test(location.protocol)){
+   const url=new URL(location.href);
+   if(id==='school')url.searchParams.delete('demo');else url.searchParams.set('demo',id);
+   if(url.href!==location.href)window.history.replaceState(window.history.state,'',url.href);
+ }
+ deckLocation=id
+}
+$('topicDock').onclick=e=>{
+ const node=e.target.closest('button[data-scene]');if(!node)return;
+ const n=Number(node.dataset.scene);if(ix()===n)return;
+ if(isBoat())navigate(n);else switchTopic(n)
+};
+tap('shortStatus',()=>{if(!inStudio()&&!isBoat())timings()});
+tap('arrivalLabels',()=>{
+ if(inStudio()||isBoat()||!panes[0])return;
+ opt.showArrivalTimes=!opt.showArrivalTimes;
+ panes[0].o.showArrivalTimes=opt.showArrivalTimes;
+ down('arrivalLabels',opt.showArrivalTimes);request()
+});
+function openEntry(key){
+ const room=cutawayDeck.find(r=>r[1]===key),boat=vesselDeck.find(r=>r[1]===key);
+ if(room)switchTopic(room[0]);
+ else if(boat)loadScenario(newBoat(boat[0]));
+ else if(lessons.some(x=>x[0]===key))startDemo(key);
+ else loadScenario(startSchool())
+}
+
+const entryKey=typeof location==="undefined"?"":new URLSearchParams(location.search).get("demo");openEntry(entryKey)
