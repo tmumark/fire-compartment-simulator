@@ -1,4 +1,4 @@
-const shots=[{"name":"s0_15main","cam":"main","topic":0,"bits":15,"width":2380,"height":1060,"aa":4,"ao":7},{"name":"s0_15doll","cam":"doll","topic":0,"bits":15,"width":2380,"height":900,"aa":4,"ao":7},{"name":"s0_0main","cam":"main","topic":0,"bits":0,"width":2380,"height":1060,"aa":4,"ao":7},{"name":"s0_0doll","cam":"doll","topic":0,"bits":0,"width":2380,"height":900,"aa":4,"ao":7},{"name":"s1_1doll","cam":"doll","topic":1,"bits":1,"width":2380,"height":900,"aa":4,"ao":7},{"name":"s1_0doll","cam":"doll","topic":1,"bits":0,"width":2380,"height":900,"aa":4,"ao":7},{"name":"s2_2doll","cam":"doll","topic":2,"bits":2,"width":2380,"height":900,"aa":4,"ao":7},{"name":"s3_4doll","cam":"doll","topic":3,"bits":4,"width":2380,"height":900,"aa":4,"ao":7},{"name":"s4_8doll","cam":"doll","topic":4,"bits":8,"width":2380,"height":900,"aa":4,"ao":7},{"name":"s0dry","cam":"main","dry":true,"topic":0,"bits":0,"width":2380,"height":1060,"aa":4,"ao":8},{"name":"s0split","cam":"split","dry":true,"topic":0,"bits":0,"width":2100,"height":1070,"aa":4,"ao":6},{"variant":"school","cam":"studio","unit":14,"mask":0,"proof":"a","chair":false,"width":1500,"height":1068,"aa":3,"ao":7,"name":"scene_14_0_0"},{"variant":"school","cam":"studio","unit":14,"mask":0,"proof":"d","chair":false,"width":1500,"height":1068,"aa":3,"ao":7,"name":"scene_14_0_1"},{"variant":"school","cam":"studio","unit":14,"mask":0,"proof":"a","chair":true,"width":1500,"height":1068,"aa":3,"ao":7,"name":"scene_14_0_2"},{"variant":"school","cam":"studio","unit":14,"mask":0,"proof":"d","chair":true,"width":1500,"height":1068,"aa":3,"ao":7,"name":"scene_14_0_3"}],pics={"s0_15main":"media/s0_15main.jpg","s0_15doll":"media/s0_15doll.jpg","s0_0main":"media/s0_0main.jpg","s0_0doll":"media/s0_0doll.jpg","s1_1doll":"media/s1_1doll.jpg","s1_0doll":"media/s1_0doll.jpg","s2_2doll":"media/s2_2doll.jpg","s3_4doll":"media/s3_4doll.jpg","s4_8doll":"media/s4_8doll.jpg","s0dry":"media/s0dry.jpg","s0split":"media/s0split.jpg","scene_14_0_0":"media/scene_14_0_0.jpg","scene_14_0_1":"media/scene_14_0_1.jpg","scene_14_0_2":"media/scene_14_0_2.jpg","scene_14_0_3":"media/scene_14_0_3.jpg"};
+const shots=[{"name":"s0_15main","cam":"main","topic":0,"bits":15,"width":2380,"height":1060,"aa":4,"ao":7},{"name":"s0_15doll","cam":"doll","topic":0,"bits":15,"width":2380,"height":900,"aa":4,"ao":7},{"name":"s0_0main","cam":"main","topic":0,"bits":0,"width":2380,"height":1060,"aa":4,"ao":7},{"name":"s0_0doll","cam":"doll","topic":0,"bits":0,"width":2380,"height":900,"aa":4,"ao":7},{"name":"s1_1doll","cam":"doll","topic":1,"bits":1,"width":2380,"height":900,"aa":4,"ao":7},{"name":"s1_0doll","cam":"doll","topic":1,"bits":0,"width":2380,"height":900,"aa":4,"ao":7},{"name":"s2_2doll","cam":"doll","topic":2,"bits":2,"width":2380,"height":900,"aa":4,"ao":7},{"name":"s3_4doll","cam":"doll","topic":3,"bits":4,"width":2380,"height":900,"aa":4,"ao":7},{"name":"s0dry","cam":"main","dry":true,"topic":0,"bits":0,"width":2380,"height":1060,"aa":4,"ao":8},{"name":"s0split","cam":"split","dry":true,"topic":0,"bits":0,"width":2100,"height":1070,"aa":4,"ao":6},{"variant":"school","cam":"studio","unit":14,"mask":0,"proof":"a","chair":false,"width":1500,"height":1068,"aa":3,"ao":7,"name":"scene_14_0_0"},{"variant":"school","cam":"studio","unit":14,"mask":0,"proof":"d","chair":false,"width":1500,"height":1068,"aa":3,"ao":7,"name":"scene_14_0_1"},{"variant":"school","cam":"studio","unit":14,"mask":0,"proof":"a","chair":true,"width":1500,"height":1068,"aa":3,"ao":7,"name":"scene_14_0_2"},{"variant":"school","cam":"studio","unit":14,"mask":0,"proof":"d","chair":true,"width":1500,"height":1068,"aa":3,"ao":7,"name":"scene_14_0_3"}],pics={"s0_15main":"media/s0_15main.jpg","s0_15doll":"media/s0_15doll.jpg","s0_0main":"media/s0_0main.jpg","s0_0doll":"media/s0_0doll.jpg","s1_1doll":"media/s1_1doll.jpg","s1_0doll":"media/s1_0doll.jpg","s2_2doll":"media/s2_2doll.jpg","s3_4doll":"media/s3_4doll.jpg","s0dry":"media/s0dry.jpg","s0split":"media/s0split.jpg","scene_14_0_0":"media/scene_14_0_0.jpg","scene_14_0_1":"media/scene_14_0_1.jpg","scene_14_0_2":"media/scene_14_0_2.jpg","scene_14_0_3":"media/scene_14_0_3.jpg"};
 'use strict';
 // Local teaching cutaways. Lengths in metres. Bits identify the open paths, not fire-resistance ratings.
 const chapters=[
@@ -7,16 +7,16 @@ const chapters=[
  ['inside','室內安全梯','入口防火門隔開教室與梯間','教室內堆物','門前','梯間平台','入口防火門','','safe',7],
  ['ordinary','一般樓梯','樓梯上下相通，煙可以先到樓上','下層走廊','樓梯下方','上層走廊','下層梯口','上層梯口','shaft',0],
  ['area','面積區劃','牆上的門若敞開，兩個區域就相通','教學區','區劃門前','閱覽區','區劃門','','area',1],
- ['low','分間牆','天花板上方的空隙也能傳煙','教學區','牆邊','閱覽區','牆頂空隙','','use',3],
+ ['low','分間牆','天花板上方的空隙也能傳煙','教學區','牆邊','閱覽區','牆頂空隙','','partition',3],
  ['vent','風管貫穿','門已關妥，煙仍可能經由風管繞行','教學區','回風口下','閱覽區','風管通道','區劃門','duct',5],
  ['pipe','管道間','煙從管線周圍的孔隙進入，沿管道間向上竄','下層設備間','下層管道間','上層設備間','穿牆孔隙','上層維修門','pipe',4],
  ['lift','電梯井','煙先到井內，能否進入樓層取決於開口','下層梯廳','下層井內','上層梯廳','下層井道開口','上層井道開口','lift',6],
  ['window','外牆與陽臺','煙可由外窗上竄，也可沿樓板邊縫繞行','窗邊辦公桌','陽臺側','上層教室','上下層外窗','外牆層間縫','edge',10],
- ['box','嵌入式設備箱','箱體背後的孔隙可能連通牆的兩側','設備間','箱體旁','鄰室','箱背開孔','','box',11],
- ['sofa','家具火災與閃燃','起初都有煙，兩間房卻相隔約 15 分鐘才閃燃','沙發坐墊','沙發轉角','茶几旁','','','time',17],
- ['bed','未到頂隔間實驗','煙越過牆頂，鄰房也會受到影響','左床','隔間旁','右床','牆頂空隙','','use',3],
- ['floors','樓梯煙流實驗','六樓走廊測點比五樓更早見煙','四樓起火室','四樓梯口','五樓走廊','四樓梯口','','shaft',16],
- ['lining','牆面裝修與閃燃','相同火源下，牆面材料會改變火勢成長','牆角','房間中央','另一側牆角','','','time',17]
+ null, // Retired local cutaway. Preserve IDs used in saved settings.
+ ['sofa','家具火災與閃燃','起初都有煙，兩間房卻相隔約 15 分鐘才閃燃','沙發坐墊','沙發轉角','茶几旁','','','time',15],
+ ['bed','未到頂隔間實驗','煙越過牆頂，鄰房也會受到影響','左床','隔間旁','右床','牆頂空隙','','partition',3],
+ ['floors','樓梯煙流實驗','六樓走廊測點比五樓更早見煙','四樓起火室','四樓梯口','五樓走廊','四樓梯口','','shaft',14],
+ ['lining','牆面裝修與閃燃','相同火源下，牆面材料會改變火勢成長','牆角','房間中央','另一側牆角','','','time',15]
 ];
 const evidence=[],isTrial=()=>false;
 const numPaths=i=>chapters[i][7]?3:chapters[i][6]?1:0;
@@ -103,15 +103,14 @@ function plan(o){
  view=[24,18,0,0,1.202,5.32];ratio=.732;
  labels=[[],[]]
  }else{
- let bed=id==='bed',low=id==='low'||bed,vent=id==='vent',box=id==='box';
- A=area(bed?'起火居室':box?'設備間':'教學區',-6.553,0,0,H,Y,true);B=area(bed?'鄰房':box?'鄰室':'閱覽區',0,6.553,0,H,Y,true);
+ let bed=id==='bed',low=id==='low'||bed,vent=id==='vent';
+ A=area(bed?'起火居室':'教學區',-6.553,0,0,H,Y,true);B=area(bed?'鄰房':'閱覽區',0,6.553,0,H,Y,true);
  spots=[pt(A,bed?-4.03:-4.685,bed?.6:.36,bed?.57:0),pt(A,-.98,-.439),pt(B,bed?2.6:4.43,.556,bed?.57:0)];
- if(!vent&&!low&&!box||vent)join(A,B,vent?k&2:k&1,'區劃門',[high(-.17,-1,2.06),high(.17,-1,2.06)]);
+ if(!low)join(A,B,vent?k&2:k&1,'區劃門',[high(-.17,-1,2.06),high(.17,-1,2.06)]);
  if(vent)join(A,B,k&1,'風管',[high(-3.72,.59,2.68),high(-3.72,.59,3.066),high(3.67,.59,3.066),high(3.67,.59,2.68)],'duct');
  if(low)join(A,B,k&1,'牆頂',[high(-.35,.2,3.08),high(.35,.2,3.08)],'gap');
- if(box)join(A,B,k&1,'箱背孔',[high(-.27,-1.13,1.51),high(.33,-1.13,1.51)],'hole');
  view=[29,16,0,0,1.68,14.63];ratio=.416;
- labels=[[[A.label,[-4.35,1.58,2.05]],[low?'分間牆頂':box?'區劃牆':vent?'防火閘門':'防火區劃牆',[0,vent?.42:-.07,low&&k&1?2.49:3.264]],[B.label,[4.499,1.44,2.23]]],[[low?'天花板':box?'嵌入式控制箱':'區劃門',[low?-2.29:.03,low?-1.8:-1.54,low?2.536:1.584]]]];
+ labels=[[[A.label,[-4.35,1.58,2.05]],[low?'分間牆頂':vent?'防火閘門':'防火區劃牆',[0,vent?.42:-.07,low&&k&1?2.49:3.264]],[B.label,[4.499,1.44,2.23]]],[[low?'天花板':'區劃門',[low?-2.29:.03,low?-1.8:-1.54,low?2.536:1.584]]]];
  }
  return {zones,paths,spots,view,labels,ratio,id}
 }
@@ -143,7 +142,7 @@ function layerDefects(o,i){
 // A bit per visible ship gate, four per deck plus the upper-deck hatch.
 // Older saved examples use the four original groups until a part is touched.
 function marineSet(o){
- const base=o.topic===1||o.topic===4?0:8;
+ const base=o.topic===1?0:8;
  return [1<<base,1<<12,(1<<9)|(1<<2),1<<3]
 }
 function marineMask(o){
@@ -156,7 +155,7 @@ function saveMarine(o,val){
 }
 function isFlooding(o){return o.wetSource??!o.dry}
 function compartments(o){
- const level=o.topic===1||o.topic===4?0:2,from=o.topic===3?1:o.topic===4?3:0,src=level*10+from;
+ const level=o.topic===1?0:2,from=o.topic===3?1:0,src=level*10+from;
  const mask=marineMask(o),open=(i,k)=>!!(mask&1<<(i*4+k)),hatch=!!(mask&4096);
  const wet=new Set(),stairs=new Set(),q=isFlooding(o)?[src]:[],seen=new Set(q);
  const visit=v=>{if(!seen.has(v)){q.push(v);seen.add(v)}};
@@ -171,7 +170,7 @@ function compartments(o){
 }
 function create(o={}){
 let {variant='ship',topic=0,bits=15,cam='main',dry=false}=o;
-const school=variant==='school',detail=topic>=5,focus=!detail&&cam!=='main'&&cam!=='exterior',exploded=cam==='split',only=cam.startsWith('floor')?+cam.slice(-1):-1;let baseF=school?0:-1.55;
+const school=variant==='school',detail=topic>=4,focus=!detail&&cam!=='main'&&cam!=='exterior',exploded=cam==='split',only=cam.startsWith('floor')?+cam.slice(-1):-1;let baseF=school?0:-1.55;
 const spacing=exploded?2.37:0,H=3.54,T=.235,W=H*3-T,Y0=-3.11,B0=4.53,A=[-19.46,-10.62,-2.78,2.78,10.62,19.46],mag=.975;const FL=i=>i*(H+spacing);let current=-1,vmap=null;
 // Water-tight subdivision. Units are illustrative. Bow +x, section removed on -y side.
 const V=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]], S=(a,m)=>[a[0]*m,a[1]*m,a[2]*m], D=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]], dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2], cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=a=>S(a,1/(Math.hypot(...a)||1)),lerp=(a,b,t)=>V(S(a,1-t),S(b,t)),pi=Math.PI;
@@ -494,14 +493,6 @@ function classroom(f,r){
  if(f===2&&r===3||f===1&&r===0){win(x-1.119,2.238);for(let k=0;k<8;k++){let xx=a+.585+k*.83;
  b(xx,2.59,.04,.803,.702,1.314,0x518d91);b(xx+.061,2.559,.159,.693,.053,1.132,0x7cbcc0);
  b(xx+.139,2.507,.75,.104,.064,.104,slate)}return}
- if(f===2&&r===4){
- seg('餐飲廚房與排煙罩',1);
- for(let j=0;j<5;j++){let xx=a+1.23+.012+j*1.335;
- b(xx,1.757,.04,1.286,1.42,1.195,metal);b(xx-.023,1.691,1.2,1.344,1.51,.137,silver);
- b(xx+.138,1.69,.391,1.00,.088,.518,slate);for(let k of [.252,.66,1.031])rod([xx+k,1.666,1.077],[xx+k,1.591,1.077],.055,navy);
- vert(xx+.64,2.28,1.32,.098,.508,slate,20)}
- b(a+.951,1.652,2.417,7.01,1.718,.345,0x81989c);
- b(x-.66,2.034,2.746,1.344,1.15,.573,metal);return}
  if(f===1&&r===4){seg('圖書閱覽區',1);for(let i=0;i<3;i++){let xx=a+.866+i*2.377;
  b(xx,2.788,.06,2.294,.755,2.343,0x9f6440);
  for(let h=0;h<5;h++){let u=.169+.429*h;b(xx,2.617,u-.057,2.301,.31,.069,wood);
@@ -753,7 +744,7 @@ function bviews(){
  network:[23,11,-1.891,-.47,ctr,28.57],wall:[25,12,-20.4,.12,z+1.54,19.87],
  plant:[27,10,-.61,-.755,z+1.44,16.05],balcony:[-21,6,32.08,-2.11,ctr,22.06],
  exterior:[-17,9,2,0,29.3,82.32],roof:[27,23,2.7,-.31,56.24,77.9],
- demo:[22,10,-.04,0,2.14,13.85],shaft:[8,3,-3.77,0,29.06,37],
+ demo:[22,10,-1.29,.2,2.02,11.43],shaft:[8,3,-3.77,0,29.06,37],
  specialview:[24,21,16.02,-.37,z+1.59,24.9],doorview:[27,15,5.6,-2.10,z+1.53,11.43],
  ventview:[28,15,.6,-.4,z+1.63,11.67]};
 }
@@ -812,11 +803,6 @@ function boardRoom(x,q,type,f){
  b(dx+xx-.502,1.466,1.287,1.022,.035,.623,0x3d7289);b(dx+xx-.408,.899,1.065,.793,.286,.045,grey);
  chair(dx+xx,.164,0x296577,.628,-1)}}
  cupboard(x+.309,3.4,2)
- }else if(type===2&&f%5===0){
- for(let v=0;v<3;v++){let u=x+.71+v*2.88;b(u,2.52,0,2.79,1.44,1.063,silver);b(u,2.46,1.051,2.83,1.572,.152,metal);
- for(let k of [.64,1.954])vert(u+k,3.119,1.18,.117,.485,slate,13);b(u+.167,2.465,.231,2.374,.083,.616,grey)}
- b(x+.433,2.181,2.375,q-x-.866,1.843,.524,metal);b(mid-.793,2.385,2.84,1.423,.978,.528,grey);
- desk(mid,0,4.88,silver);
  }else if(type===3||type===0){
  for(let xx of [mid-2.19,mid+.15]){desk(xx,1.33,1.548);chair(xx,.631,steelBlue,.72,-1);
  b(xx-.52,1.435,.956,1.01,.099,.686,slate);b(xx-.46,1.399,1.003,.889,.048,.573,0x54869b);post(xx,1.493,.812,.155,.1,grey)}
@@ -830,21 +816,6 @@ function boardRoom(x,q,type,f){
  b(xx-.39,yy-.165,.827,.687,.43,.066,(j+t)%2?ivory:0xd58a51)}
  }
 }
-function boxwork(x,y,def){
- b(x-.816,y,.206,1.732,.693,2.327,slate);
- b(x-.746,y-.085,.292,1.6,.108,2.168,def?0x784941:metal);
- b(x-.57,y-.158,1.37,1.235,.111,.934,def?0x171d24:0xd2dddd);
- for(let j=0;j<4;j++)for(let k=0;k<2;k++)b(x-.442+.286*j,y-.228,1.515+.383*k,.164,.126,.206,j===0?red:navy);
- for(let k=0;k<5;k++)b(x-.515,y-.137,.489+k*.118,1.127,.079,.039,carbon);
- for(let j=-1;j<=1;j++)vert(x+.216*j,y+.261,2.524,.825,.049,j===1?red:slate,6)
-}
-function safetyCab(x,y){
- b(x-.684,y,.153,1.366,.419,1.692,0x9b352b);b(x-.624,y-.044,.238,1.248,.08,1.518,0xe5e3db);
- b(x-.557,y-.086,.296,1.105,.048,1.061,0xb73326);b(x-.398,y-.112,1.504,.79,.053,.135,red);
- rod([x,y,2.06],[x,y-.104,2.06],.135,red,9);
- vert(x-.942,y,.09,.823,.133,red,8);vert(x-.942,y,.871,.125,.071,black,8)
-}
-
 function alignedDoor(d){
  const {key,x,w,service}=d,open=bad(key),y=d.y-w/2,y2=d.y+w/2;
  const paint=open?doorOpenColor:doorClosedColor,h=2.31,l=service?faceY:baseY,top=3.362;
@@ -959,7 +930,6 @@ function towerFloor(i){gset=layerDefects(o,i);
  if(i===5||i===12){b(1.449,-.762,.114,3.659,3.423,2.753,0x6a8391);b(1.615,-.828,.203,3.287,.141,2.538,light);b(3.211,-.907,.203,.084,.149,2.562,carbon)}
  seg('區劃開口與設備',1);
 
- safetyCab(13.19,-1.96);boxwork(-20.884,-1.574,bad('panel'));
  if(active||!o.lite){
  for(let xx of [-27,-16,-7,8,17,31]){
  vert(xx,-3.139,3.239,.16,.163,white,7);post(xx+.384,-3.193,3.207,.134,.083,red);
@@ -1022,14 +992,14 @@ function makeTower(){
 
 function service(){
  let tall=4.11;
- seg('區劃牆與上下樓板剖面',1);b(-6.34,-1.742,-.284,12.68,3.89,.284,0x9aaab1);b(-6.336,-1.739,-.074,12.672,3.888,.087,tile);
- b(-6.34,.14,tall,12.68,1.988,.226,metal);b(-6.34,.111,tall,12.68,.1,.149,0x527285);
+ seg('區劃牆與上下樓板剖面',1);b(-6.34,-1.742,-.284,10.1,3.89,.284,0x9aaab1);b(-6.336,-1.739,-.074,10.092,3.888,.087,tile);
+ b(-6.34,.14,tall,10.1,1.988,.226,metal);b(-6.34,.111,tall,10.1,.1,.149,0x527285);
  function wall(x,y,z,w,h){b(x,y,z,w,.319,h,0xc4d4d6)}
  wall(-6.128,0,0,.66,tall);wall(-5.468,0,2.773,1.684,tall-2.773);wall(-3.784,0,0,1.16,tall);
  wall(-2.624,0,0,1.872,1.048);wall(-2.624,0,2.849,1.872,tall-2.849);wall(-.752,0,0,1.708,tall);
  wall(.956,0,0,1.819,.768);wall(.956,0,2.041,1.819,.58);wall(.956,0,3.676,1.819,tall-3.676);
- wall(2.775,0,0,3.364,tall);
- for(let a of [-6.156,6.051])b(a,-.055,.016,.114,.436,tall,maroon);
+ wall(2.775,0,0,.784,tall);
+ for(let a of [-6.156,3.471])b(a,-.055,.016,.114,.436,tall,maroon);
  seg('常時關閉式防火門與門弓器',1);
  for(let xx of [-5.497,-3.818])b(xx,-.081,.01,.068,.459,2.792,carbon);
  b(-5.5,-.082,2.70,1.764,.457,.092,navy);b(-5.071,-.135,3.025,.966,.121,.289,teal);b(-4.914,-.178,3.127,.637,.063,.077,white);
@@ -1065,9 +1035,6 @@ function service(){
  for(let zz of [2.586,3.655])b(.91,-1.176,zz,1.943,2.846,.083,metal);
  for(let x of [.898,2.784])b(x,-1.181,2.635,.079,2.86,1.047,0xb9c6ca);
  b(2.829,-.724,2.872,.35,.57,.532,bad('duct')?red:teal);
- seg('嵌裝設備箱與牆背',1);
- boxwork(4.553,-.516,bad('panel'));if(bad('panel')){b(3.483,-.04,.06,.255,.144,2.584,carbon);b(3.49,-.044,2.47,2.168,.16,.178,carbon)}
- for(let k=0;k<3;k++){let xx=4.273+.288*k;vert(xx,-.178,3.266,.866,.046,k===2?red:slate)}
  vmap=null;
 }
 
@@ -1175,10 +1142,9 @@ function modelStudio(){
  else if(id==='ordinary') {if(!a.z)stair(a)}else if(a.z<10.7)stair(a);else{back(a,false);plate(0,r)}
  continue}
  if(!a.fuels&&a.label!=='排煙室'){stair(a,id==='outside');continue}
- plate(l,r);back(a,a.fuels&&id!=='bed'&&id!=='box');
+ plate(l,r);back(a,a.fuels&&id!=='bed');
  if(a.id===0)b(l-.087,-2.16,0,.151,4.39,3.39,pl);
  if(id==='bed'){bed3(a.id?2.6:-4.053,.498);cupboard3(a.id?4.218:-2.2,1.371)}
- else if(id==='box'&&a.id===0){cupboard3(-6.25,.98);for(let xx of [-2.49,-2.199,-1.919])vert(xx,1.74,0,3.467,.105,sm)}
  else if(a.label==='排煙室'){
   for(let z of [3.05,.50]){seg(z>1?'排煙口':'進風口',1);
    b(-.612,1.886,z-.19,1.454,.20,.38,edgec);
@@ -1194,8 +1160,6 @@ function modelStudio(){
  if(id==='low'||id==='bed'){b(-.108,-2.16,0,.216,4.31,k&1?2.491:3.42,sm);
  for(let x of [-6.58,.102]){b(x,-2.19,2.464,6.475,.085,.071,edgec);b(x,.912,2.464,6.475,1.26,.076,pl);for(let p=0;p<6;p++)b(x+.81+p*1.05,.113,2.542,.024,.024,.849,sm)}
  b(-6.583,1.891,3.362,13.117,.321,.132,edgec)}
- if(id==='box'){b(-.11,-2.147,0,.22,4.282,3.452,pl);b(-.3,-1.744,.797,.582,1.186,1.539,edgec);b(.267,-1.711,.84,.06,1.125,1.397,k&1?ink:tint);
- for(let j=0;j<5;j++)b(.315,-1.55,1.016+j*.211,.026,.789,.073,sm)}
  if(id==='vent'){b(-4.18,.253,2.802,8.153,.736,.521,sm);for(let i=-4;i<=4;i++)b(i-.053,.215,2.77,.087,.806,.583,edgec);
  for(let x of [-3.704,3.618]){b(x-.451,.21,2.541,.861,.818,.294,sm);b(x-.411,.143,2.541,.768,.121,.186,ink)}
  b(-.444,.092,2.631,.919,.187,.749,tint);b(-.371,.081,2.683,.772,.1,.617,ink);for(let j=0;j<4;j++)b(-.345,.027,2.74+j*.127,.69,.062,k&1?.044:.141,pl)}
@@ -1212,20 +1176,20 @@ return {groups:[...mo.values()].filter(g=>g.v.length>0),puffs,visible,V,S,D,unit
 const allDoorPaths=typeof floorDoors!=='undefined'?floorDoors:require('./model.js').floorDoors;
 const floorGates=typeof layerDefects==='function'?layerDefects:require('./model.js').layerDefects;
 const N=16,DH=3.6;
-const rnames={lab:'實作教室',read:'閱覽區',classroom:'東側教學區',office:'陽臺側辦公室',panel:'配電箱旁',open:'一般樓梯',hall:'中央連通走廊',pipe:'管道間',duct:'風管',lift:'昇降機道',safe:'室內安全梯',outer:'排煙室',inner:'特別安全梯',outdoor:'戶外安全梯',window:'外窗',edge:'外牆',slab:'樓板孔',low:'牆頂空隙',zone:'區劃門'};
-const sources=['lab','read','classroom','office','panel','open','hall','safe','outer','inner','outdoor','pipe','lift'];
+const rnames={lab:'實作教室',read:'閱覽區',classroom:'東側教學區',office:'陽臺側辦公室',open:'一般樓梯',hall:'中央連通走廊',pipe:'管道間',duct:'風管',lift:'昇降機道',safe:'室內安全梯',outer:'排煙室',inner:'特別安全梯',outdoor:'戶外安全梯',window:'外窗',edge:'外牆',slab:'樓板孔',low:'牆頂空隙',zone:'區劃門'};
+const sources=['lab','read','classroom','office','open','hall','safe','outer','inner','outdoor','pipe','lift'];
 const defects=[
  ['lab','一般梯側連通門開著','門關妥'],['open','一般梯直通實作教室','梯口有完整分隔'],['low','分間牆未到頂','牆頂隔斷'],['zone','教室側區劃門開著','區劃門關妥'],
  ['slab','管線穿樓板未封堵','貫穿處完整'],['pipe','管道間維修門開著','維修門關妥'],['duct','風管閘板未關','風管分隔有效'],['lift','電梯口防護失效','電梯口分隔有效'],
  ['safe','室內安全梯門開著','安全梯門關妥'],['outer','排煙室外門開著','排煙室外門關妥'],['inner','排煙室內門開著','排煙室內門關妥'],['outdoor','戶外梯入口敞開','戶外梯入口已分隔'],
- ['window','防火窗破損','防火窗完整'],['edge','外牆層間縫隙未封','外牆交接完整'],['panel','設備箱背面開孔','設備箱背面完整'],
+ ['window','防火窗破損','防火窗完整'],['edge','外牆層間縫隙未封','外牆交接完整'],
  ['read','閱覽區與實作教室連通','閱覽區與實作教室分隔']
 ];
 const cases=[
  ['一般梯與垂直煙流','lab',2,'main',34,'lab open','實作教室的煙直接進入一般樓梯','先看起火層，再看上方樓層。煙到達梯間與進入走廊，是兩個不同時刻。','shaft'],
  ['面積區劃與防火門','hall',2,'cut',21,'zone','區劃門連接中央走廊和東側教室','從中央走廊向右看，開關區劃門，觀察東側教室的積煙。','area'],
  ['層間區劃與穿樓板孔','lab',2,'stairs',8,'slab','樓板上的孔隙連通了上下層','實作教室的梯門已關，煙仍可沿未封填的孔隙上竄。切到全棟看連續開孔的影響。','slab'],
- ['未到頂的分間牆','lab',2,'wall',13,'low','煙可從牆頂越過分間牆','分間牆只隔到天花板下方。留意天花板內相通的空間。一般分間牆與法定區劃牆須分開認定。','use'],
+ ['未到頂的分間牆','lab',2,'wall',13,'low','煙可從牆頂越過分間牆','分間牆只隔到天花板下方。留意天花板內相通的空間。一般分間牆與法定區劃牆須分開認定。','partition'],
  ['管道間與維修門','hall',1,'network',22,'pipe','小小的維修開口可連通多層','電線管道、維修門及穿樓板處分別檢查。關閉維修門後，還要確認穿越處封堵。','pipe'],
  ['風管與防火閘門','lab',2,'network',31,'duct','門關了，風管仍可能連通兩區','觀察橫向風管與直立風管。防火閘門和貫穿部位要合併檢討。示意未計入風機與壓差。','duct'],
  ['昇降機道','hall',1,'main',29,'lift','電梯口的防護也影響垂直煙流','此情境假設各層出入口同時失去分隔。可切到設備剖面，辨認電梯井與其他管道的差別。','lift'],
@@ -1233,17 +1197,16 @@ const cases=[
  ['特別安全梯與排煙室','classroom',3,'specialview',28,'outer inner','教室、排煙室與梯間依序相連','先關內門，觀察煙進入排煙室後的位置。再關外門，對照第一道分隔的作用。','special'],
  ['戶外安全梯','office',3,'special',29,'outdoor','戶外梯也要留意鄰近開口','對照入口及外牆開口。全棟追蹤入口傳遞，鄰窗請看主題剖面。戶外氣流、風向和羽流未計算。','outdoor'],
  ['外牆、陽臺與防火窗','office',2,'balcony',11,'window edge','煙可能經外窗或樓板邊緣繞行','兩條路徑分別切換。陽臺和上下層窗距都可能影響延燒，不能只看有沒有陽臺。','edge'],
- ['設備箱與牆背','panel',2,'stairs',9,'panel','設備嵌入牆內，牆背仍要完整','配電箱背面破口會連通閱覽區和實作教室。切到構造特寫觀察嵌裝位置。','box'],
- ['異種用途與開口','classroom',5,'special',17,'outer','不同用途先核對使用類組與區劃','本例把東側教學區改成餐飲廚房示意。是否適用 B-3 組廚房的分隔規定，須核對核准用途。','use'],
  ['多路徑綜合演練','lab',1,'main',36,'lab open low duct pipe lift zone outer inner','同一個起火點，煙可以從數條路徑傳遞','逐一關閉防護缺口。即使一般梯間已分隔，煙仍可能經管線或風管到達上方樓層。','shaft'],
- ['開口與設備構造特寫','lab',2,'demo',0,'lab window slab duct panel','同一道區劃牆，五個部位都要看','逐一切換門、窗、管線、風管和設備箱。這是構造展示，切回建築剖面可播放煙流。','details'],
+ ['開口與設備構造特寫','lab',2,'demo',0,'lab window slab duct','同一道區劃牆上的門、窗、管線與風管','逐一切換門、窗、管線和風管。這是構造展示，切回建築剖面可播放煙流。','details'],
  ['直接觀察豎道上升','open',0,'shaft',8,'lab','相同秒數內，直通豎道讓煙跨越多層','起火點設在一般梯內。關上梯間與走廊之間的門，只會限制煙外溢到樓層，不會封住梯間本身。','shaft'],
  ['指定樓層開口','lab',2,'main',40,'lab open','梯間煙流穿過中間樓層，只從開口進入走廊','只有起火層和指定層開口相通。點逐層到達時間，再對比各樓層的梯間與走廊。','shaft'],
  ['從起火到延燒','lab',2,'wall',28,'low','煙先越過分間牆，另一處火源由講師指定','預設在第 24 秒讓閱覽區也起火。這個時間是教學安排，沒有根據煙霧濃度推算引燃。','time']
 ];
+const detailLesson=cases.findIndex(c=>c[3]==='demo'),pairedLesson=14,spreadLesson=15;
 function makeDef(s){return Object.fromEntries(s.split(' ').filter(Boolean).map(k=>[k,true]))}
-function initial(i=0){let [name,src,f,cam,time,ds]=cases[i];return {variant:'school',line:['main','elev'].includes(cam),lesson:i,src,f,cam,defects:makeDef(ds),time,vh:.8,vv:3.6,scope:i===16?'pair':'all',targetFloor:15,secondary:i===17?{src:'read',f:2,time:24}:null,labels:true,rate:1,topic:0,bits:15,dry:false}}
-const sourcePos={lab:[-16.05,.19],read:[-26.01,.062],classroom:[10.736,.292],office:[30.34,.25],panel:[-21.06,-1.52],open:[-8.13,-.92],hall:[-.49,-3.27]};
+function initial(i=0){let [name,src,f,cam,time,ds]=cases[i];return {variant:'school',line:['main','elev'].includes(cam),lesson:i,src,f,cam,defects:makeDef(ds),time,vh:.8,vv:3.6,scope:i===pairedLesson?'pair':'all',targetFloor:15,secondary:i===spreadLesson?{src:'read',f:2,time:24}:null,labels:true,rate:1,topic:0,bits:15,dry:false}}
+const sourcePos={lab:[-16.05,.19],read:[-26.01,.062],classroom:[10.736,.292],office:[30.34,.25],open:[-8.13,-.92],hall:[-.49,-3.27]};
 const shaftAbbr=['open','pipe','duct','lift','safe','inner','outdoor','edge','slab','window'];
 function compute(o,raw=false){
  const vv=o.vv,vh=o.vh,fl=o.f,ns=[],lookup={},edges=[],starts=[],hkeys=[-3.56,-.5,3.16];
@@ -1258,7 +1221,7 @@ function compute(o,raw=false){
  }
  for(let i=0;i<N;i++){
  let gate=floorGates(o,i),g=(k)=>node(k,i);
- for(let [k,[x,y]]of Object.entries(sourcePos))if(k!=='hall')add(k,i,x,y,2.815,k==='panel'?.58:k==='open'?1.43:2.17);
+ for(let [k,[x,y]]of Object.entries(sourcePos))if(k!=='hall')add(k,i,x,y,2.815,k==='open'?1.43:2.17);
  for(let j=0;j<hkeys.length;j++){let x=hkeys[j];add('h'+j,i,x,-3.27,2.704,.796);if(j)bridge(g('h'+(j-1)),g('h'+j))}
  lookup['hall/'+i]=g('h1');
  for(let [k,x,y,r] of [['safe',-33,.18,1.44],['pipe',-3.965,.28,.819],['duct',-.53,.43,.813],['lift',3.16,.023,1.23],['outer',18.15,-3.27,1.441],['inner',23.104,-.948,1.436],['outdoor',37.921,-.638,1.191],['slab',-18.77,-.75,.524],['low',-22,.04,.724],['edge',29.099,-4.814,.699],['window',32.899,-5.783,1.00]]){
@@ -1266,7 +1229,6 @@ function compute(o,raw=false){
  for(const d of allDoorPaths)if(gate[d.key])bridge(g(d.a),g(d.b),'h',true,d);
  if(gate.low){bridge(g('lab'),g('low'));bridge(g('low'),g('read'))}
  if(gate.slab||i+1<N&&floorGates(o,i+1).slab)bridge(g('lab'),g('slab'));
- if(gate.panel)bridge(g('lab'),g('panel'));bridge(g('panel'),g('read'));
  if(gate.duct){
  for(let [k,x] of [['ret',-16.05],['branch',-.53],['supply',10.736]])add(k,i,x,-1.17,2.98,.417,'風管');
  for(let [a,b] of [['lab','ret'],['ret','branch'],['branch','duct'],['branch','supply'],['supply','classroom']])bridge(g(a),g(b),'duct')}
@@ -1302,7 +1264,7 @@ const texts={
 area:['面積區劃與防火門','第 75、76、79、79-1、83 條','同一層內分小區。牆、該處樓板及開口上的防火設備要共同形成分隔。先追蹤走廊區劃門，再觀察有沒有風管跨過這面牆。','防火構造建築物總樓地板面積達 1,500 m² 時，一般依每 1,500 m² 區劃，牆及防火設備至少 1 小時，設備另須 1 小時阻熱性。有效自動滅火設備涵蓋的部分，得扣除該部分面積的一半。','D-3、D-4 教室、體育館等，只有列舉用途中無法分隔的部分，依第 79-1 條自成合格區劃，才可適用例外。第 11 層以上另依第 83 條。'],
 slab:['層間區劃','第 79-3、85 條','把同一處樓板翻到上一層來看。樓板要連續，管線開孔也要與樓板一起提供所需的防火性能。','連跨多層而不能逐層分隔的垂直空間，改按第 79-2 條檢討。外牆與樓板邊緣的交接也要連續。'],
 shaft:['垂直區劃與豎道','第 79-2、97、241、242 條','樓梯、昇降機道和管道間可能跨越多個樓層。先辨認火煙怎麼進去，再看上層有哪些開口讓煙離開豎道。','防火構造建築物的安全梯間、挑空、昇降階梯間、昇降機道、垂直管道間等，原則上以至少 1 小時的牆與防火設備配合該處防火構造樓板分隔。第 79-2 條對部分挑空等另有條件。','本模型刻意把不同形式的樓梯並置。法規要求的高層建築物至少要有兩座位在不同平面位置的特別安全梯，排煙室不得共用。通達 50 公尺以上或 16 層以上的直通樓梯應為特別安全梯。整棟敞開的一般梯用於示範風險。'],
-use:['異種用途與分間牆','第 79-1、86、87 條','建物內用途不同時，要依使用類組與特定用途規定判斷。先從核准圖說找出防火區劃邊界，再看區內分間牆。','以 B-3 組的廚房為例，須以至少 1 小時的牆及防火設備搭配該樓層樓板形成區劃，天花板及牆面採耐燃一級。學校廚房須先核對核定用途，不能直接套用 B-3。','D 類區劃內的分間牆依第 86 條第 1 項第 2 款採不燃材料，該款另有門窗但書。未到頂示範煙流繞行，是否違反法令應依牆的用途、圖說及適用條文判定。無窗戶居室另看第 87 條。'],
+partition:['分間牆與牆頂空隙','第 86、87 條','分間牆只做到天花板時，煙可能沿上方空隙進入鄰室。','D 類區劃內的分間牆依第 86 條第 1 項第 2 款採不燃材料，該款另有門窗但書。未到頂示範煙流繞行，是否違反法令應依牆的用途、圖說及適用條文判定。無窗戶居室另看第 87 條。'],
 pipe:['管道間、維修門與管線貫穿','第 79-2、85 條','管道間的門和管線周邊是兩條不同的路徑。先把門關好，再檢查牆內、樓板邊及追加配線後的孔隙。','先看樓板是否連續。防火構造建築物內，屬第 79 條之 2 第 1 項的垂直貫穿樓板管道間，其維修門須具一小時以上防火時效及遮煙性能。若管道間內的防火構造樓板連續，風管或管線與貫穿部位合成的構造符合第 85 條且未形成樓板缺口，四周牆壁及維修門得免適用第 79 條之 2 第 1 項。依內政部營建署 111 年 7 月 12 日營署建管字第 1111144557 號函，請核對核准圖說與現場貫穿構造。'],
 duct:['風管穿越區劃','第 85 條','風管內和風管周圍都可能成為繞行路徑。先辨認管內閘板，再追查周邊貫穿構造。','區劃牆或樓板被風管貫穿時，在貫穿處任一側的風管內設防火閘門或閘板，與貫穿處組成的構造應具至少 1 小時防火時效。防火、阻熱與遮煙要分別核對。本例為一般通風管，閘板作動過程為示意。排煙室的進排風管另須核對《各類場所消防安全設備設置標準》第 189 條及其適用條件。'],
 lift:['電梯井與昇降機間','第 79-2、242 條','井內有煙和樓層走廊有煙是兩件事。先看井道是否通到上層，再看上層的門廳能否分隔。','昇降機道開口防火設備原則上須具遮煙性能。有併同區劃的昇降機間時，按第 79-2 條第 2 項核對其入口條件。高層建築物另須核對第 242 條的昇降機間、出入口及連接走廊區劃。'],
@@ -1310,8 +1272,7 @@ safe:['室內安全梯','第 97 條第 1 款','看樓梯之前，先看人進入
 special:['特別安全梯','第 97 條第 3 款、第 241 條','室內先進入排煙室或陽臺，再進樓梯間。兩個開口的要求不同。本例採機械進排風。上方排煙、下方進風，煙量變化以簡化混合模型示意。','由室內到陽臺或排煙室，防火門至少 1 小時防火時效及半小時阻熱性。由排煙室或陽臺進入梯間，防火門至少半小時防火時效。避難層出入口等另依規定核對。','高層建築的特別安全梯及與其連接的走廊，須再看第 241 條。示範中將兩道門分開操作，以辨認哪一段受到煙影響。'],
 outdoor:['戶外安全梯','第 97 條第 2 款','樓梯設在戶外，仍要看建築外牆的鄰近開口。除了進入梯間的防火門，另須核對開口距離與防護。','一般與建築開口保持 2 公尺以上。面積不超過 1 m² 且有半小時以上防火設備的開口有例外。入口防火門原則為 1 小時以上防火時效及半小時以上阻熱性，另有室外走廊連接的例外。圖中不計風場及戶外稀釋。'],
 edge:['防火窗、外牆與陽臺','第 76、79、79-3、79-4、110 條','火煙可能從開口繞到外牆，再影響上層。區劃牆接外牆要看水平方向，樓板邊接外牆則看垂直方向。','依第 79、79-3 條，原則突出外牆面至少 50 公分。若採免突出方式，交接處的外牆長度或高度至少 90 公分，並具相應的同等以上防火時效。帷幕牆也須檢討交接。','防火窗須核對整組構造及性能。外牆另須檢查第 79-4 條與防火間隔等適用要求。畫面以連通路徑示意，未計風向、外部羽流、火焰輻射或玻璃破裂時機。'],
-box:['設備控制箱','第 85-1 條','箱門關上時仍要檢查牆背。電氣、給排水、消防或空調控制箱安裝於區劃牆時，原有的防火性能不可遭破壞。','嵌入式控制箱所在的區劃牆仍須至少有 1 小時防火時效。檢查背面牆體、安裝方式與管線孔隙。'],
-details:['防火門窗及其他開口','第 75、76、85、85-1 條','常時關閉式防火門不可裝門止，免用鑰匙即可開啟，人通過後可自行關閉。常時開放式防火門需有火災時能自動關閉的機制，平時能隨時關閉。','門扇、框、五金、嵌裝玻璃與配件都屬門窗組件。防火捲門也需依規定附設防火門。區劃開口用何種防護，須依各條文與核准資料判斷。','從防火區劃接到防火時效時，可以問自己要查的是遮焰、阻熱、承載，還是另外要求的遮煙。構件試驗的分鐘數不能換算成安全避難倒數。'],
+details:['防火門窗及其他開口','第 75、76、85 條','常時關閉式防火門不可裝門止，免用鑰匙即可開啟，人通過後可自行關閉。常時開放式防火門需有火災時能自動關閉的機制，平時能隨時關閉。','門扇、框、五金、嵌裝玻璃與配件都屬門窗組件。防火捲門也需依規定附設防火門。區劃開口用何種防護，須依各條文與核准資料判斷。','從防火區劃接到防火時效時，可以問自己要查的是遮焰、阻熱、承載，還是另外要求的遮煙。構件試驗的分鐘數不能換算成安全避難倒數。'],
 high:['樓層與構造的差別','第 80 至 84-1、241、242 條','第 11 層以上除檢討垂直區劃外，依第 83 條，樓地板面積超過 100 m² 原則按每 100 m² 檢討。牆面自地板 1.2 公尺以上及天花板均耐燃一級時，可依 200 m²。室內牆面及天花板含底材均耐燃一級時，可依 500 m²。H-2、有效自動滅火設備及阻熱性另核對各款。','非防火構造另依主要構造材料檢討。第 80 條的不燃材料情形原則每 1,000 m²， 第 81 條木造等可燃材料情形原則每 500 m²，並有牆體、突出、開口等規定。第 82 條另有特定用途例外，第 84、84-1 條另涉及連棟、外牆及屋頂。'],
 time:['從煙流回到避難時間','建築物防火避難安全性能驗證技術手冊','避難目標是讓人員完成避難所需的時間小於環境變得危險前可用的時間。防火區劃有助於延後其他空間受到火煙影響的時間。','人員需要的避難時間包括察覺、反應、移動等。可用時間要按能見度、熱、毒性等適用條件評估。本模型只標路徑和煙前緣，不給出任何空間的安全可用秒數。']
 };
@@ -1331,14 +1292,13 @@ const refsList=[
  ['芝加哥天使聖母學校火災，1959 年 NFPA 調查報告重刊','https://olafire.com/NFPAReport.asp']
 ];
 const boats=[
- ['四種區劃一起看','main',15,'同一處進水，分隔決定水能走多遠','左上供水管破裂。試著只封住甲板開口，再關同層水密門，觀察中間樓梯與底層的變化。','area'],
+ ['三種區劃一起看','main',15,'同一處進水，分隔決定水能走多遠','左上供水管破裂。試著只封住甲板開口，再關同層水密門，觀察中間樓梯與底層的變化。','area'],
  ['面積區劃','doll',1,'同一層用艙壁分小區，開口由水密門保護','底層船殼破損。艙壁上的門打開，水便從第一艙流到第二艙。','area'],
  ['層間區劃','doll',2,'甲板開口讓水流到下一層','上層供水管破損。上方甲板有開口，水才能流到中層。對應校舍樓板周邊與穿孔的連續性。','slab'],
  ['豎道區劃','doll',4,'跨三層的樓梯讓不同樓層相通','比較梯間入口和下端出口。船中的水往下流，建築物受熱的煙常往上竄。','shaft'],
- ['異種用途區劃','doll',8,'把機艙與設備艙分開，限制受損範圍','機艙與相鄰設備艙按用途分隔。回到建築，先核對使用類組以及依法應分隔的場所。','use'],
  ['乾艙與拆層','split',0,'三層甲板、十二個艙室和一座共用梯間','在拆層視角先找三片甲板和中間的樓梯。切回全船，再看進水路徑。','shaft']
 ];
-const optsBoat=[['同層水密門開啟','同層水密門關妥'],['上層甲板開口未封','上層甲板完整'],['梯間上、下通道開啟','梯間端部已分隔'],['不同用途艙室相通','用途分隔完整']];
+const optsBoat=[['同層水密門開啟','同層水密門關妥'],['上層甲板開口未封','上層甲板完整'],['梯間上、下通道開啟','梯間端部已分隔'],['底層右側水密門開啟','底層右側水密門關妥']];
 const camOpts={main:'全棟剖面',elev:'正面樓層',shaft:'垂直豎道',cut:'鄰近三層',floor:'單層俯視',stairs:'一般梯及室內安全梯',wall:'未到頂的牆',network:'管道與電梯',plant:'維修門特寫',doorview:'走廊區劃門',special:'特別安全梯及戶外梯',specialview:'排煙室特寫',balcony:'陽臺與防火窗',exterior:'外觀透視',roof:'屋頂設備',demo:'開口構造特寫'};
 const bCam={main:'整船剖面',doll:'移開上層建築',split:'分層拆解',floor2:'上層甲板',floor1:'中層甲板',floor0:'底層甲板',door:'門洞特寫',exterior:'船身外觀'};
 
@@ -1413,7 +1373,7 @@ const col={ink:'#102f44',line:'#647982',sea:'#006d66',hot:'#bc3b10',water:'#006e
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),sl=s=>s==null?'—':Number(s).toFixed(1),toSec=s=>s==null?'未連通':sl(s)+' 秒';
 const chinese='"PingFang TC","Microsoft JhengHei","Heiti TC",sans-serif';
 const roundAt=(v,n=1)=>Math.round(v*10**n)/10**n;
-const viewRatios={main:.82,elev:.818,exterior:.851,cut:.308,stairs:.553,special:.554,network:.565,shaft:1.682,balcony:.751,floor:.414,wall:.551,plant:.555,demo:.45,doorview:.586,specialview:.485,ventview:.566,roof:.419};
+const viewRatios={main:.82,elev:.818,exterior:.851,cut:.308,stairs:.553,special:.554,network:.565,shaft:1.682,balcony:.751,floor:.414,wall:.551,plant:.555,demo:.531,doorview:.586,specialview:.485,ventview:.566,roof:.419};
 function ratioFor(o){if(o.cam==="studio")return plan(o).ratio;return o.variant==='ship'?({main:.448,exterior:.521,split:.529,doll:.419,door:.551}[o.cam]||.354):viewRatios[o.cam]||.82}
 const tube=k=>['duct','branch','ret','supply'].includes(k),isV=k=>shaftAbbr.includes(k);
 function shotFor(o,shots){if(o.variant==="school")return null;if(o.valves!=null||o.wetSource!=null||o.dry&&o.bits)return null;if(o.gateRows&&Object.keys(o.gateRows).length)return null;if(o.variant==='school'&&o.scope&&o.scope!=='all'&&o.cam!=='demo')return null;
@@ -1454,7 +1414,7 @@ function annotations(o){
  if(o.cam==='studio')return plan(o).labels;
  let ship=o.variant==='ship',f=o.f*3.6,c=o.cam,K=col;
  if(ship){
- let z=o.topic===1||o.topic===4?0:7.08,wet=isFlooding(o);
+ let z=o.topic===1?0:7.08,wet=isFlooding(o);
  if(c==='exterior')return [[],[]];
  if(c==='door')return [[['水密艙壁',[-10.62,-3.22,z+2.15],K.amber]],[[(o.bits&1)?'門洞敞開':'水密門關妥',[-10.32,-1.68,z+1.25],K.hot]]];
  if(c.startsWith('floor')){let z=+c.at(-1)*3.54;return [[['左側艙室',[-14,1,z+1]],['中央梯間',[0,-1,z+1]],['右側艙室',[13.6,1,z+1]]],[['水密門',[-10.37,-1.69,z+1.41]],['艙壁',[10.62,-3.14,z+1.71]]]]}
@@ -1462,16 +1422,15 @@ function annotations(o){
  if(o.topic===1)return [[[wet?'船殼破口':'破口封閉',[-17.45,4,1.87],K.water],['分隔艙壁',[-10.62,-3.211,2.49],K.amber]],[[o.bits&1?'門洞敞開':'水密門關妥',[-10.32,-1.67,1.345],K.hot],[o.affected?.includes(1)?'隔艙進水':'隔艙乾燥',[-5.7,-2.25,o.bits?.57:.06],K.water]]];
  if(o.topic===2)return [[[wet?'上層進水':'停止進水',[-17.42,4,top+1.82],K.water],['甲板開口',[-15.07,-1.45,top],K.hot]],[[o.affected?.includes(10)?'水流到下一層':'下層乾燥',[-14.20,-2.32,top/2+.29],K.water],['完整甲板',[-6.53,-3.11,top/2-.18],K.sea]]];
  if(o.topic===3)return [[[wet?'上層進水':'停止進水',[-8.57,4,top+1.85],K.water],['梯間入口',[-2.53,-1.72,top+1.34],K.purple]],[['跨層梯間',[-.83,-.61,2.77],K.purple],[o.affected?.includes(3)?'底層相鄰艙進水':'底層相鄰艙乾燥',[7.41,-1.91,.53],K.water]]];
- if(o.topic===4)return [[['客艙',[14.73,.22,top+1.07],K.sea]],[[wet?'機艙進水':'停止進水',[5.15,.142,1.12],K.hot],['用途分隔',[10.65,-3.18,1.91],K.hot],['設備艙',[15.23,-.322,1.09],K.sea]]];
- return [[[wet?'上層進水':'停止進水',[-17.39,4,top+1.84],K.water],['同層艙壁',[-10.62,-3.25,top+2.44],K.amber],['跨層梯間',[.02,-1.179,top-.48],K.purple]],[['分層甲板',[-15.125,-2.433,top-.163],K.water],['水密門',[-10.294,-1.55,1.27],K.hot],['機艙與設備艙',[10.62,-3.19,1.34],K.hot]]]
+ return [[[wet?'上層進水':'停止進水',[-17.39,4,top+1.84],K.water],['同層艙壁',[-10.62,-3.25,top+2.44],K.amber],['跨層梯間',[.02,-1.179,top-.48],K.purple]],[['分層甲板',[-15.125,-2.433,top-.163],K.water],['水密門',[-10.294,-1.55,1.27],K.hot],['右側水密門',[10.62,-3.19,1.34],K.hot]]]
  }
  K={ink:'#293d40',purple:'#33484c',hot:'#293d40',sea:'#166960',amber:'#405154',water:'#364b51'};let p=(x,y,z)=>[x,y,f+z];
- if(c==='demo')return [[['防火門與門弓器',[-5.04,-.186,2.628],K.sea],['風管防火閘門',[1.812,-.481,3.04],K.sea],['嵌裝設備箱',[4.771,-.418,2.244],K.hot]],[['固定式防火窗',[-1.639,-.033,1.586],K.water],['管線與貫穿部位',[1.94,-.235,1.312],K.hot]]];
+ if(c==='demo')return [[['防火門與門弓器',[-5.04,-.186,2.628],K.sea],['風管防火閘門',[1.812,-.481,3.04],K.sea]],[['固定式防火窗',[-1.639,-.033,1.586],K.water],['管線與貫穿部位',[1.94,-.235,1.312],K.hot]]];
  if(c==='shaft')return [[['一般樓梯',[-8,0,56]],['昇降機道',[3.09,1,55]]],[['管道間',[-3.547,.041,1.4]],['通風豎井',[-.55,.065,1.443]]]];
- if(c==='wall')return [[['分間牆頂',p(-22,-2,o.defects.low?2.265:3.32),K.amber],['設備箱',p(-20.884,-1.815,1.741),K.hot]],[['閱覽區',p(-26.1,1,.899)],['實作教室',p(-18.84,.335,.725)]]];
+ if(c==='wall')return [[['分間牆頂',p(-22,-2,o.defects.low?2.265:3.32),K.amber]],[['閱覽區',p(-26.1,1,.899)],['實作教室',p(-18.84,.335,.725)]]];
  if(c==='doorview')return [[['區劃牆',p(5.738,-4.377,2.974),K.hot]],[['走廊防火門',p(5.804,-3.338,1.32),K.sea]]];
  if(c==='specialview')return [[['教室',p(11.7,2.4,1.01)],['排煙室',p(18,1.03,2.27),K.purple],['樓梯間',p(23.31,.411,1.743),K.sea]],[['第一道門',p(15.9,-3.27,1.34),K.sea],['第二道門',p(20.4,-3.27,1.34),K.purple]]];
- if(c==='stairs')return [[['室內安全梯',p(-34.997,-2,1.48),K.sea],['分間牆頂',p(-22,-2,o.defects.low?2.265:3.32),K.amber],['設備箱',p(-20.884,-1.815,1.741),K.hot]],[['閱覽區',p(-26.1,1,.899)],['實作教室',p(-16.546,.566,.649)],['一般樓梯',p(-8.495,-1.5,.887),K.hot]]];
+ if(c==='stairs')return [[['室內安全梯',p(-34.997,-2,1.48),K.sea],['分間牆頂',p(-22,-2,o.defects.low?2.265:3.32),K.amber]],[['閱覽區',p(-26.1,1,.899)],['實作教室',p(-16.546,.566,.649)],['一般樓梯',p(-8.495,-1.5,.887),K.hot]]];
  if(c==='network'||c==='plant'||c==='ventview'||c==='doorview')return [[['管道間',p(-3.714,.895,2.45),K.sea],['風管閘板',p(-.49,.073,1.442),K.amber],['區劃牆',p(5.715,-4.511,2.929),K.hot]],[['維修門',p(-2,-1.12,1.18)],['電梯井',p(2.9,.079,1.452),K.water],['防火門',p(5.804,-3.33,1.264),K.hot]]];
  if(c==='special'||c==='specialview')return [[['排煙室',p(18.26,.804,2.37),K.purple],['特別安全梯',p(23.572,1.16,1.79),K.purple],['戶外安全梯',p(38.217,-1.212,1.85)]],[['第一道門',p(15.9,-3.27,1.34),K.sea],['第二道門',p(20.4,-3.27,1.34),K.sea],['陽臺',p(29.806,-6.65,.265),K.water]]];
  if(c==='balcony')return [[['外牆交接',p(29.186,-4.644,.236)],['防火窗',p(33.103,-4.451,1.777),K.water]],[['陽臺',p(30.021,-6.733,.286),K.sea],['戶外梯',p(38.25,-1.352,.672)]]];
@@ -1710,7 +1669,7 @@ function draft(g,f,o,G,front=false){
  if(['ordinary','floors','lift','pipe','window'].includes(id)&&l<0){
  if(id==='window')desk2(c,z);else if(!z)pile(a+(id==='floors'?2.31:2.49),z)
  }
- if(['area','box','low','vent'].includes(id)){for(let x of [l+1.66,l+4.58])desk2(x,z)}
+ if(['area','low','vent'].includes(id)){for(let x of [l+1.66,l+4.58])desk2(x,z)}
  if(id==='bed'){let x=l<0?-4.02:2.72;box(x-1.14,z+.379,2.25,.22,'#f4f7f6',1.02,pencil);for(let j of [-1.052,1.019])line(x+j,z,x+j,z+.74,1.04,pencil);box(x-.999,z+.61,.44,.089,'#fff',.787,pencil)}
  }
  if(id==='special'||id==='inside'){pile(a+2.04,0);
@@ -1763,7 +1722,6 @@ function draft(g,f,o,G,front=false){
  floor(a-.067,r+.067,0);floor(a-.067,r+.067,H+.176);wall(a,0,H);wall(r,0,H);
  if(id==='lining'&&o.proof==='a')for(let x of [a+.116,r-.121]){line(x,.002,x,H,1.17,pencil);for(let j=.08;j<H;j+=.147)line(x-.059,j-.052,x+.055,j+.05,.71,pencil)}
  if(id==='low'||id==='bed'){wall(0,0,nv?2.529:3.605);line(a,2.53,r,2.53,1.107,pencil,[6,4]);for(let x=a+.737;x<r;x+=2.158)line(x,2.53,x,3.6,.573,greyline)}
- if(id==='box'){wall(0,0,.78);wall(0,2.113,1.487);box(-.479,.789,.438,1.317,'#eff1f0',1.198,pencil);for(let j=0;j<5;j++)line(-.39,1.04+j*.17,-.15,1.04+j*.17,.97);if(!nv)wall(.04,.787,1.345);else line(.06,.83,.06,2.1,.866,pencil,[2,2])}
  if(id==='area'||id==='vent')door(0,0,id==='vent'?nw:nv,id==='area'?'防火門':'');
  if(id==='vent'){for(let j of [2.808,3.261])line(-3.745,j,3.745,j,1.46,carbon);for(let v of [-3.715,3.699])line(v,2.698,v,3.254,1.26);
  line(nv?-.382:0,nv?3.015:2.786,nv?.382:0,nv?3.015:3.271,2.962,nv?carbon:jadeline)}
@@ -1792,7 +1750,7 @@ function floorWords(g,o,f,G,t){
  if(id==='outside'){tag('梯門與鄰窗分處不同剖切面',-3.15,ty,pencil,.768,w*.577);tag('戶外安全梯',r-1.29,ty,carbon,.91,w*.34)}return
  }
  tag(z[0].label,z[0].l*.5,by);tag(z[1].label,z[1].r*.5,by);
- tag(id==='bed'||id==='low'?(o.mask&1?'分間牆未到頂':'牆頂完整分隔'):id==='vent'?(o.mask&1?'風管閘板開啟':'風管閘板關閉'):id==='box'?(o.mask&1?'箱背留有孔隙':'箱背完整'):'防火區劃牆',0,ty,carbon,.914,w*.859)
+ tag(id==='bed'||id==='low'?(o.mask&1?'分間牆未到頂':'牆頂完整分隔'):id==='vent'?(o.mask&1?'風管閘板開啟':'風管閘板關閉'):'防火區劃牆',0,ty,carbon,.914,w*.859)
 }
 
 // Per-room geometry and state. Upper layers and transfer paths are
@@ -1990,7 +1948,7 @@ function paintStudio(canvas,back,f,m,o,G,t,tex,args={}){
 // Front-elevation symbols of openings outside the literal cutting plane.
 // World rectangles align hit areas with symbols in the section.
 const floorSymbols=[
- ['slab',-19.51,-18.12,-.32,.65],['panel',-21.64,-20.12,.58,2.16],
+ ['slab',-19.51,-18.12,-.32,.65],
  ['duct',-1.28,.29,1.22,2.79],['window',31.82,33.81,.96,2.45],['edge',27.01,28.71,-.22,.5]
 ];
 function drawFloorParts(g,f,o,i,z,line,gate){
@@ -2006,9 +1964,8 @@ function drawFloorParts(g,f,o,i,z,line,gate){
    if(k==='slab')q(c,.08,c,.87);continue
   }
   q(l,b,l,t);q(l,t,r,t);q(r,t,r,b);
-  if(k==='panel'||k==='window'||k==='duct')q(l,b,r,b);
+  if(k==='window'||k==='duct')q(l,b,r,b);
   if(k==='window'){if(!open)q(c,b,c,t);else q(l,b,r,t,1.4)}
-  else if(k==='panel'){if(open){q(l,b,r,t);q(r,b,l,t)}else q(l+.23,t-.41,r-.22,t-.41)}
   else if(k==='duct'){if(open)q(l,(b+t)/2,r,(t+b)/2,1.61);else q(c,b,c,t,1.61)}
   else if(open){q(l,t-.06,r,t-.06,1.44);q(r,t,r+.51,t-.47,1.11)}
   else if(k==='lift'){q(c,b,c,t);q(l,b,r,b)}
@@ -2399,7 +2356,7 @@ const floors=Array.from({length:16},(_,i)=>(i+1)+'F');
 for(let id of ['floor','floorB','targetFloor'])html(id,opts(floors));
 for(let id of ['source','sourceB'])html(id,opts(byId(sources)));
 const fieldIds=defects.map(d=>d[0]);
-const startSchool=()=>({...initial(8),line:false,cam:"main",time:28}),newBoat=(i=0)=>({...initial(),variant:'ship',topic:i,cam:boats[i][1],dry:i===5,bits:boats[i][2],f:0,time:0});
+const startSchool=()=>({...initial(8),line:false,cam:"main",time:28}),newBoat=(i=0)=>({...initial(),variant:'ship',topic:i,cam:boats[i][1],dry:i===4,bits:boats[i][2],f:0,time:0});
 const compareSettings=o=>{if(fanPair()&&o===opt)return o.refFan?{...o,...o.refFan,refFan:undefined,fanCompare:false}:fanReference(o);if(duo&&o.alt&&!o.real)return pinRight(o);if(o.section)return {...o,mask:o.section==='plastic'?0:1,steps:undefined};if(o.cam==='studio')return {...opposite(o),steps:undefined};let clone={...o,steps:undefined};if(isBoat()){clone.valves=undefined;clone.bits=marineMask(o)?0:boats[o.topic][2]||15;clone.dry=false}
  else{clone.gateRows=undefined;clone.defects=Object.values(o.defects).some(Boolean)?{}:makeDef(cases[o.lesson][5])}return clone}
 function fresh(v,previous){let obj={...v,defects:{...v.defects}},m;
@@ -2463,10 +2420,10 @@ function loadScenario(s){play(false);picking=false;opt={...s};duo=false;cs=empty
 function tab(which){if(onlyPenetrations)return;let curr=currentTab();if(which===curr)return;memo[curr]={s:{...opt},pair:duo,cam:cs};let last=memo[which];if(last){picking=false;play(false);opt={...last.s};duo=last.pair;cs=last.cam;$('side').scrollTop=0;rebuild(true)}else if(which==='unit')switchTopic(0);else loadScenario(which==='ship'?newBoat():startSchool())}
 function refreshGate(){if(inStudio())return;
  let small=isBoat()?optsBoat.map((d,i)=>[i,...d]):defects;
- let keys=isBoat()?(opt.topic===0||opt.topic===5?[0,1,2,3]:[opt.topic-1]):[...new Set([...cases[opt.lesson][5].split(' '),...fieldIds.filter(k=>opt.defects[k])])].filter(k=>fieldIds.includes(k));
+ let keys=opt.cam==='demo'?cases[detailLesson][5].split(' '):isBoat()?(opt.topic===0||opt.topic===4?[0,1,2,3]:[opt.topic-1]):[...new Set([...cases[opt.lesson][5].split(' '),...fieldIds.filter(k=>opt.defects[k])])].filter(k=>fieldIds.includes(k));
  const make=(a)=>a.map(k=>'<label class="check"><input type="checkbox" data-gate="'+k+'"><span></span></label>').join('');
  html('quick',make(keys));let remaining=small.map(t=>t[0]).filter(k=>!keys.includes(k));
- show('extras',!isBoat()&&remaining.length>0);html('more',make(isBoat()?[]:remaining));put('moreTitle','其餘 '+remaining.length+' 個部位');
+ show('extras',!isBoat()&&opt.cam!=='demo'&&remaining.length>0);html('more',make(isBoat()||opt.cam==='demo'?[]:remaining));put('moreTitle','其餘 '+remaining.length+' 個部位');
  for(let input of document.querySelectorAll('[data-gate]')){
  let k=input.dataset.gate;
  input.onchange=()=>{if(isBoat()){let b=marineSet(opt)[+k],d=marineMask(opt);saveMarine(opt,(d&b)===b?d&~b:d|b);if(opt.dry){opt.dry=false;opt.topic=0;opt.cam='doll';cs=emptyCamera();rebuild(true);return}}
@@ -2497,12 +2454,12 @@ function refreshTitle(){updateModes();syncOrbit();syncDoorLegend();if(inStudio()
  put('wetResult',!isFlooding(opt)?'由上而下辨認樓層、艙壁及交通開口。':result.shaftWet?'進水已經穿過中央梯間。':'本情境未經中央梯間傳遞。');
  put('feedback',opt.cam==='exterior'?'切換整船剖面可看見艙內狀態。':duo?'左圖 '+affected.length+' 艙進水，右圖 '+panes[1].m.opts.affected.length+' 艙進水。':!isFlooding(opt)?'拆層只改變觀看位置，實際甲板彼此相接。':opt.cam==='split'?'拆層圖保留各層積水位置。切回整船剖面可看連續的水流。':'目前有 '+affected.length+' 艙進水。每次切換都從乾艙重算。')}
  else{
- put('number',demo?'建築構造　防火區劃牆':'16 層教學樓　'+(opt.f+1)+'F '+rnames[opt.src]+'起火');let def=cases[opt.lesson];let mismatch=!!opt.gateRows||opt.scope!==(opt.lesson===16?'pair':'all')||opt.src!==def[1]||opt.f!==def[2]||Object.keys(opt.defects).filter(k=>opt.defects[k]).sort().join()!==def[5].split(' ').sort().join();
- put('title',demo?cases[14][6]:opt.cam==='roof'?'屋頂機房與通風設備':duo?'同一個起火點，比較開口對煙流的影響':mismatch?'改變分隔條件，觀察煙流能到達的範圍':v[6]);
- put('lessonLine',demo?cases[14][7]:v[7]);
+ put('number',demo?'建築構造　防火區劃牆':'16 層教學樓　'+(opt.f+1)+'F '+rnames[opt.src]+'起火');let def=cases[opt.lesson];let mismatch=!!opt.gateRows||opt.scope!==(opt.lesson===pairedLesson?'pair':'all')||opt.src!==def[1]||opt.f!==def[2]||Object.keys(opt.defects).filter(k=>opt.defects[k]).sort().join()!==def[5].split(' ').sort().join();
+ put('title',demo?cases[detailLesson][6]:opt.cam==='roof'?'屋頂機房與通風設備':duo?'同一個起火點，比較開口對煙流的影響':mismatch?'改變分隔條件，觀察煙流能到達的範圍':v[6]);
+ put('lessonLine',demo?cases[detailLesson][7]:v[7]);
  put('gateHelp',demo?'點圖上的構件或標字，觀察開口處的構造變化。':opt.scope==='all'?'同名開口套用於各層，從切換的時刻開始生效。':'未選樓層的出入口與牆面按完整分隔。風管、穿樓板孔與外牆層間縫仍套用各層。');
  put('setTitle',demo?'切換構造狀態':'切換開口與通道');
- if(demo||opt.cam==='roof'){put('live',demo?'構造展示':'屋頂設備展示');put('wetResult',demo?'牆面的五處開口分別控制。':'切回樓層剖面可播放煙流。');put('feedback',demo?'門窗、風管、管線與嵌裝箱都可能影響區劃完整性。':'屋頂展示水箱、機房及空調設備。')}
+ if(demo||opt.cam==='roof'){put('live',demo?'構造展示':'屋頂設備展示');put('wetResult',demo?'牆面的四處開口可分別操作。':'切回樓層剖面可播放煙流。');put('feedback',demo?'點選門、窗、管線與風管，觀察區劃牆上的四處開口。':'屋頂展示水箱、機房及空調設備。')}
  html('caution','<strong>教學示意</strong>　簡化直線動線，僅供比較煙流。未推算閃燃、門扇受熱失效或避難時限。');
  $('floor').value=opt.f;$('source').value=opt.src;$('horizontal').value=opt.vh;$('vertical').value=opt.vv;$('rate').value=String(opt.rate);
  put('event2',opt.secondary?sl(opt.secondary.time)+' 秒　'+(opt.secondary.f+1)+'F '+rnames[opt.secondary.src]:'未加入其他火源');$('remove').disabled=!opt.secondary;
@@ -2543,7 +2500,7 @@ function flip(){
 }
 function camChange(cam){
  if(cam==='roof'||cam==='demo')stopDemo();
- opt.cam=cam;opt.line=false;if(cam==='demo'&&opt.lesson!==14){opt.lesson=14;refreshGate()}if(cam!=='demo'&&opt.lesson===14)opt.lesson=0;
+ opt.cam=cam;opt.line=false;if(cam==='demo'&&opt.lesson!==detailLesson){opt.lesson=detailLesson;refreshGate()}if(cam!=='demo'&&opt.lesson===detailLesson)opt.lesson=0;
  if(cam==='roof')duo=false;cs=emptyCamera();rebuild(true)
 }
 function toggleDuo(){if(opt.section)return;stopDemo();if(inStudio()&&opt.real&&!duo)opt.proof="a";if(inStudio()&&(opt.real&&[12,13].includes(opt.unit)||!opt.real&&!numPaths(opt.unit)))return;if(!isBoat()&&opt.cam==='roof'||isBoat()&&opt.dry)return;duo=!duo;cs=emptyCamera();rebuild(false)}
@@ -2668,13 +2625,12 @@ function titleCase(o,G){
  if(o.unit===0&&!o.steps&&o.mask===0)return '第一道門關閉，煙留在教室這一側';
  if(o.unit===7)return '穿牆孔、樓板孔與維修門，分三段觀察煙流';
  if(o.steps?.length>1&&o.unit===0)return ['兩道門都已關閉，留意各區原有的積煙','教室側開門，觀察煙如何進入排煙室','教室側已關，排煙室仍與梯間相通','兩道門都開啟，煙可經排煙室進入梯間'][o.mask];
- if(o.steps?.length>1&&![1,5,6,9,10,12].includes(o.unit))return title+'的開口會影響煙流路徑';
+ if(o.steps?.length>1&&![1,5,6,9,12].includes(o.unit))return title+'的開口會影響煙流路徑';
  if(o.unit===0)return ['第一道門關妥，限制教室煙流進入排煙室','第一道門已開，第二道門仍隔開梯間','教室側防火門先隔開起火區','兩道門都敞開，觀察煙能否進入梯間'][o.mask];
  if(o.unit===1)return ['分隔完整時，兩條路徑都受到阻隔','入口敞開，室內火煙可直接逼近平台','梯門關著，火煙仍能從鄰窗逼近平台','入口和鄰窗都會影響戶外平台'][o.mask];
  if(isTrial(o.unit))return '自由選點，觀察起火處與煙流路徑';
  if(o.unit===9)return windowIsOpen(o,false)&&windowIsOpen(o,true)?'上下外窗連通，煙能沿外牆進入上層':o.mask&2?'樓板邊縫讓火煙繞過外窗':'上下外窗有一處阻隔，外牆煙路中斷';
  if(o.unit===5||o.unit===12)return o.mask?'分間牆未到頂，煙可越過牆頂':'分間牆接到樓板，牆頂通道封閉';
- if(o.unit===10)return o.mask?'設備箱背面留孔，煙可穿過區劃牆':'設備箱背面已封堵';
  if(!o.mask&&numPaths(o.unit))return title+'的開口已分隔';
  if(o.unit===11||o.unit===14)return '改變起火位置，觀察室內煙層';if(o.unit===6&&o.mask!==1)return '區劃門和風管形成兩條不同路徑';
  if(isTrial(o.unit))return '自由選點，觀察起火處與煙流路徑';
@@ -2694,7 +2650,6 @@ function themeNote(o){
  '下層管線穿牆孔、管道間樓板孔和上層維修門可獨立操作。先看樓板是否連續，再核對貫穿構造。詳見「原理與法規」內的營建署函。',
  '煙到電梯井之後，上層梯廳是否受影響還要看井道開口。',
  '比較外窗及樓板與外牆的交接縫。陽臺外側的煙流只畫傳遞方向。',
- '設備箱安裝完成後，要查背板與牆體交界的完整性。'
  ][o.unit]||'已改為自由選點。原試驗的閃燃與煙流時間不套用到此情境。'
 }
 function sourceWord(o,G){return o.exact?G.layout.zones[o.exact.z].label+'（圖上選點）':chapters[o.unit][o.point+3]}
@@ -2711,7 +2666,7 @@ function refreshTheme(){
  down('gas',!o.chair);down('seatFire',o.chair);down('aSide',o.proof==='a'&&!duo);down('dSide',o.proof==='d'&&!duo)
  }else{
  html('choosePos',opts(chapter.slice(3,6))+(o.exact?'<option value="-1">'+sourceWord(o,G)+'</option>':''));$('choosePos').value=o.exact?-1:o.point;
- let gap=[5,7,8,9,10,12].includes(i);
+ let gap=[5,7,8,9,12].includes(i);
  html('switchControls',chapter.slice(6,8).map((name,j)=>{
  if(!name)return '';
  if(i===9&&j===0&&typeof o.upperWindow==='boolean')name='上下層外窗（分開設定）';let cls=(gap&&!(i===7&&j===1))||i===6&&j===0,flag=(o.mask&(1<<j))>0;
@@ -3081,15 +3036,15 @@ function hintFor(){
  const t=inStudio()?[
   '點兩道門或風口切換，點樓梯一起開關兩道門','點梯門、鄰窗或戶外梯切換','點門或室內安全梯切換','點上下層梯口分別切換，點樓梯一起切換',
   '點區劃門切換開關','點分間牆切換到頂或留縫','點風管切換閘門，點下方的門切換開關','點下層穿牆孔、樓板孔或上層維修門，各自切換',
-  '點上下兩層電梯口，各自切換分隔','點上下兩扇窗或樓板邊縫，各自切換','點設備箱切換背面封堵狀態','點火源切換火勢擴大示意',
+  '點上下兩層電梯口，各自切換分隔','點上下兩扇窗或樓板邊縫，各自切換',null,'點火源切換火勢擴大示意',
   '點分間牆切換到頂或留縫','點各樓層梯口切換分隔','點火源切換火勢擴大示意'
- ][opt.unit]:opt.cam==='demo'?'門、窗、管線、風管、設備箱都能直接點選':'點門切換單層，點樓梯切換整座梯的門';
+ ][opt.unit]:opt.cam==='demo'?'點門、窗、管線或風管，切換各處的分隔狀態':'點門切換單層，點樓梯切換整座梯的門';
  if(fanPair())return '兩圖門況同步，進排風可分別點選';
  return (duo?'兩圖可分別操作　':'')+t
 }
 const actionWords={
  playback:['已暫停','播放中'],heater:['停止加熱','加熱中'],damper:['閘板可閉合','閘板固定開啟'],
- inlet:['無進水','進水'],door:['關閉','開啟'],group:['全關','全開'],low:['到頂','留縫'],duct:['關閉','開啟'],window:['完整','破損'],outerWindow:['關閉','開啟'],panel:['封堵','留孔'],slab:['封堵','留縫'],edge:['封堵','留縫'],lift:['分隔','連通'],open:['分隔','連通'],heat:['局部火源','火勢擴大'],boat:['關閉','開啟'],stairs:['分隔','連通'],vent:['停機','運轉'],lining:['石膏板','合板'],sofa:['有阻隔布','無阻隔布'],fuel:['氣體燃燒器','扶手椅']
+ inlet:['無進水','進水'],door:['關閉','開啟'],group:['全關','全開'],low:['到頂','留縫'],duct:['關閉','開啟'],window:['完整','破損'],outerWindow:['關閉','開啟'],slab:['封堵','留縫'],edge:['封堵','留縫'],lift:['分隔','連通'],open:['分隔','連通'],heat:['局部火源','火勢擴大'],boat:['關閉','開啟'],stairs:['分隔','連通'],vent:['停機','運轉'],lining:['石膏板','合板'],sofa:['有阻隔布','無阻隔布'],fuel:['氣體燃燒器','扶手椅']
 };
 function detailsFor(a,idx=0){
  if(a.zoom)return {now:cs.detail===a.i?'細部':'全棟',next:cs.detail===a.i?'回到全棟':'放大這層'};
@@ -3111,7 +3066,7 @@ function csForFrame(f){return f.sc/Math.min(f.w*.90/80,f.h*(opt.labels?.817:.934
 function modeForUnit(i,bit){
  if(i===5||i===12)return 'low';if(i===6&&bit===1)return 'duct';if(i===7&&bit===1)return 'slab';
  if(i===8)return 'lift';if(i===9)return bit===1?'outerWindow':'edge';
- if(i===10)return 'panel';if(i===3||i===13)return 'open';return 'door'
+ if(i===3||i===13)return 'open';return 'door'
 }
 function gateUnit(o,k,i){
  if(o.cam==='studio'){
@@ -3278,13 +3233,13 @@ function checkDirect(d,s,expect){
   d.refFan={ventBase:ref.ventBase,ventLog:ref.ventLog||[]}
  }else if(!d.real&&s.alt&&typeof s.alt==='object'){
   let b={...d,steps:undefined,pipeFloor:undefined,wetSource:undefined,upperWindow:undefined,extraLandings:undefined,gateRows:undefined,valves:undefined,ventLog:undefined,...s.alt,variant:d.variant,unit:d.unit,cam:d.cam,real:false,fanCompare:false,alt:undefined,refFan:undefined};
-  let other=validated({version:1,model:b,duo:false,cs:emptyCamera()}).o;
+  let other=validated({version:2,model:b,duo:false,cs:emptyCamera()}).o;
   d.alt=copyParts(other)
  }
 }
 
 // Direct manipulation of a building opening and groups of stair doors.
-const gateNames={safe:'室內安全梯門',open:'一般梯入口',outer:'第一道門（教室側）',inner:'第二道門（梯間側）',outdoor:'戶外安全梯門',lab:'一般梯側連通門',read:'閱覽區分隔門',classroom:'教學區門',office:'辦公室門',zone:'走廊區劃門',lift:'電梯口',pipe:'維修門',low:'分間牆',slab:'管線貫穿處',panel:'設備箱背面',window:'防火窗',edge:'外牆層間縫',duct:'風管閘門'};
+const gateNames={safe:'室內安全梯門',open:'一般梯入口',outer:'第一道門（教室側）',inner:'第二道門（梯間側）',outdoor:'戶外安全梯門',lab:'一般梯側連通門',read:'閱覽區分隔門',classroom:'教學區門',office:'辦公室門',zone:'走廊區劃門',lift:'電梯口',pipe:'維修門',low:'分間牆',slab:'管線貫穿處',window:'防火窗',edge:'外牆層間縫',duct:'風管閘門'};
 const gateKeys=Object.keys(gateNames),gateGroups={
  safe:['室內安全梯','safe'],open:['一般樓梯','open'],special:['特別安全梯','outer','inner'],outdoor:['戶外安全梯','outdoor'],all:['三座安全梯','safe','outer','inner','outdoor']
 };
@@ -3399,8 +3354,8 @@ function gateTargets(p){
   for(let i=0;i<3;i++){
    if(only!==-1&&only!==i)continue;
    const z=i*(split?5.91:3.54);
-   if(i===(o.topic===1||o.topic===4?0:2)){
-    const bx=o.topic===3?-8.57:o.topic===4?4.82:-17.42;
+   if(i===(o.topic===1?0:2)){
+    const bx=o.topic===3?-8.57:-17.42;
     box(inlet(),bx-1.28,bx+1.27,z+.16,z+2.64,.5,4.43)
    }
    for(let [k,x] of [-10.62,-2.78,2.78,10.62].entries()){
@@ -3446,7 +3401,6 @@ function gateTargets(p){
   else if(which===7){unitDoor(0,2,3.6);box(one(4),.36,2.44,3.21,3.78,-1.19,.54);box(one(1),-1.55,1.08,2.21,2.91,-1.55,-.36)}
   else if(which===8){unitDoor(0);unitDoor(0,2,3.6);box(one(2),.49,3.13,3.95,6.42,-.32,1.24)}
   else if(which===9){for(let z of [0,3.6])box(one(1,z?1:0),-.13,.13,z+.98,z+2.55,-2.08,2.04);box(one(2),-.87,1.38,3.24,3.84,-2,2)}
-  else if(which===10)box(one(1),-.49,.12,.74,2.21,-1.86,.59);
   else if(which===13){
    for(let j=0;j<4;j++)unitDoor(0,1,j*3.6,false,j);
    const section={name:'全部梯口',role:'group',group:true,allLandings:true,shut:[0,1,2,3].every(i=>levelPassage(o,i))};
@@ -3464,7 +3418,7 @@ function gateTargets(p){
   }
   if(f.label&&line){
    const by=f.y+ft*1.403,ty=f.y-sc*f.yMax-ft*1.59;
-   if([4,5,6,10,12].includes(which))label(one(1),f.x,ty,ft*6.18);
+   if([4,5,6,12].includes(which))label(one(1),f.x,ty,ft*6.18);
    if(which===3)label(one(1),P([2.955,0,0])[0],by,ft*4.24);
    if(which===7||which===8||which===9){
     label(one(which===7?4:which===9?2:1),P([1.875,0,0])[0],by,ft*5.94);
@@ -3477,7 +3431,6 @@ function gateTargets(p){
   box(one('window',o.f),-2.66,-.72,1,2.92,-.2,.32);
   box(one('slab',o.f),.917,2.776,.72,2.091,-1.77,.34);
   box(one('duct',o.f),.912,3.17,2.56,3.77,-1.45,.38);
-  box(one('panel',o.f),3.46,5.71,.13,2.71,-.82,.19)
  }else{
   let lo=p.m.opts.start??0,hi=p.m.opts.end??15;
   if(line&&f.label){
@@ -3506,7 +3459,6 @@ function gateTargets(p){
      continue
     }
     box(one('low',i),-22.21,-21.8,z+2.36,z+3.38,-2.17,4.19);
-    box(one('panel',i),-21.74,-20.016,z+.25,z+2.53,-1.82,-.84);
     box(one('slab',i),-19.18,-18.25,z,z+3.44,-1.1,-.46);
     box(one('duct',i),-1.44,.53,z+.27,z+2.63,-.11,.58);
     box(one('duct',i),-16.05,10.72,z+2.7,z+3.265,-1.57,-.71);
@@ -3530,14 +3482,14 @@ function gateTargets(p){
   const mark=a=>{label(a,x,y,width,sz*1.25);if(tip)label(a,...tip,sz*.55,sz*.55)};
   if(isBoat()){
    const selected=o.cam.startsWith('floor')?+o.cam.slice(-1):null;
-   if(['上層進水','破口封閉','停止進水','船殼破口','機艙進水'].includes(t))mark(inlet());
-   else if(['水密門關妥','門洞敞開','分隔艙壁','同層艙壁','水密艙壁','隔艙進水','隔艙乾燥'].includes(t))mark(boatPart(o,o.topic===1||o.topic===4?0:2,0));
+   if(['上層進水','破口封閉','停止進水','船殼破口'].includes(t))mark(inlet());
+   else if(['水密門關妥','門洞敞開','分隔艙壁','同層艙壁','水密艙壁','隔艙進水','隔艙乾燥'].includes(t))mark(boatPart(o,o.topic===1?0:2,0));
    else if(t==='水密門')mark(boatPart(o,selected??0,0));
    else if(['甲板開口','完整甲板','分層甲板','水流到下一層','下層乾燥'].includes(t))mark(boatPart(o,2,-1));
    else if(['中央梯間','跨層梯間'].includes(t))mark(boatPart(o,2,-2));
    else if(t==='梯間入口')mark(boatPart(o,2,1));
    else if(['底層相鄰艙進水','底層相鄰艙乾燥'].includes(t))mark(boatPart(o,0,2));
-   else if(['機艙與設備艙','用途分隔','艙壁','設備艙','右側艙室'].includes(t))mark(boatPart(o,selected??0,3));
+   else if(['右側水密門','艙壁','右側艙室'].includes(t))mark(boatPart(o,selected??0,3));
    else if(t==='左側艙室')mark(boatPart(o,selected??0,0));
    continue
   }
@@ -3547,8 +3499,8 @@ function gateTargets(p){
   if(studio&&which===13&&(t==='樓梯間'||t==='一般樓梯')){label({name:'全部梯口',role:'group',group:true,allLandings:true,shut:[0,1,2,3].every(i=>levelPassage(o,i))},x,y,width,sz*1.25);continue}
   const k=({'特別安全梯':'special','室內安全梯':'safe','一般樓梯':'open','樓梯間':studio?'open':'special','戶外安全梯':'outdoor','戶外梯':'outdoor','戶外平台':'outdoor'})[t];
   if(k&&(!studio||unitStair())){mark(stairs(k));continue}
-  const n=studio?({'教室側防火門':1,'梯間側防火門':2,'鄰窗':2,'入口防火門':1,'梯間防火門':1,'下層梯口':1,'區劃門':which===6?2:1,'防火閘門':1,'分間牆頂':1,'嵌入式控制箱':1,'管線貫穿處':1,'防火窗':1,'井道出入口':1,'電梯井':2,'管道間':2,'陽臺外側':2,'天花板':1,'防火區劃牆':1,'區劃牆':1})[t]:
-   ({'第一道門':'outer','第二道門':'inner','維修門':'pipe','走廊防火門':'zone','防火門':'zone','防火門與門弓器':'lab','固定式防火窗':'window','防火窗':'window','風管防火閘門':'duct','風管閘板':'duct','通風豎井':'duct','風管':'duct','管線與貫穿部位':'slab','嵌裝設備箱':'panel','設備箱':'panel','分間牆頂':'low','分間牆':'low','管道間':'pipe','電梯井':'lift','昇降機道':'lift','區劃門':'zone','區劃牆':'zone','外牆交接':'edge','陽臺':'edge','閱覽區':'read'})[t];
+  const n=studio?({'教室側防火門':1,'梯間側防火門':2,'鄰窗':2,'入口防火門':1,'梯間防火門':1,'下層梯口':1,'區劃門':which===6?2:1,'防火閘門':1,'分間牆頂':1,'管線貫穿處':1,'防火窗':1,'井道出入口':1,'電梯井':2,'管道間':2,'陽臺外側':2,'天花板':1,'防火區劃牆':1,'區劃牆':1})[t]:
+   ({'第一道門':'outer','第二道門':'inner','維修門':'pipe','走廊防火門':'zone','防火門':'zone','防火門與門弓器':'lab','固定式防火窗':'window','防火窗':'window','風管防火閘門':'duct','風管閘板':'duct','通風豎井':'duct','風管':'duct','管線與貫穿部位':'slab','分間牆頂':'low','分間牆':'low','管道間':'pipe','電梯井':'lift','昇降機道':'lift','區劃門':'zone','區劃牆':'zone','外牆交接':'edge','陽臺':'edge','閱覽區':'read'})[t];
   if(n)mark(one(n,studio?0:o.f))
  }
  for(let b of f.directLabels||[])label(b.a,b.x,b.y,b.w,b.h);
@@ -4063,7 +4015,7 @@ function towerTransit(o){
  const bins=ns.map(a=>{
   a.t=Infinity;a.prev=null;
   const room=['lab','office','read','classroom'].includes(a.k);
-  const V=a.k==='outer'?(20.4-15.9)*(4.53+2.04)*1.8:room?16:/^h\d/.test(a.k)?1.48:a.k==='panel'?1.1:1.25;
+  const V=a.k==='outer'?(20.4-15.9)*(4.53+2.04)*1.8:room?16:/^h\d/.test(a.k)?1.48:1.25;
   return a.bin={V,id:a.id,outside:['window','edge','outdoor'].includes(a.k)}
  });
  const flags=Object.fromEntries(gateKeys.map((k,i)=>[k,i]));
@@ -4077,10 +4029,9 @@ function towerTransit(o){
   else if(hall)gate=null;
   else if(A==='outer'&&B==='inner')gate='inner';
   else if(A==='low'||B==='low')gate='low';
-  else if(A==='lab'&&B==='panel')gate='panel';
   else if(B==='slab'||B==='edge'){gate=B;extra=f<15?1<<(f+1):0}
   else if(B==='window')gate='window';
-  else if(A!=='panel')gate=A;
+  else gate=A;
   const gated=gate!=null&&Object.hasOwn(flags,gate);
   // Each door crossing uses the exact distance to the threshold. If the
   // front has already reached the leaf, only the remaining distance is due.
@@ -4603,11 +4554,11 @@ tap('close',()=>$('modal').close());
 function refs(){return '<h3>核對資料</h3>'+refsList.map(([t,u])=>'<p><a target="_blank" rel="noopener noreferrer" href="'+u+'">'+t+'</a></p>').join('')}
 const notes='<p>以 16 層、每層 3.6 公尺的假想剖面比較開口。低樓層常見的普通樓梯與安全梯刻意並列，不能用來判斷真實高樓的樓梯配置合規。圖面把居室和梯門排在同一直線上，僅保留中央井道前的連通走廊，所有平開門採同一示意方向。請勿據此判定實際設計的開門方向。</p>';
 function laws(){if(opt.section){modelHelp();return}let key=inStudio()?chapters[opt.unit][8]:opt.cam==='demo'?'details':isBoat()?boats[ix()][5]:cases[ix()][8];
- dialog('防火區劃原理與條文',notes+'<p>依內政部建研所資料，從面積、層間、豎道及異種用途四個角度看分隔。以下是建築設計施工編教學摘要，個案仍須核對核准圖說、適用版本與例外。</p>'+[key,...Object.keys(texts).filter(k=>k!==key)].map(k=>'<details '+(k===key?'open':'')+'><summary>'+texts[k][0]+'</summary><p><b>'+texts[k][1]+'</b></p>'+texts[k].slice(2).map(t=>'<p>'+t+'</p>').join('')+'</details>').join('')+refs())}
+ dialog('防火區劃原理與條文',notes+'<p>本模擬器以面積區劃、層間區劃與豎道區劃示範分隔效果。以下是建築設計施工編教學摘要，個案仍須核對核准圖說、適用版本與例外。</p>'+[key,...Object.keys(texts).filter(k=>k!==key)].map(k=>'<details '+(k===key?'open':'')+'><summary>'+texts[k][0]+'</summary><p><b>'+texts[k][1]+'</b></p>'+texts[k].slice(2).map(t=>'<p>'+t+'</p>').join('')+'</details>').join('')+refs())}
 tap('law',laws);tap('sectionLaw',laws);
 const method='<h3>秒數的讀法</h3><p>基隆市消防局防火宣導所舉的水平擴散約每秒 0.5 至 1 公尺，受熱煙氣垂直上升約每秒 3 至 5 公尺。本教材選用水平 0.8、垂直 3.6 公尺／秒，方便示範。兩者均可調整。這些是示意速度，個案並無固定值。</p><p>以起火時刻為 0，火源從該層地面上方約 0.52 公尺開始。模型每 0.1 秒更新分區存量及通道內移送量。煙前緣必須先到達開口，且開口連通時才開始移送。開口兩側的積煙差異越大，開門初期的湧煙示意越明顯。煙前緣高度以一樓地面為基準，顯示最先到達的最高豎向路徑。畫面部分牆體剖除，煙以可視化紋理表現，紋理深淺不代表實測濃度。</p><p>開口預設套用各層，亦可只開起火層或加選另一層。連續風管、樓板孔及外牆層間縫開關維持全棟設定。切換分隔會記在當前秒數。已通過開口的煙仍會移動。關閉代表完全切斷這條路徑的理想情境。真實防火門未必完全阻煙，另有遮煙、縫隙及漏煙要求。</p><p>排煙室另以簡化混合模型呈現進排風效果，限第一起火層。點「排煙室」可查看假設。其他空間採簡化分區移送模型，沒有求解熱釋放、燃料、煙層下降、浮力與壓力場、實際排煙效率、風向、開門角度、玻璃破裂、灑水抑制及毒氣等。門只有開、關兩種狀態，沒有模擬門扇變形或受熱失效。煙量累積不會自動觸發閃燃。沒有預測起燃、火焰傳播、人員逃生、ASET 或 RSET。第二起火點由講師指定。未連通只表示模型內沒有這條通路。不能據此判定安全、設計、簽證或決定真實火場逃生時間。</p>';
 function showGuide(){if(inStudio()){explain();return}
- dialog('教學與操作', '<h3>從水密艙到校舍</h3><p>先選船舶分艙，切換「乾艙與拆層」和「四種區劃一起看」。用相同破口比較進水前水密門的開關狀態。每次從乾艙重新計算，藍色顯示可進水的範圍。船上水往下流，校舍的熱煙常沿豎道向上。</p><p>接回芝加哥天使聖母學校的後方樓梯。一樓走廊有防火門保護，二樓梯口敞開，煙流向二樓走廊。切回建築煙流，使用「指定樓層開口」比較各層走廊，再用一般梯情境，再與室內安全梯、特別安全梯比較。</p><h3>點圖切換</h3><p>點元件或它的標字切換，再點一次切回。點一扇門只改一層，點梯段可切換整座梯間的開口。點樓層號放大，按「回到全棟」復位。船舶的進水處、水密門、甲板開口也能分別點選。</p><h3>現場演示</h3><p>選情境後會停在關鍵畫面。按「從頭播」或「重播操作」從第 0 秒開始，會依時間重現已記錄的開關動作。「播放」從目前秒數接續。拖動時間軸可倒回。播放倍率調整觀看速度，煙流設定則改變示範到達時間。</p><p>拖曳預設平移。切到「旋轉」或按住中鍵拖曳，模型會繞視野中央轉動。滾輪以指標為中心縮放，雙指可同時平移縮放。按「正視」回正角度，按「復位」或連按兩下空白處還原。拖動後標示會暫時隱藏。全棟顯示垂直高度，近景只顯示目前切片。切到「開口構造特寫」可只講門窗及管線。</p><p>分隔對照可在兩圖分別切換。排煙對照會同步門況，風機可以分別啟停。移除缺口並不能熄滅火源，若直接在豎道內起火，煙仍能沿豎道上升。</p><p>「備課與匯出」可儲存教學情境、下載目前圖像、匯出 GLB 幾何檔。模型離線可用，只有連至下方原始資料時需要網路。</p><h3>快捷鍵</h3><p>空白鍵播放或暫停，R 從頭播，方向鍵或簡報筆前後換情境，方括號前後一秒。P 投影，C 對照，L 標示，B 切換船舶與建築，Home 復位。</p>'+notes+method+refs())
+ dialog('教學與操作', '<h3>從水密艙到校舍</h3><p>先選船舶分艙，切換「乾艙與拆層」和「三種區劃一起看」。用相同破口比較進水前水密門的開關狀態。每次從乾艙重新計算，藍色顯示可進水的範圍。船上水往下流，校舍的熱煙常沿豎道向上。</p><p>接回芝加哥天使聖母學校的後方樓梯。一樓走廊有防火門保護，二樓梯口敞開，煙流向二樓走廊。切回建築煙流，使用「指定樓層開口」比較各層走廊，再用一般梯情境，再與室內安全梯、特別安全梯比較。</p><h3>點圖切換</h3><p>點元件或它的標字切換，再點一次切回。點一扇門只改一層，點梯段可切換整座梯間的開口。點樓層號放大，按「回到全棟」復位。船舶的進水處、水密門、甲板開口也能分別點選。</p><h3>現場演示</h3><p>選情境後會停在關鍵畫面。按「從頭播」或「重播操作」從第 0 秒開始，會依時間重現已記錄的開關動作。「播放」從目前秒數接續。拖動時間軸可倒回。播放倍率調整觀看速度，煙流設定則改變示範到達時間。</p><p>拖曳預設平移。切到「旋轉」或按住中鍵拖曳，模型會繞視野中央轉動。滾輪以指標為中心縮放，雙指可同時平移縮放。按「正視」回正角度，按「復位」或連按兩下空白處還原。拖動後標示會暫時隱藏。全棟顯示垂直高度，近景只顯示目前切片。切到「開口構造特寫」可只講門窗及管線。</p><p>分隔對照可在兩圖分別切換。排煙對照會同步門況，風機可以分別啟停。移除缺口並不能熄滅火源，若直接在豎道內起火，煙仍能沿豎道上升。</p><p>「備課與匯出」可儲存教學情境、下載目前圖像、匯出 GLB 幾何檔。模型離線可用，只有連至下方原始資料時需要網路。</p><h3>快捷鍵</h3><p>空白鍵播放或暫停，R 從頭播，方向鍵或簡報筆前後換情境，方括號前後一秒。P 投影，C 對照，L 標示，B 切換船舶與建築，Home 復位。</p>'+notes+method+refs())
 }
 tap('guide',showGuide);
 function jumpTag(t){return t==null?'未連通':'<button data-t="'+t+'">'+sl(t)+' 秒</button>'}
@@ -4637,14 +4588,36 @@ function snapshot(){
 function config(){
  dialog('備課與匯出','<h3>目前的教學情境</h3><p>將起火點、時間、開口狀態、速度、第二火源和視角存成一份設定。下次在本教材讀入，就能回到這個畫面。</p><div class="flow"><button class="major" id="outJSON">儲存情境</button><button id="inJSON">讀入情境</button></div><h3>簡報素材</h3><div class="flow"><button id="outPNG">儲存目前畫面 PNG</button><button id="outGLB">匯出 3D 模型 GLB</button></div><p>PNG 含標題、秒數與圖解。GLB 匯出目前左側剖面的幾何物件，包括門扇與設備。煙流、文字與互動功能請使用 HTML。</p><p id="ioNote" role="status"></p>');
  if(opt.section)show('outGLB',false);
- tap('outJSON',()=>download(new Blob([JSON.stringify({version:1,model:opt,duo,cs},null,1)],{type:'application/json'}),'防火區劃_'+(inStudio()?chapters[opt.unit][1]:isBoat()?boats[ix()][0]:cases[ix()][0])+'.json'));
+ tap('outJSON',()=>download(new Blob([JSON.stringify({version:2,model:opt,duo,cs},null,1)],{type:'application/json'}),'防火區劃_'+(inStudio()?chapters[opt.unit][1]:isBoat()?boats[ix()][0]:cases[ix()][0])+'.json'));
  tap('inJSON',()=>$('reader').click());tap('outPNG',()=>{$('modal').close();snapshot()});
  tap('outGLB',()=>{put('ioNote','正在整理立體檔…');setTimeout(()=>{
  try{let p=panes[0],name=inStudio()?chapters[opt.unit][1]:isBoat()?'船舶分艙':'教學樓剖面',bytes=buildGLB(p.m.sectionOnly?create({...p.o}):p.m,null,{...p.o,title:name,floors:isBoat()?['船體','艙室','上層建築']:['基座','各樓層','屋頂及設備'],refs:refsList.map(v=>v[1])});download(new Blob([bytes],{type:'model/gltf-binary'}),name+'.glb');put('ioNote','已產生立體模型。')}catch(e){put('ioNote','無法匯出，請切到單層視角後重試。')}},40)})
 }
 function validated(c){
  let s=c.model;let expect=(ok)=>{if(!ok)throw new Error('invalid')},int=(k,max)=>Number.isInteger(k)&&k>=0&&k<=max;
- expect(c.version===1&&['school','ship'].includes(s.variant)&&int(s.topic,5)&&int(s.lesson,cases.length-1)&&int(s.bits,15)&&int(s.f,15)&&sources.includes(s.src));
+ // Retain older files without shifting the remaining door and duct masks.
+ if(c.version===1){
+  expect(int(s.lesson,17)&&int(s.topic,5));
+  if(s.variant==='ship'&&s.topic===4||s.variant==='school'&&[11,12].includes(s.lesson))throw Error('retired');
+  s={...s,topic:s.topic===5?4:s.topic,lesson:s.lesson>=13?s.lesson-2:s.lesson};
+  if(s.variant==='school'&&s.cam!=='studio'){
+   const normalize=p=>{
+    if(!p?.steps||!Array.isArray(p.steps)||p.steps.length>4096)return p;
+    const steps=[];
+    for(const e of p.steps){
+     expect(Array.isArray(e)&&e.length===3&&Array.isArray(e[1]));
+     if(e[1].length!==18){steps.push(e);continue}
+     const gates=e[1].slice();gates.splice(14,1);
+     if(steps.length&&codesEqual(steps.at(-1)[1],gates))continue;
+     steps.push([e[0],gates,e[2]]);
+    }
+    return {...p,steps};
+   };
+   s=normalize(s);
+   if(s.alt)s.alt=normalize(s.alt)
+  }
+ }
+ expect((c.version===1||c.version===2)&&['school','ship'].includes(s.variant)&&int(s.topic,boats.length-1)&&int(s.lesson,cases.length-1)&&int(s.bits,15)&&int(s.f,15)&&sources.includes(s.src));
  if(s.cam==='studio'){
  expect(!s.real&&unitSeries.includes(sectionIndex(s))&&int(s.unit,14)&&int(s.point,2)&&int(s.mask,numPaths(s.unit))&&(!s.real||isTrial(s.unit))&&['a','b','c','d'].includes(s.proof));
  let fresh=newTheme(s.unit,!s.real);if(!s.real&&((s.unit===7&&s.section==='plastic')||(s.unit===6&&s.section==='air')))fresh.section=s.section;fresh.mask=s.mask;fresh.labels=!!s.labels;fresh.line=!!fresh.section||!!s.line;if(s.unit===14&&Number.isFinite(s.flashAt)&&s.flashAt>=0&&s.flashAt<=10000)fresh.flashAt=s.flashAt;fresh.heat=s.heat!==false;fresh.hrr=['std','low','fast','medium'].includes(s.hrr)?s.hrr:'std';fresh.smoke=s.smoke!==false;fresh.proof=s.proof;fresh.point=s.point;fresh.chair=!!s.chair;
@@ -4674,7 +4647,7 @@ function validated(c){
  readVent(o,s,expect);checkDirect(o,s,expect);
  return {o,b,duo:c.duo===true&&!o.dry&&o.cam!=='roof'}
 }
-on('reader',async e=>{let file=e.target.files[0];if(!file)return;try{if(file.size>2500000)throw new Error('size');let v=validated(JSON.parse(await file.text()));if(onlyPenetrations&&(!v.o||v.o.cam!=='studio'||![6,7].includes(v.o.unit)))throw Error('topic');play(false);picking=false;opt=v.o;preferredLine=opt.line;cs=v.b;duo=v.duo;$('modal').close();rebuild(true)}catch(e){put('ioNote','請選擇本教材匯出的情境檔。其他主題請在完整版開啟。')}finally{$('reader').value=''}});
+on('reader',async e=>{let file=e.target.files[0];if(!file)return;try{if(file.size>2500000)throw new Error('size');let v=validated(JSON.parse(await file.text()));if(onlyPenetrations&&(!v.o||v.o.cam!=='studio'||![6,7].includes(v.o.unit)))throw Error('topic');play(false);picking=false;opt=v.o;preferredLine=opt.line;cs=v.b;duo=v.duo;$('modal').close();rebuild(true)}catch(e){put('ioNote',e.message==='retired'?'這個舊情境已移除，請選擇其他情境。':'請選擇模擬器支援的情境檔。')}finally{$('reader').value=''}});
 tap('save',config);
 fog.onload=()=>request();fog.src='media/fog.png';
 
