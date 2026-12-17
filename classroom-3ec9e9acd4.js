@@ -139,7 +139,7 @@ const floorDoors=[
 });
 const doorOpenColor=0xed791a,doorClosedColor=0x007d85;
 // The damper spindle stays in the mid-plane of the wall in both positions.
-// All wall crossings on a floor share the existing duct switch.
+// A manual override may cover a floor, but each wall has its own thermal release.
 const towerDuct={
  walls:floorDoors.filter(d=>['open','lab','pipe','zone'].includes(d.key)).map(d=>d.x),
  y:-1.08,z:2.993,depth:.812,height:.454
@@ -190,7 +190,7 @@ const school=variant==='school',detail=topic>=4,focus=!detail&&cam!=='main'&&cam
 const spacing=exploded?2.37:0,H=3.54,T=.235,W=H*3-T,Y0=-3.11,B0=4.53,A=[-19.46,-10.62,-2.78,2.78,10.62,19.46],mag=.975;const FL=i=>i*(H+spacing);let current=-1,vmap=null;
 // Water-tight subdivision. Units are illustrative. Bow +x, section removed on -y side.
 const V=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]], S=(a,m)=>[a[0]*m,a[1]*m,a[2]*m], D=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]], dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2], cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=a=>S(a,1/(Math.hypot(...a)||1)),lerp=(a,b,t)=>V(S(a,1-t),S(b,t)),pi=Math.PI;
-const mo=new Map(),puffs=[];
+const mo=new Map(),puffs=[],damperArt={mask:null};
 let seed=8617,rand=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296),P;
 const navy=0x142e46,deep=0x103750,black=0x182e38,grey=0x5f7482,slate=0x334e5e,white=0xfffef9,ivory=0xebece8,cream=0xe9e0ce,light=0xc4d2d5,silver=0x91a8ae,teal=0x008c95,lagoon=0x28bec0,glass=0x255272,umber=0xca8b55,oak=0xc68e5e,red=0xc0331e,signal=0xfa4518,yellow=0xffb93b;
 const {sin,cos,pow,sqrt,abs,round,max,min}=Math,pi2=pi*2;
@@ -946,7 +946,7 @@ function towerFloor(i){gset=layerDefects(o,i);
  b(-1.781,.331,0,2.485,1.948,hf,0x789eaa);for(let z=0;z<=3.1;z+=1.44)b(-1.822,.306,z,2.57,2.001,.077,light);
  {
  const {walls,y,z,depth,height}=towerDuct,front=y-depth/2,low=z-height/2,high=z+height/2;
- const open=bad('duct'),paint=open?doorOpenColor:doorClosedColor;
+ const normallyOpen=bad('duct');
  b(-1.054,y+depth/2,low,1.048,.331-y-depth/2,height,metal);
  // Cut away only the duct skin at each crossing so the blade itself is visible.
  let from=-16.05;
@@ -964,8 +964,11 @@ function towerFloor(i){gset=layerDefects(o,i);
   const x=-15.94+1.75*k;
   if(walls.every(a=>Math.abs(x-a)>.68))b(x,front-.035,low-.03,.067,depth+.07,height+.06,light)
  }
- seg('牆心防火閘門',1);
- for(const x of walls){
+ // Separate open/closed meshes keep a fixed pivot on each wall centre.
+ for(const [j,x] of walls.entries())for(const open of [true,false]){
+  seg('牆心防火閘門',1,0,j,open?1:2);
+  P.damper=j;P.opened=open;P.normal=normallyOpen;
+  const paint=open?doorOpenColor:doorClosedColor;
   const span=height-.072,w=open?span:.115,h=open?.082:span;
   b(x-w/2,front-.016,z-h/2,w,depth-.024,h,paint);
   b(x-.085,front-.037,low-.018,.17,.10,.078,paint);
@@ -1383,11 +1386,17 @@ function modelStudio(){
 
 const presets=school?bviews():{main:[23.5,6,.84,0,8.846,55.4],doll:[23,8,0,.6,5.216,40.6],split:[29,14,0,.71,7.98,40.02],exterior:[28,14,.814,0,8.914,55.3],floor:[34,19,0,.69,FL(max(0,only))+1.04,39],door:[38,8,-10.61,-.52,FL(topic===1?0:2)+1.41,11.2]};
 if(!school)seaScene();else if(cam==='studio')modelStudio();else{makeTower();let cmap=new Map();for(let g of mo.values())for(let i=9;i<g.v.length;i+=10){let c=g.v[i],d=cmap.get(c);if(d==null){let r=c>>16,b=c&255,u=(c>>8)&255,m=Math.round((r*.265+b*.13+u*.605)*.784+46);d=((m-6)<<16)+(m<<8)+Math.min(255,m+2);if(c===doorOpenColor||c===doorClosedColor)d=c;if([0x08746d,0x106f68,0x795395,0x077169,0x389c98,0x457386,0xbc4934].includes(c))d=0x327e79;if([0xd56232,0xb63c2b].includes(c))d=0x596063;cmap.set(c,d)}g.v[i]=d}}
-function visible(g,o){if(!school){if(cam!=='exterior'&&g.side===1||cam==='exterior'&&g.side===2)return false;if(focus&&g.l!==1)return false}return true}
+function visible(g,o){
+ if(g.damper!=null){
+  const m=damperArt.mask;
+  return g.opened===(m?!((m[g.damper]>>>g.fl)&1):g.normal)
+ }
+ if(!school){if(cam!=='exterior'&&g.side===1||cam==='exterior'&&g.side===2)return false;if(focus&&g.l!==1)return false}return true}
 function axes(yaw,el){let a=pi*yaw/180,t=pi*el/180,h=[Math.cos(a),Math.sin(a),0],eye=[Math.sin(a)*Math.cos(t),-Math.cos(a)*Math.cos(t),Math.sin(t)];return [h,cross(eye,h),eye]}
 
-return {groups:[...mo.values()].filter(g=>g.v.length>0),puffs,visible,V,S,D,unit,cross,dot,axes,presets,baseF,opts:o,view:presets[only>=0&&!school?'floor':cam]||presets.main};}
+return {groups:[...mo.values()].filter(g=>g.v.length>0),puffs,visible,damperArt,V,S,D,unit,cross,dot,axes,presets,baseF,opts:o,view:presets[only>=0&&!school?'floor':cam]||presets.main};}
 
+const hvacNormal=40,hvacLimit=hvacNormal+28;
 const allDoorPaths=typeof floorDoors!=='undefined'?floorDoors:require('./model.js').floorDoors;
 const floorGates=typeof layerDefects==='function'?layerDefects:require('./model.js').layerDefects;
 const ductRoute=typeof towerDuct!=='undefined'?towerDuct:require('./model.js').towerDuct;
@@ -1491,7 +1500,7 @@ slab:['層間區劃','第 79-3、85 條','把同一處樓板翻到上一層來�
 shaft:['垂直區劃與豎道','第 79-2、97、241、242 條','樓梯、昇降機道和管道間可能跨越多個樓層。先辨認火煙怎麼進去，再看上層有哪些開口讓煙離開豎道。','防火構造建築物的安全梯間、挑空、昇降階梯間、昇降機道、垂直管道間等，原則上以至少 1 小時的牆與防火設備配合該處防火構造樓板分隔。第 79-2 條對部分挑空等另有條件。','本模型刻意把不同形式的樓梯並置。法規要求的高層建築物至少要有兩座位在不同平面位置的特別安全梯，排煙室不得共用。通達 50 公尺以上或 16 層以上的直通樓梯應為特別安全梯。整棟敞開的一般梯用於示範風險。'],
 partition:['分間牆與牆頂空隙','第 86、87 條','分間牆只做到天花板時，煙可能沿上方空隙進入鄰室。','D 類區劃內的分間牆依第 86 條第 1 項第 2 款採不燃材料，該款另有門窗但書。未到頂示範煙流繞行，是否違反法令應依牆的用途、圖說及適用條文判定。無窗戶居室另看第 87 條。'],
 pipe:['管道間、維修門與管線貫穿','第 79-2、85 條','管道間的門和管線周邊是兩條不同的路徑。先把門關好，再檢查牆內、樓板邊及追加配線後的孔隙。','先看樓板是否連續。防火構造建築物內，屬第 79 條之 2 第 1 項的垂直貫穿樓板管道間，其維修門須具一小時以上防火時效及遮煙性能。若管道間內的防火構造樓板連續，風管或管線與貫穿部位合成的構造符合第 85 條且未形成樓板缺口，四周牆壁及維修門得免適用第 79 條之 2 第 1 項。依內政部營建署 111 年 7 月 12 日營署建管字第 1111144557 號函，請核對核准圖說與現場貫穿構造。'],
-duct:['風管穿越區劃','第 85 條','風管內和風管周圍都可能成為繞行路徑。先辨認管內閘板，再追查周邊貫穿構造。','區劃牆或樓板被風管貫穿時，在貫穿處任一側的風管內設防火閘門或閘板，與貫穿處組成的構造應具至少 1 小時防火時效。防火、阻熱與遮煙要分別核對。本例為一般通風管，閘板作動過程為示意。排煙室的進排風管另須核對《各類場所消防安全設備設置標準》第 189 條及其適用條件。'],
+duct:['風管穿越區劃','第 85 條','風管內和風管周圍都可能成為繞行路徑。先辨認管內閘板，再追查周邊貫穿構造。','區劃牆或樓板被風管貫穿時，在貫穿處任一側的風管內設防火閘門或閘板，與貫穿處組成的構造應具至少 1 小時防火時效。防火、阻熱與遮煙要分別核對。本例為冷氣風管，依建築設備編第 94 條以正常運轉最高溫加 28°C 作為感溫作動條件。排煙室的進排風管另須核對《各類場所消防安全設備設置標準》第 189 條及其適用條件。'],
 lift:['電梯井與昇降機間','第 79-2、242 條','井內有煙和樓層走廊有煙是兩件事。先看井道是否通到上層，再看上層的門廳能否分隔。','昇降機道開口防火設備原則上須具遮煙性能。有併同區劃的昇降機間時，按第 79-2 條第 2 項核對其入口條件。高層建築物另須核對第 242 條的昇降機間、出入口及連接走廊區劃。'],
 safe:['室內安全梯','第 97 條第 1 款','看樓梯之前，先看人進入樓梯間要經過的那道門。若有門止或門扇無法關妥，區劃就留下通道。','室內安全梯出入口的防火門要有至少 1 小時防火時效、半小時阻熱性及遮煙性能，不設門檻，寬度至少 90 公分。並須核對梯間牆體、裝修及緊急照明。'],
 special:['特別安全梯','第 97 條第 3 款、第 241 條','室內先進入排煙室或陽臺，再進樓梯間。兩個開口的要求不同。本例採機械進排風。上方排煙、下方進風，煙量變化以簡化混合模型示意。','由室內到陽臺或排煙室，防火門至少 1 小時防火時效及半小時阻熱性。由排煙室或陽臺進入梯間，防火門至少半小時防火時效。避難層出入口等另依規定核對。','高層建築的特別安全梯及與其連接的走廊，須再看第 241 條。示範中將兩道門分開操作，以辨認哪一段受到煙影響。'],
@@ -1664,6 +1673,22 @@ function annotations(o){
  let top=c==='main'||c==='elev'?55:f+2.835,low=c==='main'||c==='elev'?1.2:f+.35;
  return [[['室內安全梯',[-33,-1,top],K.sea],['一般樓梯',[-8.12,.48,top],K.hot],['特別安全梯',[22.998,-1,top],K.purple],['戶外梯',[38.04,-1.14,top],K.sea]],[['分間牆',[-22,-2,low+.6],K.amber],['管道間',[-3.655,-.08,low+.49],K.sea],['風管閘門',[towerDuct.walls[2],towerDuct.y,f+towerDuct.z],K.water],['區劃門',[5.764,-3.23,low+.54],K.hot],['排煙室',[17.456,-1.093,low+.338],K.purple],['鄰戶外窗',p(32.899,-4.492,1.81),K.sea]]];
 }
+// Reuse a cached background until one particular wall's blade changes.
+// Do not copy automatic releases into the user's action history.
+function syncDamperArt(p,t){
+ const at=p.G?.flow?.damperAt,m=p.m;
+ if(!at||!m?.damperArt||p.o.line)return '';
+ const masks=towerDuct.walls.map((x,j)=>{
+   let code=0;for(let i=m.opts.start??0;i<=(m.opts.end??15);i++)if(at(t,i,j)?.closed)code|=1<<i;
+   return code
+ });
+ m.damperArt.mask=masks;
+ return '|ac'+masks.join('.')
+}
+function airDuctLabel(g,x,y,size,width){
+ const target=typeof hvacLimit==='number'?hvacLimit:68;
+ printOn(g,'冷氣風管 '+target+'°C 關閉',x,y,size,'#134558','center',730,width);
+}
 function drawMarks(g,o,f){
  let {w,h,ft,project,dx,dy,ww,hh}=f;g.save();g.lineJoin='round';g.lineCap='round';
  f.gateLabels=[];
@@ -1673,13 +1698,15 @@ function drawMarks(g,o,f){
  let n=tap.length,sz=Math.min(ft,w/(n*5.7)),band=Math.min(w,Math.max(ww*1.083,w*.657));
  for(let [idx,[t,[a,b],cl]] of tap.entries()){
  const doorKey=o.cam==='studio'?({'教室側防火門':1,'梯間側防火門':2,'入口防火門':1,'梯間防火門':1,'上層維修門':2,'區劃門':o.unit===6?2:1})[t]:({'第一道門':'outer','第二道門':'inner','維修門':'pipe','走廊防火門':'zone','防火門':'zone','防火門與門弓器':'lab','區劃門':'zone','鄰戶外窗':'window','風管閘門':'duct','風管防火閘門':'duct'})[t];
- if(doorKey&&o.variant!=='ship')cl=gateUnit(o,doorKey,o.f).shut?'#b84904':'#006d72';
+ if(doorKey==='duct')cl='#134558';
+ else if(doorKey&&o.variant!=='ship')cl=gateUnit(o,doorKey,o.f).shut?'#b84904':'#006d72';
  let x=w*.5+band*((idx+.5)/n-.5);
  if(x<sz*t.length*.5)x=sz*t.length*.5;
  let ty=y+(side?-1:1)*sz*.672,yy=y+(side?-1:1)*sz*1.432;
  for(let side of [0,1]){g.strokeStyle=side?cl:'#ffffff';g.lineWidth=sz*(side?.075:.19);g.beginPath();g.moveTo(a,b);g.lineTo(x,yy);g.lineTo(x,ty);g.stroke();if(!/門|梯口/.test(t))dotOn(g,a,b,(side?.132:.208)*sz,side?cl:'#fff')}
- f.gateLabels.push({t,x,y,sz,tip:[a,b],width:Math.min(sz*t.length,band/n-.37*sz)});
- printOn(g,t,x,y,sz,cl,'center',720,band/n-.37*sz);
+ const duct=doorKey==='duct',width=band/n-.37*sz;
+ f.gateLabels.push({t,x,y,sz,tip:[a,b],width:Math.min(sz*(duct?9:t.length),width)});
+ if(duct)airDuctLabel(g,x,y,sz*.86,width);else printOn(g,t,x,y,sz,cl,'center',720,width);
  }}
  g.restore()
 }
@@ -2257,13 +2284,28 @@ function paintStudio(canvas,back,f,m,o,G,t,tex,args={}){
  if(t>0){let zheight=capOf(room)-src.p[2]+room.z,amount=o.real?Math.min(1,.112+t/110):G.flow?.layerModel?clamp(atSample(G.flow.power,t)/130,.004,1)*.82:clamp(t*.83,0,1);
  g.save();clipCell(g,f,room);
  for(let j=0;j<16;j++){let beta=(j/16+sec*.57)%1,v=beta*zheight;if(v>t*o.vv)continue;
- haze([src.p[0]+.154*Math.cos(j*4.1+sec),src.p[1],src.p[2]+v],.067+beta*.653+hot*.301,amount*.71*(id==='sofa'&&o.real&&st.ms[0].depth<=.014?.1:1),j,1.238)}
+ haze([src.p[0]+.154*Math.cos(j*4.1+sec),src.p[1],src.p[2]+v],.067+beta*.653+hot*.301,amount*(id==='lining'?.22:.71)*(id==='sofa'&&o.real&&st.ms[0].depth<=.014?.1:1),j,1.238)}
  g.restore()}
  }
  if(volumeMask)volumeMask.finish();
  if(f.eye)f.eye.lining=id==='lining';
  let at=id==='lining'?[src.p[0],src.p[1],src.p[2]+.28]:src.p;
- g.save();clipCell(g,f,room);insetFire(g,f,at,sec,hot*.917,.757);
+ g.save();clipCell(g,f,room);
+ if(id==='lining'&&o.proof==='a'&&G.flow?.extraPower){
+   // The spread on the combustible wall follows only its own heat release.
+   const extent=Math.sqrt(clamp(atSample(G.flow.extraPower,t)/1800,0,1));
+   if(extent>.01){
+    const span=room.r-room.l,n=14,edge=room.d-.16;
+    for(let j=0;j<n;j++){
+     const x=room.l+(j+.5)*span/n,dist=Math.abs(x-at[0]);
+     const local=clamp((extent*span-dist)/.82,0,1);
+     if(local<.095)continue;
+     const intensity=local*(.14+extent*.77)*(.91+.18*Math.cos(3.42*j+sec*1.49));
+     insetFire(g,f,[x,edge,room.z+.08+.15*Math.sin(j*4.33)**2],sec,intensity,.53,j*1.8+.34);
+    }
+   }
+ }
+ insetFire(g,f,at,sec,hot*.917,id==='lining'?.51:.757);
  if(st.ceiling>0){
  let n=Math.ceil((room.r-room.l)*1.718),strength=st.ceiling;
  for(let j=0;j<n;j++){
@@ -2353,10 +2395,15 @@ const floorSymbols=[
  ...towerDuct.walls.map(x=>['duct',x-.56,x+.56,towerDuct.z-.32,towerDuct.z+.32]),
  ['window',31.82,33.81,.96,2.45],['edge',27.01,28.71,-.22,.5]
 ];
-function drawFloorParts(g,f,o,i,z,line,gate){
+function drawFloorParts(g,f,o,i,z,line,gate,live){
  const hot=i===o.f,quiet=hot?'#59777a':'#a4b2b5';
  for(const [k,l,r,b,t] of floorSymbols){
-  let open=gate[k],ink=k==='window'||k==='duct'?(open?'#c4580e':'#00777a'):open?(hot?'#a4411d':'#816658'):quiet,c=(l+r)*.5;
+  let open=gate[k];
+  if(k==='duct'&&live?.damper){
+   const j=towerDuct.walls.findIndex(x=>Math.abs(x-(l+r)/2)<.01);
+   const state=live.damper(i,j);if(state)open=!state.closed
+  }
+  const ink=k==='window'||k==='duct'?(open?'#c4580e':'#00777a'):open?(hot?'#a4411d':'#816658'):quiet,c=(l+r)*.5;
   const q=(x1,y1,x2,y2,w=.84)=>line(x1,z+y1,x2,z+y2,w,ink);
   if(k==='low')continue;
   if(k==='slab'||k==='edge'){
@@ -2386,7 +2433,7 @@ function floorBadge(f,i){
  const size=Math.min(f.sc*1.78,f.ft),edge=Math.max(x,size*2.48);
  return {x:edge,y,size,pinned:x<edge}
 }
-function elevationDraw(g,f,o,fore){
+function elevationDraw(g,f,o,fore,live){
  let {ft,w,h,sc,project:p}=f;
  function line(x,z,x1,z1,wt,cl){let[a,b]=p([x,0,z]),[c,d]=p([x1,0,z1]);trace(g,a,b,c,d,Math.max(.54,Math.min(ft*.129,sc*.106))*wt,cl)}
  if(!fore){g.fillStyle='#fff';g.fillRect(0,0,w,h);
@@ -2414,7 +2461,7 @@ function elevationDraw(g,f,o,fore){
   if(gate[key]){line(x,z+2.3,x+1.48,z+2.3,3.12,clr)}
   else{line(x,z+.03,x,z+2.31,3.02,clr);line(x-.31,z+1.08,x+.31,z+1.08,1.31,clr)}
  }
- drawFloorParts(g,f,o,j,z,line,gate)
+ drawFloorParts(g,f,o,j,z,line,gate,live)
  }
  for(let j=0;j<=16;j++){
  let z=j*3.6,ink=j===o.f?burnt:slabInk;
@@ -2430,7 +2477,9 @@ function elevationDraw(g,f,o,fore){
  for(let [x,t,top]of [[-32,'室內安全梯',1],[-8.11,'一般樓梯',1],[22.67,'特別安全梯',1],[38.16,'戶外梯',1],[-3.7,'管道間',0],[towerDuct.walls.at(-1),'風管閘門',0],[16.77,'排煙室',0],[32.899,'鄰戶外窗',0]]){
  let [a,b]=p([x,0,top?57.6:0]),tx=a+(top||t==='風管閘門'?0:x<-1?-ft*2.1:x>30?ft*.18:ft*2.78),ty=b+ft*(top?-1.57:1.647);
  const key=t==='鄰戶外窗'?'window':t==='風管閘門'?'duct':null;
- trace(g,a,b,tx,(ty+b)/2,ft*.066,pencil);printOn(g,t,tx,ty,Math.min(ft*.816,sc*2.02),key?(floorGates(o,o.f)[key]?'#b84904':'#006d72'):carbon)}
+ trace(g,a,b,tx,(ty+b)/2,ft*.066,pencil);
+ if(key==='duct'){airDuctLabel(g,tx,ty,Math.min(ft*.80,sc*1.90),Math.min(w*.227,sc*15.5));continue}
+ printOn(g,t,tx,ty,Math.min(ft*.816,sc*2.02),key?(floorGates(o,o.f)[key]?'#b84904':'#006d72'):carbon)}
  }}
 }
 function towerBack(canvas,m,o,cs,w,h){let f=elevationView(m,o,cs,w,h);canvas.width=w;canvas.height=h;elevationDraw(canvas.getContext('2d'),f,o,false);return f}
@@ -2441,8 +2490,8 @@ function towerStroke(canvas,back,f,m,o,G,t,tex,q){
  if(o.smoke!==false)plume(g,f,G,o,t,tex,m);
  for(let a of G.starts)if(a.t<=t)insetFire(g,f,[a.p[0],0,a.f*3.6+.05],t,Math.min(1.1,.5+.36*(t-a.t))*towerFireScale(a,t,G),1.194);
  towerFlashDraw(g,f,m,o,G,t);
- elevationDraw(g,f,o,true);if(G.vent)towerFan(g,f,o,G,t);
  let v=G.at(t);
+ elevationDraw(g,f,o,true,v);if(G.vent)towerFan(g,f,o,G,t);
  if(f.label&&v.highest&&o.smoke!==false){let a=v.highest,[x,y]=p([a.a.a.p[0],0,a.z]),sg=a.k==='inner'?1:x>w*.55?-1:1;
  trace(g,x,y,x+sg*ft*1.45,y,ft*.1,burnt);dotOn(g,x,y,ft*.163,burnt);printOn(g,a.z.toFixed(1)+' m',x+sg*ft*1.61,y,ft*.89,burnt,sg>0?'left':'right')}
  if(f.label){let a=G.starts[0],[x,y]=p([a.p[0],0,a.f*3.6+1]),sg=x>w*.52?-1:1;if(x>0&&x<w){const fs=Math.min(ft*.82,sc*1.91);printOn(g,G.flow?.roomHeat?.rooms.some(r=>r.source===a&&t>=r.flashAt)?'閃燃示意':'起火點',x,y-(a.f<15?1.94:-1.52)*fs,fs,burnt,'center',760,sc*5.31)}}
@@ -2770,10 +2819,10 @@ const floors=Array.from({length:16},(_,i)=>(i+1)+'F');
 for(let id of ['floor','floorB','targetFloor'])html(id,opts(floors));
 for(let id of ['source','sourceB'])html(id,opts(byId(sources)));
 const fieldIds=defects.map(d=>d[0]);
-const startSchool=()=>({...initial(8),line:false,cam:"main",time:28,rate:4}),newBoat=(i=0)=>({...initial(),variant:'ship',topic:i,cam:boats[i][1],dry:i===4,bits:boats[i][2],f:0,time:0});
+const startSchool=()=>({...initial(8),defects:{...initial(8).defects,duct:true},line:false,cam:"main",time:28,rate:4}),newBoat=(i=0)=>({...initial(),variant:'ship',topic:i,cam:boats[i][1],dry:i===4,bits:boats[i][2],f:0,time:0});
 function liningPair(o=opt){return o.cam==='studio'&&o.unit===14}
-const compareSettings=o=>{if(liningPair(o))return {...o,proof:'d',alt:undefined};if(fanPair()&&o===opt)return o.refFan?{...o,...o.refFan,refFan:undefined,fanCompare:false}:fanReference(o);if(duo&&o.alt&&!o.real)return pinRight(o);if(o.section)return {...o,mask:o.section==='plastic'?0:1,steps:undefined};if(o.cam==='studio')return {...opposite(o),steps:undefined};let clone={...o,steps:undefined};if(isBoat()){clone.valves=undefined;clone.bits=marineMask(o)?0:boats[o.topic][2]||15;clone.dry=false}
- else{clone.gateRows=undefined;clone.defects=Object.values(o.defects).some(Boolean)?{}:makeDef(cases[o.lesson][5])}return clone}
+const compareSettings=o=>{if(liningPair(o))return {...o,proof:'d',alt:undefined};if(fanPair()&&o===opt)return o.refFan?{...o,...o.refFan,refFan:undefined,fanCompare:false}:fanReference(o);if(duo&&o.alt&&!o.real)return pinRight(o);if(o.section)return {...o,mask:0,steps:undefined};if(o.cam==='studio')return {...opposite(o),steps:undefined};let clone={...o,steps:undefined};if(isBoat()){clone.valves=undefined;clone.bits=marineMask(o)?0:boats[o.topic][2]||15;clone.dry=false}
+ else{clone.gateRows=undefined;clone.defects=Object.entries(o.defects).some(([k,v])=>k!=='duct'&&v)?{}:makeDef(cases[o.lesson][5])}return clone}
 function fresh(v,previous){let obj={...v,defects:{...v.defects}},m;
  // The section uses the opening graph directly. Build the large mesh only for 3D and GLB.
  if(v.section||fullLine(v)||v.cam==='studio'&&v.line){obj.start=0;obj.end=15;m={opts:obj,sectionOnly:true}}else m=create(obj);
@@ -2794,6 +2843,7 @@ function paintPane(i,canvas,quick=false,dims=null){
  let W=dims?dims[0]:Math.max(2,Math.round(rect.width*d)),H=dims?dims[1]:Math.max(2,Math.round(rect.height*d)),key=[W,H,cs.scale,cs.panX,cs.panY,cs.view?.join(),cs.moved,opt.labels,opt.line,quick].join('|');
  p.o.labels=opt.labels;p.o.smoke=opt.smoke;
  if(p.o.section)return paintSection(canvas,p,opt.time,W,H,fog);
+ if(!inStudio()&&!isBoat()&&typeof syncDamperArt==='function')key+=syncDamperArt(p,opt.time);
  if(key!==p.res){
  let im=still(p.key);
  if(!dims&&i===0&&hoveredGate)dropGate();p.o.line=opt.line;p.frame=inStudio()?classroomBack(p.bg,p.m,p.o,p.G,cs,W,H,im,quick):fullLine(opt)?towerBack(p.bg,p.m,p.o,cs,W,H):background(p.bg,p.m,p.o,cs,W,H,im,quick);p.res=key}
@@ -2807,7 +2857,15 @@ function paint(quick){
  show("returnFloor",cs.detail!=null&&!inStudio()&&!isBoat()&&opt.line);
  if(hoveredGate&&panes[0]?.frame&&!panes.some(p=>p.frame?.gateHits?.includes(hoveredGate)))dropGate();
  let stats=paintPane(0,$('cv'),quick);if(duo)paintPane(1,$('cvB'),quick);if(!stats)return;if(hasVent(opt))updateVent();if(opt.section){sectionFeedback(stats);return}if(inStudio()){frameFeedback(stats);layerReading(stats);return}
- showThermal('heatTower',stats,panes[0],true);let G=panes[0].G,ti=opt.time,isFl=stats.highest&&ti>=stats.entry;
+ showThermal('heatTower',stats,panes[0],true);
+ const ds=stats.dampers;
+ if(ds?.length&&!picking){
+  const n=ds.filter(d=>d.closed).length;
+  const msg='冷氣閘板 · 已關 '+n+'/'+ds.length;
+  if($('ductMeter').textContent!==msg)put('ductMeter',msg);
+  show('ductMeter',true)
+ }else show('ductMeter',false);
+ let G=panes[0].G,ti=opt.time,isFl=stats.highest&&ti>=stats.entry;
  $('seek').value=ti;put('time',sl(ti)+' 秒');
  let high=stats.highest,lead=high?high.z.toFixed(1)+' m':'尚未上升';
  put('live',isFl?'最高豎向煙前緣 '+lead+'　達 '+stats.top+'F':'起火層 '+(opt.f+1)+'F　尚無跨層煙流');
@@ -2840,8 +2898,8 @@ function tab(which){if(onlyPenetrations)return;let curr=currentTab();if(which===
 function refreshGate(){if(inStudio())return;
  let small=isBoat()?optsBoat.map((d,i)=>[i,...d]):defects;
  let keys=opt.cam==='demo'?cases[detailLesson][5].split(' '):isBoat()?(opt.topic===0||opt.topic===4?[0,1,2,3]:[opt.topic-1]):[...new Set([...cases[opt.lesson][5].split(' '),...fieldIds.filter(k=>opt.defects[k])])].filter(k=>fieldIds.includes(k));
- const make=(a)=>a.map(k=>'<label class="check"><input type="checkbox" data-gate="'+k+'"><span></span></label>').join('');
- html('quick',make(keys));let remaining=small.map(t=>t[0]).filter(k=>!keys.includes(k));
+ const make=(a)=>a.filter(k=>k!=='duct'||opt.cam==='demo').map(k=>'<label class="check"><input type="checkbox" data-gate="'+k+'"><span></span></label>').join('');
+ html('quick',make(keys));let remaining=small.map(t=>t[0]).filter(k=>!keys.includes(k)&&(k!=='duct'||opt.cam==='demo'));
  show('extras',!isBoat()&&opt.cam!=='demo'&&remaining.length>0);html('more',make(isBoat()||opt.cam==='demo'?[]:remaining));put('moreTitle','其餘 '+remaining.length+' 個部位');
  for(let input of document.querySelectorAll('[data-gate]')){
  let k=input.dataset.gate;
@@ -2854,7 +2912,7 @@ function syncChecks(){if(inStudio())return;
  let k=input.dataset.gate,arr=isBoat()?optsBoat[k]:defects.find(d=>d[0]===k).slice(1);
  let on=isBoat()?Boolean((1<<Number(k))&opt.bits):!!opt.defects[k];input.checked=on;
  input.nextElementSibling.textContent=arr[on?0:1];input.setAttribute('aria-label',arr[0]);floorCheck(input,k)}
- let b=!!(isBoat()?marineMask(opt):fieldIds.some(k=>opt.defects[k]));
+ let b=!!(isBoat()?marineMask(opt):fieldIds.some(k=>k!=='duct'&&opt.defects[k]));
  put('restore',b?'全部分隔':'重現缺口');put('compare',duo?'回到單一模型':b?'並排比較分隔完整時':'並排比較有缺口時');
  put('capA',b?'目前設定':'分隔完整');put('capB',b?'分隔完整':'預設缺口')
 }
@@ -2906,7 +2964,7 @@ function ratesChanged(){
  for(let p of panes){p.o.vh=opt.vh;p.o.vv=opt.vv;p.G=smokeModel(p.o)}values();listActions();request()
 }
 function rebuild(full,keepFlow=false){
- if(liningPair()){duo=true;opt.proof='a';delete opt.alt;delete opt.flashAt;delete opt.rightFlashAt}
+ show('ductMeter',false);if(liningPair()){duo=true;opt.proof='a';delete opt.alt;delete opt.flashAt;delete opt.rightFlashAt}
  play(false);if(!duo||!hasVent(opt))opt.fanCompare=false;if(!duo||opt.real||opt.fanCompare)delete opt.alt;if(!opt.fanCompare)delete opt.refFan;// Keep the control diagram independent when the playhead crosses a change on the left.
  if(duo&&liveBuilding(opt)&&!fanPair()&&!liningPair()&&!opt.alt)opt.alt=copyParts(compareSettings(opt));
  const old=panes;panes=[fresh(opt,keepFlow&&old[0]?.G)];if(duo)panes.push(fresh(compareSettings(opt),keepFlow&&old[1]?.G));
@@ -2915,9 +2973,21 @@ function rebuild(full,keepFlow=false){
  if(!isBoat()&&!opt.real)panes[0].holdTime=Math.ceil(opt.time||0);
  values();gateSync();demoUI();listActions();show('detailLink',false);sectionTitle();penTabs();layerPanel();request()
 }
+function ductInfo(floor=opt.f){
+ if(inStudio()||isBoat())return;
+ const state=panes[0].G?.flow?.damperAt;if(!state)return;
+ const rows=[0,1,2,3].map(j=>{
+  const d=state(opt.time,floor,j);
+  const reading=d.tripped?'已達 '+hvacLimit+'°C':Math.floor(d.temperature)+'°C';
+  return '<p>第 '+(j+1)+' 道　'+reading+'　'+(d.tripped?'感溫關閉 · '+sl(d.trippedAt)+' 秒':d.closed?'已關閉':'開啟')+'</p>'
+ }).join('');
+ dialog((floor+1)+'F 冷氣風管防火閘板','<h3>從左至右的四道穿牆處</h3>'+rows+
+  '<p>本例假設最高正常運轉溫度 '+hvacNormal+'°C，加 28°C 後為 '+hvacLimit+'°C。各處感溫元件分別作動，關閉後保持原位。已通過的煙仍會向前移動。</p><p>局部溫度由火源區估溫、傳遞時間和沿途散熱推估，感溫元件另有反應延遲。此為教學假設。排煙室的進排風另外控制。</p><a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0070117&amp;flno=94" target="_blank" rel="noopener">建築設備編第 94 條</a>')
+}
+tap('ductMeter',()=>ductInfo());
 function flip(){
  if(isBoat()&&opt.dry)return;
- delete opt.alt;delete opt.refFan;opt.fanCompare=false;if(liveBuilding(opt))editPanel('切換全棟分隔',()=>{let ref=compareSettings(opt);opt.gateRows=ref.gateRows;opt.defects=ref.defects});else{opt={...compareSettings(opt)};rebuild(true)}
+ delete opt.alt;delete opt.refFan;opt.fanCompare=false;if(liveBuilding(opt))editPanel('切換全棟分隔',()=>{let ref=compareSettings(opt);opt.gateRows=ref.gateRows;opt.defects=opt.cam==='demo'?ref.defects:{...ref.defects,duct:true}});else{opt={...compareSettings(opt)};rebuild(true)}
 }
 function camChange(cam){
  if(cam==='roof'||cam==='demo')stopDemo();
@@ -2985,7 +3055,7 @@ function switchTopic(i,free=true){
   opt=sectionLesson(i);cs=emptyCamera();picking=false;duo=true;rebuild(true);play(true);return
  }
  let s=newTheme(i,free);if([0,1,2,4].includes(i)){s.hrr='ultra';s.rate=4}
- if(i===14){s.hrr='fast';s.time=33;s.proof='a';s.rate=4}
+ if(i===14){s.hrr='fast';s.time=75;s.proof='a';s.rate=2}
  if(i===2){s.time=41}if(i===7){s.mask=1;s.pipeFloor=false;s.time=17}
  if(i===0){s.mask=0;s.time=32;s.ventBase='off'}s.line=i===14?false:preferredLine;s.labels=true;picking=false;play(false);
  opt=s;duo=i===14||s.real&&i===11;cs=emptyCamera();$('side').scrollTop=0;$('rates').open=false;rebuild(true)
@@ -3060,7 +3130,7 @@ function titleCase(o,G){
  return sentence
 }
 function themeNote(o){
- if(o.unit===14)return '兩間房使用相同的初始火源。左圖假設裝修參與燃燒，增加熱釋放量。右圖只計共同火源，仍可能閃燃。兩組數值均為課堂假設。';
+ if(o.unit===14)return '兩間房使用相同的火源。左側木牆延燒會增加熱與煙，右側石膏板沒有額外供應燃料。數值為教學推演。';
 
  return [
  '先在「單圖」選單選「排煙對照」看相同門況下的煙量，再點第二道門，觀察梯間。點風口可中途啟停進排風。',
@@ -3079,7 +3149,7 @@ function sourceWord(o,G){return o.exact?G.layout.zones[o.exact.z].label+'（圖�
 function refreshTheme(){
  let o=opt,i=o.unit,real=o.real,chapter=chapters[i],G=panes[0].G,dual=real?[11,14].includes(i):!!numPaths(i),recordIndex=recordSeries.indexOf(i);
  let subset=unitSeries,short=unitSeries;
- const name=n=>n===60?'07　風管貫穿部放大':n===70?'08　塑膠管受熱與膨脹封堵':n===14?'牆面裝修與閃燃':nPad(n)+'　'+chapters[n][1];
+ const name=n=>n===60?'07　冷氣風管防火閘板':n===70?'08　塑膠管受熱與膨脹封堵':n===14?'牆面裝修與閃燃':nPad(n)+'　'+chapters[n][1];
  html('units',subset.map(n=>'<option value="'+n+'">'+name(n)+'</option>').join(''));$('units').value=String(sectionIndex(opt));
  html('fastChoices',short.map(n=>'<button data-topic="'+n+'" aria-pressed="'+(sectionIndex(opt)===n)+'">'+name(n)+'</button>').join(''));
  show('ignSet',!real);show('experimental',real);show('sample',real&&dual);show('fuel',real&&i===14);show('contrast',dual);show('configSet',numPaths(i)>0);
@@ -3114,6 +3184,10 @@ function eventRows(){
  if(o.section)return [[0,'機理示意']];
  if(!o.real){
    const rows=[[0,'起火 · '+sourceWord(o,G)],...G.hits.filter(a=>a.z!==G.src.z).map(a=>[a.t,G.layout.zones[a.z].label])];
+   if(o.unit===14){
+     const spread=G.flow.extraPower.findIndex(q=>q>.5);
+     if(spread>=0)rows.push([spread/smokeHz,'木牆延燒']);
+   }
    for(const [j,p] of panes.entries())if(Number.isFinite(p.G.flow?.flashAt))rows.push([p.G.flow.flashAt,(duo?(j?'右圖':'左圖'):'')+'閃燃示意']);
    return rows.sort((a,b)=>a[0]-b[0])
  }
@@ -3140,8 +3214,7 @@ function frameFeedback(st){
  const atTarget=(p)=>p.G.hits.filter(x=>x.t<=t&&x.z!==p.G.src.z).sort((a,b)=>a.t-b.t).map(x=>p.G.layout.zones[x.z].label).at(-1)||'起火區';
  if(duo&&i!==14)txt='第一圖煙已到'+atTarget(panes[0])+'　｜　第二圖煙已到'+atTarget(panes[1]);
  else if(i===14){
-   const left=st.flashed,right=panes[1].G.at(t).flashed;
-   txt=left&&right?'兩間房均已達示範條件。即使牆面和天花板都用石膏板，室內可燃物仍可能造成閃燃。':left||right?(left?'左圖':'右圖')+'先達閃燃示範條件，觀察另一間房的熱煙層。':'兩圖的起始火源相同。左圖另計裝修延燒的熱量。';
+   txt=st.flashed?'左圖已閃燃。右圖火源仍在燃燒，石膏板沒有延燒。':atSample(G.flow.extraPower,t)>.5?'左側木牆延燒，放出更多熱和煙。右側只有原來的火源在燃燒。':'兩側的火源相同，木牆尚未延燒。';
  }
  else if(i===0&&G.src.z===0)txt=!last?(o.mask&1?(st.ms[0].layer?.h>2.285?'門已開，煙層仍在門楣上方。':'煙從教室向第一道門移動。'):'第一道門分隔教室與排煙室。'):last.z===2?'煙穿過兩道門，進入梯間後沿樓梯上升。':o.mask&2?'煙已進入排煙室，正往第二道門移動。':'煙已進入排煙室，第二道門仍隔開梯間。';
  else if(i===1&&G.src.z===0){
@@ -3465,8 +3538,8 @@ function directUI(){
  if(opt.real&&[12,13].includes(opt.unit))put('caution','觀測資料回放。點圖中分隔部位會另開自由推演，保留原始試驗紀錄。');
 }
 function hintFor(){
- if(opt.section)return opt.section==='plastic'?'點管子或圓形斷面可暫停、繼續。點火焰可單獨停止或恢復加熱。':'看牆心虛線上的轉軸。點閘板或管外填塞切換，點火焰停止加熱。';
- if(opt.unit===14&&inStudio())return '兩圖同步選點與移動。左圖假設裝修也參與燃燒，右圖只計共同火源。';
+ if(opt.section)return opt.section==='plastic'?'點管子或圓形斷面可暫停、繼續。點火焰可單獨停止或恢復加熱。':'點火焰可暫停加熱，點閘板可暫停觀察。管外填塞可獨立切換。';
+ if(opt.unit===14&&inStudio())return '拖曳時間軸，比較兩間房的火勢、煙層高度與溫度。';
  if(opt.unit===7&&inStudio()&&!opt.steps&&opt.pipeFloor===false)return '先點樓板封堵，讓煙沿管線上竄。再點上層維修門。';
  if(inStudio()&&opt.unit===0&&opt.mask===0&&!opt.steps&&!duo&&opt.time===17)return '點第一道門開門，觀察煙層降到門楣後的流動。';
  if(isBoat())return '點進水處切換乾濕，點水密門或甲板開口切換分隔，點梯間切換兩端';
@@ -3481,10 +3554,11 @@ function hintFor(){
  return (duo?'兩圖可分別操作　':'')+t
 }
 const actionWords={
- playback:['已暫停','播放中'],heater:['停止加熱','加熱中'],damper:['閘板可閉合','閘板固定開啟'],
+ playback:['已暫停','播放中'],heater:['停止加熱','加熱中'],
  inlet:['無進水','進水'],door:['關閉','開啟'],group:['全關','全開'],low:['到頂','留縫'],duct:['關閉','開啟'],window:['完整','破損'],outerWindow:['關閉','開啟'],slab:['封堵','留縫'],edge:['封堵','留縫'],lift:['分隔','連通'],open:['分隔','連通'],heat:['局部火源','火勢擴大'],boat:['關閉','開啟'],stairs:['分隔','連通'],vent:['停機','運轉'],lining:['石膏板','合板'],sofa:['有阻隔布','無阻隔布'],fuel:['氣體燃燒器','扶手椅']
 };
 function detailsFor(a,idx=0){
+ if(a.key==='duct'&&!a.demo&&!inStudio())return {now:hvacLimit+'°C 自動關閉',next:'查看各道溫度'};
  if(a.zoom)return {now:cs.detail===a.i?'細部':'全棟',next:cs.detail===a.i?'回到全棟':'放大這層'};
  const words=actionWords[a.role]||actionWords.door;
  let isOn=a.vent?!!panes[idx]?.G?.vent?.at(opt.time)?.on:!!a.shut;
@@ -3515,6 +3589,7 @@ function gateUnit(o,k,i){
   return {bits:k,role,name:chapters[n][k===1?6:7],shut:!!(o.mask&k)}
  }
  const demo=o.cam==='demo';
+ if(!demo&&k==='duct')return {key:k,i,demo,role:'duct',name:(i+1)+'F 冷氣風管',shut:!!(floorMask(o,k)&1<<i)};
  if(!demo&&k==='window')return {key:k,i,demo,role:'outerWindow',name:(i+1)+'F 鄰戶外窗',shut:!!(floorMask(o,k)&1<<i)};
  return {key:k,i,demo,role:actionWords[k]?k:'door',name:(demo?'':(i+1)+'F ')+(demo&&k==='lab'?'防火門':gateNames[k]),shut:demo?!!o.defects[k]:!!(floorMask(o,k)&1<<i)}
 }
@@ -3547,6 +3622,7 @@ function reverseTap(){
 }
 function playPart(a,force,index=0){
  if(!a||!canTouchGate())return;
+ if(a.key==='duct'&&!a.demo&&!inStudio()&&!isBoat()){ductInfo(a.i??opt.f);return}
  if(a.detailPause){if(!running&&opt.time>=horizon()){opt.time=0;refreshPlayhead()}play(!running);dropGate();return}
  if(a.zoom){floorZoom(a.i,a.cx);return}
  if(a.vent){
@@ -4132,14 +4208,16 @@ function upperLayers(o,network){
  const max=horizon*smokeHz+1,series=()=>new Float64Array(max),future=new Array(max);
  const rho=1.204,T0=293.15,cp=1.005,g=9.81,D=.55,K=8700,wall=1/65;
  const fireH=Math.max(0,source.p[2]-start.geo.z);
- // Educational triggers only. The two finish scenarios have identical
- // threshold, fill fraction and dwell so only the added heat input differs.
- const pairRoom=unitID==='lining',thresholdC=pairRoom?500:600,holdSeconds=pairRoom?5:3,fillNeeded=pairRoom?.90:0,canFlash=!!start.geo.fuels&&!start.outside;
- const extraPower=series(),dwell=series(),extraCase=unitID==='lining'&&o.proof==='a';
+ // The material pair shares one bounded burner, an equivalent open doorway
+ // and an instantaneous thermal indicator. The boards have no measured
+ // ignition, toxic-product or flame-spread data in this teaching example.
+ const pairRoom=unitID==='lining',thresholdC=600,holdSeconds=pairRoom?0:3,fillNeeded=0,canFlash=!!start.geo.fuels&&!start.outside;
+ const extraPower=series(),dwell=series(),extraCase=pairRoom&&o.proof==='a';
+ const pairDoor=pairRoom?{raw:{kind:'door',width:.8,head:2.15,sill:0},start:[0,0,2.15]}:null;
  let flashAt=Infinity,firstHot=-1,extraStart=Infinity;
  // Common prescribed fire. The presentation's growth caps are assumptions.
  const ultra=o.hrr==='ultra'||(unitID==='tower'&&o.hrr==='tower5');
- const cap=ultra?(o.hrr==='tower5'?5000:3000):1055;
+ const cap=pairRoom?300:ultra?(o.hrr==='tower5'?5000:3000):1055;
  const growth=ultra?75:o.hrr==='fast'?150:o.hrr==='medium'?300:0;
  const volume=(m,E)=>(m+E/(cp*T0))/rho;
  const heat=series(),flame=series(),power=series(),created=series(),extracted=series(),outside=series(),travelling=series(),fanVol=series(),stored=series();
@@ -4253,13 +4331,13 @@ function upperLayers(o,network){
      a.mass[i]=a.m;sum+=a.S
    }
    stored[i]=sum;travelling[i]=Math.max(0,flying);created[i]=made;extracted[i]=removed;outside[i]=lost;fanVol[i]=pumped;
-   // Demonstration only: on the left, assume a second burning surface starts
-   // when the common input exceeds 300 kW. This does NOT represent measured
-   // wood or PVC material properties. A low fixed fire never gets this boost.
+   // Only the wood-lined example includes an article contributing heat and
+   // soot beyond the prescribed fire. No measured response is inferred from
+   // the PVC ceiling. The 100 kW criterion and growth are scenario inputs.
    const baseQ=frames[j][2]===false?50:growth?Math.min(cap,1055*(t/growth)**2):o.hrr==='low'?100:300;
-   if(extraCase&&baseQ>300){
+   if(extraCase&&baseQ>100){
      if(extraStart===Infinity)extraStart=t;
-     extraPower[i]=Math.min(1055,1055*((t-extraStart)/75)**2)
+     extraPower[i]=1800*Math.min(1,((t-extraStart)/47)**2)
    }else extraStart=Infinity;
    const Q=baseQ+extraPower[i];
    power[i]=Q;
@@ -4272,7 +4350,10 @@ function upperLayers(o,network){
    // source compartment flashes. The 2.8 s graphic ramp adds no heat.
    if(t>=flashAt)flame[i]=Math.min(1,(t-flashAt)/2.8)*2.57;
    const L=Math.max(.05,.22383*Math.pow(Q,.4)-1.02*D);
-   heat[i]=Math.min(1.4,Math.max(.04,L/2.51));
+   // Keep the localized flame identical in both rooms. Added surface
+   // burning is drawn on the lining itself, not on the common burner.
+   const burnerL=pairRoom?Math.max(.05,.22383*Math.pow(baseQ,.4)-1.02*D):L;
+   heat[i]=Math.min(1.4,Math.max(.04,burnerL/2.51));
    if(i===max-1)break;
    // Only gas present at this instant can leave; in-flight parcels retain
    // their mass and heat even if the opening closes before they arrive.
@@ -4294,6 +4375,9 @@ function upperLayers(o,network){
      if(i===0||e.q[i-1]*(rev?-1:1)<=0)e.releases.push({t,rev,boost:speed,exit:due/smokeHz});
      e.q[i]=(rev?-1:1)*v/dt
    }
+   // Both rooms have the same atmospheric opening. Remove enthalpy, gas
+   // mass and soot together via the ordinary buoyant door flow equation.
+   if(pairDoor&&start.m>0)lost+=withdraw(start,flux(start,pairDoor,false,t)*dt)[2];
    if(vent&&(manual??(auto&&t>=vent.t))){
      // The ceiling exhaust also takes lower-layer air when the layer is thin.
      const v=4*dt*Math.min(1,Math.max(0,(vent.H-vent.h)/.60));
@@ -4318,7 +4402,9 @@ function upperLayers(o,network){
      const z=Math.max(.03,start.h-fireH),qc=.65*Q,z0=.08469*Math.pow(Q,.4)-1.02*D;
      let entrain=(.07136*Math.cbrt(qc)*Math.pow(Math.max(0,Math.max(z,L)-z0),5/3)+.001929*qc)*Math.min(1,z/L);
      if(start.dT>0)entrain=Math.min(entrain,qc/(cp*start.dT));
-     const fuel=Q/35200,S=fuel*.0377*dt;
+     // Prescribed source terms, not a product classification. Use the same
+     // effective heat equivalent to separate HRR and optical effects.
+     const fuel=Q/35200,S=pairRoom?(baseQ*.004+extraPower[i]*.0377)*dt/35200:fuel*.0377*dt;
      start.m+=(entrain+fuel)*dt;start.E+=qc*dt;start.S+=S;made+=S;
      enterRise(start,i+1,(entrain+fuel)*dt,qc*dt,source.p);
      // Atmospheric-pressure volume closure. Excess displacement is booked,
@@ -4384,6 +4470,8 @@ function transit(o,network){
  // Reachability includes openings scheduled for later. Their discovery order
  // must never change the order of earlier transfers on a shared branch.
  reachable.sort((a,b)=>a.id-b.id);
+ const roomHeat=network.origins?towerRoomHeat(o,network.origins,links,frames,horizon):null;
+ const dampers=roomHeat?towerDamperModel(roomHeat.rooms,bins,links,reachable,frames,max):null;
  const activate=(a,i,p,via=null,blast=0)=>{
   const t=i/smokeHz;if(t>=a.t)return;
   a.t=t;a.entry=p;a.via=via;a.blast=blast;
@@ -4418,7 +4506,7 @@ function transit(o,network){
   let shift=!i;
   while(fi+1<frames.length&&frames[fi+1][0]<=t+1e-9){fi++;shift=true}
   if(shift)for(const e of reachable){
-   const flag=frames[fi][1][e.id];
+   const flag=frames[fi][1][e.id]&&!(e.sensor?.trippedAt<=t);
    if(flag!==e.open){
     e.open=flag;e.opened=flag&&i?t:-Infinity;
     e.burst=flag&&i?Math.min(1,Math.abs(e.left.c-e.right.c)*1.58):0
@@ -4439,6 +4527,9 @@ function transit(o,network){
    if(!a.col)a.col=series();
    a.c=Math.max(0,a.m/a.V);a.col[i]=a.c
   }
+  // A trip stops further transfers at this plane only. In-flight smoke
+  // beyond it stays in the existing arrival queue.
+  if(dampers)dampers.step(i,t);
   const fanOn=userFan??(auto&&vent&&vent.t<=t+1e-8);
   fanRemoval[i]=fanRemoved;madeSeries[i]=made;lostSeries[i]=loss;movingSeries[i]=Math.max(0,moving);
   heat[i]=fire;flame[i]=cover;
@@ -4500,7 +4591,7 @@ function transit(o,network){
     label:on?'運轉中':last?'已停機':auto?'待命':'停用'}
   },arrival:vent.t,volume:vent.V,fan:4}
  }
- return {cells,links:reachable,bins,horizon,heat,flame,fan,balance}
+ return {cells,links:reachable,bins,horizon,heat,flame,fan,balance,roomHeat,damperAt:dampers?.at}
 }
 // For each end of a path, wait for the front to reach the opening before
 // releasing a parcel. Long ducts have a travel time on each side of the damper.
@@ -4588,8 +4679,8 @@ function towerTransit(o){
    lead,backLead,delay:Math.max(.1,sec-lead),backDelay:Math.max(.1,sec-backLead),key:gated?flags[gate]:-1,mask:(1<<f)|extra}
  });
  const frames=historyFor(o).map(([t,c])=>[t,links.map(e=>e.key<0||!!(c[e.key]&e.mask)),true]);
- const flow=transit(o,{unit:false,bins,links,frames,starts:starts.map(s=>({...s,bin:s.a.bin,p:s.a.p})),vent:hasVent(o)?node('outer',o.f).bin:null});
- const roomHeat=flow.roomHeat=towerRoomHeat(o,starts,links,frames,flow.horizon);
+ const flow=transit(o,{unit:false,bins,links,frames,origins:starts,starts:starts.map(s=>({...s,bin:s.a.bin,p:s.a.p})),vent:hasVent(o)?node('outer',o.f).bin:null});
+ const roomHeat=flow.roomHeat;
  flow.flashAt=roomHeat.flashAt;
  for(const a of ns){a.t=a.bin.t;let via=a.bin.via?.raw;if(via)a.prev=via.a===a?via.b:via.a}
  const active=ns.filter(a=>isFinite(a.t)).sort((a,b)=>a.t-b.t);
@@ -4608,7 +4699,8 @@ function towerTransit(o){
    let z=a.a.p[2]+(v.lead/a.sec+(1-v.lead/a.sec)*r)*a.dist;
    if(!highest||z>highest.z){highest={z,k:a.a.k,a};lead=r<1?a:null}
   }
-  return {...roomHeat.at(t),entry,highest,lead,now,top,levels,rooms:now.filter(a=>['lab','read','office','classroom'].includes(a.k)).length,fan:flow.fan?.at(t)}
+  const damper=(floor,wallIndex)=>flow.damperAt(t,floor,wallIndex);
+  return {...roomHeat.at(t),damper,dampers:ductRoute.walls.map((_,j)=>damper(o.f,j)),entry,highest,lead,now,top,levels,rooms:now.filter(a=>['lab','read','office','classroom'].includes(a.k)).length,fan:flow.fan?.at(t)}
  }}
 }
 function smokeModel(o){
@@ -4656,7 +4748,14 @@ function towerRoomHeat(o,starts,links,frames,horizon){
   }
   // Display a pre-flash estimate only. At full involvement the two-zone
   // assumption ceases to be useful. Never extrapolate the temperature then.
-  rooms.push({source,geo,flashAt,power:result.power,windowAge(t){
+  rooms.push({source,geo,flashAt,power:result.power,
+   ductHeat(t){
+    if(t<source.t)return 0;
+    // Keep the final pre-flash driving temperature for the HVAC example.
+    // No extrapolation of room temperatures into a fully involved fire.
+    const age=Math.min(t,flashAt)-source.t;
+    return atSample(start.thermal,age)*Math.min(1,atSample(start.col,age)*h/.38)
+   },windowAge(t){
    const action=lastAt(windowHistory,t);
    return action?.[1]?Math.max(0,t-Math.max(action[0],flashAt)):0
   },thermalAt(t){
@@ -4671,6 +4770,86 @@ function towerRoomHeat(o,starts,links,frames,horizon){
   const r=rooms.find(r=>r.flashAt<=t)||rooms.find(r=>r.source.t<=t);
   return r?r.thermalAt(t):unavailable
  }}
+}
+
+
+// Independent classroom HVAC exercise. This thermal-front proxy is
+// separate from smoke concentration and the smoke lobby's extract fan.
+// Delayed temperature excess follows the hottest connected route; it
+// attenuates with distance. The 4 s lag and loss lengths are assumptions,
+// not detector test data. Only a local link that reaches its rating trips.
+function towerDamperModel(rooms,bins,links,reachable,frames,max){
+ const ambient=20,limit=hvacLimit,alpha=-Math.expm1(-1/(4*smokeHz));
+ const sensors=Array.from({length:N},()=>[]),channels=[];
+ for(const e of links){
+  if(e.raw.port?.key!=='duct')continue;
+  const floor=e.raw.a.i,wall=ductRoute.walls.indexOf(e.raw.port.x);
+  const gauge={delta:0,history:null,trippedAt:Infinity,key:e.id};
+  e.sensor=sensors[floor][wall]=gauge
+ }
+ const ticks=s=>Math.max(0,Math.ceil(s*smokeHz-1e-8));
+ let maxLead=0,maxDelay=1;
+ if(rooms.length&&reachable.some(e=>e.sensor)){
+  for(const e of reachable){
+   const hvac=e.raw.kind==='duct'||e.raw.a.k==='duct';
+   const loss=e.raw.dist/(hvac?36:e.raw.kind==='outside'?5:14);
+   const lead=ticks(e.lead),backLead=ticks(e.backLead);
+   const lag=Math.max(1,ticks(e.delay)),backLag=Math.max(1,ticks(e.backDelay));
+   maxLead=Math.max(maxLead,lead,backLead);maxDelay=Math.max(maxDelay,lag,backLag);
+   const fraction=e.lead/e.raw.sec||0,reverse=e.backLead/e.raw.sec||0;
+   channels.push({e,a:e.left.id,b:e.right.id,lead,backLead,lag,backLag,
+    toGate:Math.exp(-loss*fraction),fromGate:Math.exp(-loss*(1-fraction)),
+    backTo:Math.exp(-loss*reverse),backFrom:Math.exp(-loss*(1-reverse))})
+  }
+ }
+ // Ring buffer spans both delayed reads and future downstream arrivals.
+ // Initially empty cells are ambient. Excess temperatures never add up
+ // along multiple routes, and a cold smoke tracer cannot close a blade.
+ const span=maxLead+maxDelay+1;
+ const gas=Array.from({length:span},()=>new Float32Array(bins.length));
+ function step(i,t){
+  if(!channels.length)return;
+  const here=gas[i%span];
+  gas[(i+maxDelay)%span].fill(0);
+  for(const r of rooms){
+   const k=r.source.a.id;
+   here[k]=Math.max(here[k],r.ductHeat(t))
+  }
+  for(const c of channels){
+   const {e,a,b}=c,gauge=e.sensor;
+   if(!e.open&&!gauge)continue;
+   if(gauge?.trippedAt<=t)continue;
+   const left=i<c.lead?0:gas[(i-c.lead)%span][a]*c.toGate;
+   const right=!e.both||i<c.backLead?0:gas[(i-c.backLead)%span][b]*c.backTo;
+   if(gauge&&(left>0||right>0||gauge.history)){
+    if(!gauge.history)gauge.history=new Float32Array(max);
+    gauge.delta+=(Math.max(left,right)-gauge.delta)*alpha;
+    gauge.history[i]=Math.min(limit-ambient,gauge.delta);
+    if(ambient+gauge.delta>=limit){
+     gauge.trippedAt=t;e.open=false;continue
+    }
+   }
+   if(!e.open)continue;
+   if(left>.001){
+    const next=gas[(i+c.lag)%span];
+    next[b]=Math.max(next[b],left*c.fromGate)
+   }
+   if(right>.001){
+    const next=gas[(i+c.backLag)%span];
+    next[a]=Math.max(next[a],right*c.backFrom)
+   }
+  }
+ }
+ function at(t,floor,wallIndex){
+  const sensor=sensors[floor]?.[wallIndex];
+  if(!sensor)return null;
+  const tripped=t>=sensor.trippedAt;
+  const closed=tripped||!(lastAt(frames,t)||frames[0])[1][sensor.key];
+  const temperature=tripped?limit:ambient+atSample(sensor.history,t);
+  return {floor,wallIndex,temperature,temp:temperature,limit,tripped,closed,
+    trippedAt:sensor.trippedAt,opening:closed?0:1}
+ }
+ return {step,at}
 }
 
 // Draw the parcel that actually crossed at its own departure time. After a
@@ -4882,7 +5061,7 @@ function riseLabel(g,f,a,r,t,pipe){
 
 // Mechanism close-ups. The clock is an illustration progress parameter.
 // No temperature, activation time, or fire resistance can be inferred from it.
-const sectionNames={60:'風管貫穿部放大',70:'塑膠管受熱與膨脹封堵'};
+const sectionNames={60:'冷氣風管貫穿部放大',70:'塑膠管受熱與膨脹封堵'};
 const sectionIndex=o=>o.section?o.unit*10:o.unit;
 const stepStamp=t=>opt.section?Math.round(t/24*100)+'%':sl(t)+' 秒';
 function sectionLesson(index){
@@ -4893,10 +5072,14 @@ function sectionLesson(index){
 function sectionModel(o){
  const layout=plan(o),plastic=o.section==='plastic',history=historyFor(o),data=[];
  const curve=(x,a,b)=>{let u=clamp((x-a)/(b-a),0,1);return u*u*(3-2*u)};
+ let sensor=20,tripAt=Infinity;
  let exposure=0,foam=0,damage=0,internal=0,outer=0,blade=0,smoke=0,throughHeat=0;
  const dt=.05;
  for(let j=0;j<=480;j++){
-  let time=j*dt,c=lastAt(history,time)[1],hot=!!c[3],missing=!!(c[0]&1),gap=!!(c[0]&2);
+  let time=j*dt,c=lastAt(history,time)[1],hot=!!c[3],missing=plastic&&!!(c[0]&1),gap=!!(c[0]&2);
+  if(!plastic&&sensor>=hvacLimit&&tripAt===Infinity)tripAt=time;
+  const tripped=tripAt!==Infinity;
+  if(tripped)blade=curve(time,tripAt,tripAt+1.0);
   let aperture=plastic?Math.max(0,damage-foam):1-blade;
   const flow=aperture*smoke,leak=!plastic&&gap?smoke:0;
   // Illustrative failure of duct connections only. The sleeve and the
@@ -4904,13 +5087,15 @@ function sectionModel(o){
   // trigger for separation on the unexposed side.
   const leftDrop=plastic?0:curve(exposure,8.1,10.4);
   const rightDrop=plastic?0:curve(throughHeat,12.3,14.6);
-  data.push({time,hot,missing,gap,smoke,foam,damage,exposure,aperture,internal,outer,flow,leak,blade,leftDrop,rightDrop});
+  data.push({time,hot,sensor,tripped,tripAt,missing,gap,smoke,foam,damage,exposure,aperture,internal,outer,flow,leak,blade,leftDrop,rightDrop});
   if(hot&&!plastic)throughHeat+=dt*aperture;
   if(hot)exposure+=dt;
   smoke+=((hot?1:0)-smoke)*dt*.72;
   damage=curve(exposure,3.6,10.7);
   if(plastic&&!missing)foam=Math.max(foam,curve(exposure,3.2,10.2));
-  if(!plastic){const triggered=exposure>=4.4;blade=clamp(blade+dt*(missing?-.95:triggered?.83:0),0,1)}
+  // A first-order thermal element. The diagram uses illustrative progression
+  // units, not a test of response time. Once released the linkage stays shut.
+  if(!plastic)sensor+=((hot?175:20)-sensor)*(-Math.expm1(-dt/12));
   internal=clamp(internal+dt*(flow*.52*(1-internal)-.038*internal),0,1);
   outer=clamp(outer+dt*(leak*.36*(1-outer)-.047*outer),0,1)
  }
@@ -4926,19 +5111,19 @@ function sectionTitle(){
  if(!focus)return;
  for(let k of ['rates','setPoint','solidTab','inkTab','pairKind','contrast','ignSet'])show(k,false);
  $('units').value=String(sectionIndex(opt));
- put('title',pipe?'塑膠管熔損時，套環內的膨脹材向內封住孔洞':'風管接頭脫落後，防火閘門仍固定在牆心');
+ put('title',pipe?'塑膠管熔損時，套環內的膨脹材向內封住孔洞':'冷氣風管的防火閘板達 '+hvacLimit+'°C 自動關閉');
  put('number','貫穿部構造放大');put('zero','從頭播');
  put('trackTitle','構造示意');put('speednote','動畫進度，不代表實際受熱時間');
  put('end','100%');put('resetCase','重播構造示意');
- put('teachNote',pipe?'套環固定在受火側，限制膨脹方向，使膨脹材往中心擠壓軟化的塑膠管。管外原有的環形縫隙和管子熔掉後留下的孔洞，要分開看。':'看垂直虛線上的閘板轉軸。受熱側接管脫落後，套管和閘門仍固定在牆內。點閘板或管外填塞處可分別切換。');
- put('caution',pipe?'以適用於塑膠管的膨脹型防火套環為例。實際選用須核對管材、管徑、樓板及經認可的整組構造。':'本例採牆心固定，接管脫落為受熱示意。實際位置與固定方式應依認可構造及安裝圖說。');
+ put('teachNote',pipe?'套環固定在受火側，限制膨脹方向，使膨脹材往中心擠壓軟化的塑膠管。管外原有的環形縫隙和管子熔掉後留下的孔洞，要分開看。':'兩側防火閘板都依感溫元件作動。閘板關閉後，比較管外留縫與完整填塞。點火焰可停止或恢復加熱，點閘板可暫停觀察。');
+ put('caution',pipe?'以適用於塑膠管的膨脹型防火套環為例。實際選用須核對管材、管徑、樓板及經認可的整組構造。':'冷氣風管示例　正常運轉最高溫假設 '+hvacNormal+'°C，另加 28°C 作動。接管脫落與升溫歷程均為示意。');
 }
 function sectionFeedback(st){
  const pipe=opt.section==='plastic',t=opt.time;
  $('seek').value=t;put('time',stepStamp(t));
  const states=panes.map(p=>p.G.at(t));
  for(let [i,v]of states.entries()){
-  let text=pipe?(v.missing?'未設膨脹型套環':'設有膨脹型套環'):(v.gap?'外圍留縫':'外圍已填塞')+'　·　'+(v.blade>.99?'閘板關閉':v.blade>.01?'閘板作動中':'閘板開啟');
+  let text=pipe?(v.missing?'未設膨脹型套環':'設有膨脹型套環'):(v.gap?'外圍留縫':'外圍已填塞')+'　·　'+(v.blade>=1?'已關閉':v.tripped?'關閉中':'開啟');
   put(i?'capB':'capA',(i?'乙圖　':'甲圖　')+text)
  }
  let txt;
@@ -4947,7 +5132,10 @@ function sectionFeedback(st){
   txt=v.exposure<3.3?'先看兩支管子的中空斷面。火焰從樓板下方加熱塑膠管。':v.foam<.99?'塑膠管逐漸軟化、塌陷。受套環約束的膨脹材往管心擠壓。':'甲圖塑膠管熔損後留下通道，乙圖膨脹材向內封住管孔。';
   if(states.some(a=>!a.hot))txt='已停止加熱的那一側，熔損與膨脹狀態會保留。再點熱源可繼續加熱。'
  }else{
-  txt=states.some(a=>a.leftDrop>.98)?'接管已脫落。看牆心虛線，閘門仍在原位。閘板或管外縫隙未封閉，煙仍可穿過。':states.every(a=>a.blade>.99&&!a.gap)?'管內與管外兩條路徑都已阻隔，先前通過的煙仍在另一側。':states.some(a=>a.blade===1&&a.gap)?'閘板雖然關閉，煙仍會從風管外圍的縫隙通過。點外圍縫隙可封堵。':'點管內閘板或管外填塞，分別觀察兩條煙路。'
+  const shut=states.every(a=>a.blade===1);
+  if(!shut)txt=states.some(a=>a.tripped)?'感溫元件達到作動溫度，閘板開始關閉。降溫後仍保持關閉。':'冷氣風管平時通風。點火焰可停止加熱，感溫元件降溫後，關閉時間會跟著改變。';
+  else txt=(states.some(a=>a.leftDrop>.98)?'接管已脫落，閘板仍固定在牆心。':'兩側閘板已關閉。')+
+    (states.some(a=>a.gap)?'管外留縫處仍會漏煙。':'兩處管外縫隙均已封堵，先前通過的煙仍會移動。')
  }
  put('feedback',txt)
 }
@@ -4962,7 +5150,7 @@ tap('detailLink',()=>{
  }
 });
 function modelHelp(){
- dialog('貫穿部與防火填塞','<h3>塑膠管受熱後，孔洞由誰封住</h3><p>管子完好時，管外環形縫隙已做填塞。塑膠管遇熱軟化或熔損時，原來由管身占據的地方也可能變成通道。這裡示範適用的膨脹型防火套環。套環限制膨脹方向，膨脹材向內擠壓軟化的管子，封住開孔。非膨脹型填塞材料不具這種膨脹效果。</p><h3>風管有兩條路徑</h3><p>一條在牆與風管之間，另一條在風管裡。《建築技術規則》建築設計施工編第 85 條要求在貫穿部位任一側的風管內設防火閘門或閘板，並就與貫穿部位合成的構造要求一小時以上防火時效。示意圖將關閉的閘板當作阻隔，實際遮煙與漏煙性能另須核對。</p>本例為一般通風管，排煙室進排風管另依《各類場所消防安全設備設置標準》第 189 條檢討。<h3>管道間與樓板</h3><p>先看樓板是否連續。防火構造建築物內，屬第 79 條之 2 第 1 項的垂直貫穿樓板管道間，其維修門須具一小時以上防火時效及遮煙性能。若管道間內的防火構造樓板連續，風管或管線與貫穿部位合成的構造符合第 85 條且未形成樓板缺口，四周牆壁及維修門得免適用第 79 條之 2 第 1 項。</p><p><a target="_blank" rel="noopener" href="https://www.nlma.gov.tw/ch/titlelist/interpcomp/16526">營署建管字第 1111144557 號函</a></p><h3>上課時請提醒</h3><p>現場可核對被貫穿構造、孔徑、貫穿物材質與尺寸、填塞組合及固定方式。動畫為機理示意，時間軸百分比只表示進度，不能當成耐火試驗結果。</p><p><a target="_blank" rel="noopener" href="https://www.nlma.gov.tw/uploads/files/57006561ec2ef8b8f9cd860348013312.pdf#page=5">國土署工程規範 2.1.7</a>　<a target="_blank" rel="noopener" href="https://www.pcc.gov.tw/upload/Upload/old/oldupload/upload/article/Electromechanical_device_1_3.pdf#page=23">工程會教材，防火填塞材料</a>　<a target="_blank" rel="noopener" href="https://www.nlma.gov.tw/ch/legislation/regsearch/6175">建築設計施工編第 85 條</a></p>')
+ dialog('貫穿部與防火填塞','<h3>塑膠管受熱後，孔洞由誰封住</h3><p>管子完好時，管外環形縫隙已做填塞。塑膠管遇熱軟化或熔損時，原來由管身占據的地方也可能變成通道。這裡示範適用的膨脹型防火套環。套環限制膨脹方向，膨脹材向內擠壓軟化的管子，封住開孔。非膨脹型填塞材料不具這種膨脹效果。</p><h3>風管有兩條路徑</h3><p>一條在牆與風管之間，另一條在風管裡。《建築技術規則》建築設計施工編第 85 條要求在貫穿部位任一側的風管內設防火閘門或閘板，並就與貫穿部位合成的構造要求一小時以上防火時效。示意圖將關閉的閘板當作阻隔，實際遮煙與漏煙性能另須核對。</p><h3>冷氣風管的感溫關閉</h3><p>依<a target="_blank" rel="noopener" href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0070117&amp;flno=94">建築設備編第 94 條第 5 至 7 款</a>，防火閘板的作動溫度比正常運轉的最高溫度高 28°C。本例假設最高 '+hvacNormal+'°C，因此感溫元件到 '+hvacLimit+'°C 時釋放閘板，關閉後保持原位。牆心安裝為本示例的固定方式，實際位置與固定方式依核准圖說及認可構造核對。</p><p>剖面以 20°C 起始，開啟熱源時假設元件周圍為 175°C。感溫元件會逐步升溫，熱源停止則逐步冷卻。進度僅表示先後順序，沒有套用產品實測秒數。排煙室進排風管另依《各類場所消防安全設備設置標準》第 189 條檢討。</p><h3>管道間與樓板</h3><p>先看樓板是否連續。防火構造建築物內，屬第 79 條之 2 第 1 項的垂直貫穿樓板管道間，其維修門須具一小時以上防火時效及遮煙性能。若管道間內的防火構造樓板連續，風管或管線與貫穿部位合成的構造符合第 85 條且未形成樓板缺口，四周牆壁及維修門得免適用第 79 條之 2 第 1 項。</p><p><a target="_blank" rel="noopener" href="https://www.nlma.gov.tw/ch/titlelist/interpcomp/16526">營署建管字第 1111144557 號函</a></p><h3>上課時請提醒</h3><p>現場可核對被貫穿構造、孔徑、貫穿物材質與尺寸、填塞組合及固定方式。動畫為機理示意，時間軸百分比只表示進度，不能當成耐火試驗結果。</p><p><a target="_blank" rel="noopener" href="https://www.nlma.gov.tw/uploads/files/57006561ec2ef8b8f9cd860348013312.pdf#page=5">國土署工程規範 2.1.7</a>　<a target="_blank" rel="noopener" href="https://www.pcc.gov.tw/upload/Upload/old/oldupload/upload/article/Electromechanical_device_1_3.pdf#page=23">工程會教材，防火填塞材料</a>　<a target="_blank" rel="noopener" href="https://www.nlma.gov.tw/ch/legislation/regsearch/6175">建築設計施工編第 85 條</a></p>')
 }
 
 function paintSection(canvas,p,t,w,h,tex){
@@ -5236,17 +5424,19 @@ function paintSection(canvas,p,t,w,h,tex){
   }
   for(let yy of [top-1,boreB-1])rect(cx-13,yy,26,10,'#62767a',navy);
   text('牆心',cx,67,22,'#164864');text('區劃牆',cx,383,22);
-  const gate={bits:1,role:'damper',name:'防火閘門',shut:!!(o.mask&1)};
+  const gate={detailPause:true,role:'playback',name:'冷氣風管防火閘板',shut:running};
   const seal={bits:2,role:'slab',name:'風管周邊',shut:!!(o.mask&2)};
   if(o.labels){
-   call('防火閘門',143,62,cx,axis(0),navy,'right',132);
+   call('防火閘板',154,44,cx,axis(0),navy,'right',132);
+   text('關閉溫度 '+hvacLimit+'°C',97,79,22,navy,'center',187);
+   text('感溫元件 '+Math.floor(st.sensor)+'°C',97,112,21,st.tripped?hot:teal,'center',183);
    call(st.gap?'管外留縫':'管外填塞',548,89,right-27,top-gapH/2,st.gap?hot:teal,'left',127);
    if(leftDrop>.6)call('接管脫落',141,198,...leftEnd.joint,hot,'right',110);
    if(rightDrop>.6)call('接管脫落',561,426,...rightEnd.joint,hot,'left',110);
-   else call('金屬風管',555,408,...rightEnd.lip,navy,'left',113);
-   text(st.blade>.99?'閘板已閉合':st.blade>.01?'閘板作動中':'管內連通',525,234,22,st.blade>.99?teal:hot);
+   else call('冷氣風管',555,408,...rightEnd.lip,navy,'left',113);
+   text(st.blade>=1?'閘板已閉合':st.tripped?'閘板作動中':'管內連通',525,234,22,st.blade>.99?teal:hot);
    text(st.hot?'加熱中':'加熱停止',134,447,20,st.hot?hot:steel);
-   hit(gate,103,62,100,38);hit(gate,525,234,144,38);
+   hit(gate,100,79,179,106);hit(gate,525,234,144,38);
    hit(seal,588,89,103,38)
   }
   hit(gate,cx,cy,slot+20,boreB-boreT);
@@ -5267,7 +5457,7 @@ const lessons=[
  ['pair','同一門況，兩種排煙設定',0,[[15,'兩圖門況相同'],[35,'同步開第一道門'],[55,'第二道門開啟'],[79,'比較梯間煙流'],[90,'關門後的餘煙']]],
  ['riser','管道間的三段煙路',7,[[15,'下層牆孔已連通'],[45,'樓板孔連通'],[114,'上層維修門開啟'],[148,'維修門關閉'],[159,'觀察上層餘煙']]],
  ['ring','塑膠管熔損與膨脹封堵',70,[[0,'管外已填塞'],[3,'管身仍完整'],[7,'管材軟化，膨脹材向內擠壓'],[14,'對照兩個管孔']]],
- ['duct','風管內、外兩條煙路',60,[[0,'先找管內和管外'],[3,'兩側風管內均可通煙'],[6,'甲圖閘板閉合'],[14,'對照兩條不同的煙路']]],
+ ['duct','冷氣風管的感溫閘板',60,[[0,'先看關閉溫度與感溫元件'],[3,'兩側閘板尚未達溫'],[6,'兩側防火閘板都已關閉'],[14,'接管脫落，從管外留縫處觀察漏煙']]],
  ['tower','16 層的梯間與走廊',-1,[[0,'實作教室起火'],[10,'觀察起火層'],[22,'觀察煙前緣'],[29,'先看頂層梯間'],[36,'再看頂層走廊']]]
 ];
 function lessonMenu(){
@@ -5574,11 +5764,9 @@ function showThermal(id,st,p,tower=false){
  if(!visible){n.hidden=true;return}
  n.hidden=false;
  const name=tower?(st.fireFloor||opt.f+1)+'F 上層煙氣':'上層煙氣';
- const flow=p.G.flow,threshold=flow?.thresholdC||600,duration=flow?.holdSeconds||3;
- const ready=temp>=threshold&&(!flow?.fillNeeded||st.ms[p.G.src.z].layer.c>=flow.fillNeeded);
- const count=ready?' · 倒數 '+Math.max(.1,duration-(st.hotFor||0)).toFixed(1)+' 秒':'';
+ const flow=p.G.flow,threshold=flow?.thresholdC||600;
  const at=st.flashAt??p.G.flow?.flashAt;
- const reading=st.flashed?(tower?(st.fireFloor||opt.f+1)+'F ':'')+'閃燃示意 · '+sl(at)+' 秒':(ready?'':name+' ')+Math.floor(temp)+'°C'+count;
+ const reading=st.flashed?(tower?(st.fireFloor||opt.f+1)+'F ':'')+'閃燃示意 · '+sl(at)+' 秒':name+' '+(temp<threshold?Math.min(threshold-1,Math.round(temp)):Math.floor(temp))+'°C';
  if(n.textContent!==reading)n.textContent=reading;
  n.className='thermo'+(st.flashed?' flash':temp>=threshold-90?' hot':'');
  n.style.setProperty?.('--warm',st.flashed?'100%':Math.round(clamp((temp-20)/(threshold-20),0,1)*100)+'%');
@@ -5587,18 +5775,20 @@ function heatNotes(){
  return '<h3>閃燃的示範條件</h3><p>起火居室累積熱量後，高溫煙層與受熱表面向室內輻射熱，使多處可燃物接近同時起火。單憑煙的多少，無法判斷是否閃燃。</p>'+
  '<p>全棟及一般主題剖面借用上層煙氣約 600°C 作為指標，連續 3 秒才切換成閃燃畫面。3 秒是本教材為濾掉短暫高溫所設的條件。時間軸上的秒數來自本次設定，不能據此判斷可用避難時間。僅有煙通過的梯間、井道與戶外平台不觸發。</p>'+
  '<h3>16 層全棟</h3><p>起火居室採快速增長的示範火源，75 秒達 1,055 kW，繼續成長至 5,000 kW。居室按簡化雙層模型估溫，考慮開口散熱並假設供氧足夠。跨樓層的煙流用獨立的相對煙量模型，煙越深不表示當地溫度越高。未模擬門扇燒損。</p>'+
- '<h3>兩種內裝的對照</h3><p>本對照採相同的課堂倒數條件。熱煙層占室內容積至少 90% 且上層估溫達 500°C，兩者同時持續 5 秒即示範閃燃。任一條件不符，重新計時。這組數字只用來控制課堂動畫。兩側共用同一初始火源。左圖假設初始功率超過 300 kW 後，另有裝修參與燃燒，新增功率從零按時間平方增加，75 秒後以 1,055 kW 為上限。右圖沒有這項加成，室內物品本身仍可能使房間達到閃燃條件。</p>'+
- '<p>這些加成與火源上限均為教學假設，沒有使用特定木材、PVC 或石膏板組合的實測數據。兩種材料同時變動，無法由此分辨單一材料的貢獻。示範觸發後不再顯示起火室估溫，後續火勢為示意。</p>'+
+ '<h3>木牆延燒會增加多少熱和煙</h3><p>兩間房的火源位置、功率與通風條件相同。共同火源上限 300 kW，各有一個寬 0.80 m、高 2.15 m 的等效開口。左圖在火源超過 100 kW 後，假設木牆開始延燒，額外熱釋放率按時間平方增加，47 秒後達上限 1,800 kW。右圖石膏板不提供額外燃料。室內若另有大量可燃物，仍可能閃燃。</p>'+
+ '<p>熱釋放率（kW）是每秒放出的熱量。室內碳煙量（g）是產生的碳煙扣掉已排出部分的存量。假設共同火源與木牆的碳煙產率分別為 0.004 和 0.0377 kg/kg，等效燃燒熱均取 35.2 MJ/kg。PVC 天花板僅呈現配置，未另計熔滴、熱釋放及產煙。</p>'+
+ '<p>本對照以上層煙氣估溫達 600°C 作為閃燃示意的切換點。觸發後只呈現火勢，不再顯示該室的估算值。以上為教學設定，未使用特定板材組合的實測數據。</p>'+
  '<p><a href="https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=912911#page=2" target="_blank" rel="noopener">NIST　閃燃指標</a>　<a href="https://www.nist.gov/glossary-term/24071" target="_blank" rel="noopener">NIST　閃燃定義</a></p>'
 }
 function layerNotes(){
  return heatNotes()+'<h3>自由推演的計算方式</h3><p>各主題剖面每 0.1 秒分別記錄上層煙氣質量、顯熱和碳煙量。先由熱釋放率估算羽流捲吸，再以氣體密度換算上層體積。房間淨高減去上層體積除以地板面積，即為平均煙層離地高度。單線圖的綠色標線為該區平均值。煙前緣尚未鋪滿時，局部厚度只作示意。</p>'+
- '<p>固定 100 或 300 kW 代表從觀察起點即有此功率。成長火源採 Q = 1055 × (t / tᵍ)² kW，超快速、快速與中速分別取 75、150 及 300 秒。主題剖面超快速火源上限 3,000 kW，快速及中速上限 1,055 kW。熱釋放率為指定輸入，未模擬燃料耗盡或缺氧。切換火源會從零重算。</p>'+
+ '<p>固定 100 或 300 kW 代表從觀察起點即有此功率。成長火源採 Q = 1055 × (t / tᵍ)² kW，超快速、快速與中速分別取 75、150 及 300 秒。除內裝對照外，主題剖面超快速火源上限 3,000 kW，快速及中速上限 1,055 kW。熱釋放率為指定輸入，未模擬燃料耗盡或缺氧。切換火源會從零重算。</p>'+
  '<h3>門楣與開口</h3><p>煙前緣抵達一般門洞，且上層煙氣低於門楣，才按溫差與開口高度估算流出。開門時保留兩側既有存量，關門時保留已過門的煙。一般門寬假設 1.28 m，圖示門高約 2.29 m。以煙層底作近似中性面，兩側溢流量相減。主題剖面假設室內安全梯、特別安全梯及上層管道間繼續向上連通。煙前緣從通過梯門或樓板孔起算，上升距離為設定的垂直速度乘以經過時間，顯示至 54 公尺（相當於 15 個 3.6 公尺樓高）。圖外不另模擬頂部、停滯或其他出口。關門後已進入的煙仍往上移動。封閉樓板下方、室內及排煙室仍計入蓄煙。特別安全梯前室進排風各 4 m³/s，假設上層厚度低於 0.6 m 時，排出的氣體混入部分下層空氣。</p>'+
- '<h3>選用參數與限制</h3><p>常溫 20 °C，火源等效直徑 0.55 m，對流熱分率 0.65，顯熱衰減時間常數 65 秒，另以地板面積及最高 0.40 的有效耦合係數近似輻射熱損失。物性參考 NIST 垃圾桶試體，採有效燃燒熱 35.2 MJ/kg、碳煙產率 0.0377 kg/kg，搭配 8700 m²/kg 消光係數估算 1 m 光程的不透明度，再以紋理示意。此組合未重現該試驗的熱釋放率歷程，也不代表所有學校用品。</p>'+
+ '<h3>選用參數與限制</h3><p>常溫 20 °C，火源等效直徑 0.55 m，對流熱分率 0.65，顯熱衰減時間常數 65 秒，另以地板面積及最高 0.40 的有效耦合係數近似輻射熱損失。內裝對照的碳煙產率見上方說明。其他剖面物性參考 NIST 垃圾桶試體，採有效燃燒熱 35.2 MJ/kg、碳煙產率 0.0377 kg/kg，搭配 8700 m²/kg 消光係數估算 1 m 光程的不透明度，再以紋理示意。此組合未重現該試驗的熱釋放率歷程，也不代表所有學校用品。</p>'+
  '<p>下層視為常溫，熱氣層滿室後按體積上限處理，超量計為逸散，結果只適合觀察初期趨勢。未解房間壓力、漏縫、外風、機械系統曲線與毒性。16 層全棟沿用路徑與相對煙量示意，與主題剖面的雙層估算分開。兩者都不能作為實際避難時間、排煙設計或合規判定。</p>'+
  '<p><a href="https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.1889v1.pdf" target="_blank" rel="noopener">NIST CFAST 技術參考手冊，第 3、4、6 章</a>　<a href="https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir6509.pdf#page=14" target="_blank" rel="noopener">NISTIR 6509 成長火源公式</a>　<a href="https://www.nist.gov/el/fcd/transient-combustion-calorimetry-tcc/test069trashcanfullr2" target="_blank" rel="noopener">NIST 垃圾桶試驗 069</a>　<a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0120029&amp;flno=189" target="_blank" rel="noopener">臺灣消防設備設置標準第 189 條</a></p>'
 }
+const regularPowerOptions=$('powerSet').innerHTML;
 function layerPanel(){
  const G=panes[0].G,enabled=!!G?.flow?.layerModel;
  const lining=enabled&&opt.unit===14;
@@ -5607,11 +5797,12 @@ function layerPanel(){
  show('heatA',lining);show('heatB',lining);show('heatRoom',false);show('heatTower',false);
  show('heatInfo',lining||tower);show('buildingRead',enabled&&!lining);
  if(!enabled)return;
+ html('powerSet',lining?opts({std:'固定 300 kW',low:'固定 100 kW',ultra:'超快速成長 · 上限 300 kW',fast:'快速成長 · 上限 300 kW',medium:'中速成長 · 上限 300 kW'}):regularPowerOptions);
  $('powerSet').value=opt.hrr||'std';
  const b=G.flow.bins[G.src.z];
  put('sourceArea',b.geo.label);
  put('boxSize',b.A.toFixed(1)+' m² × '+b.H.toFixed(2)+' m');
- put('caution',lining?'課堂設定　熱煙層占室內容積 90% 且上層估溫達 500°C，持續 5 秒後示範閃燃。兩圖均未採用板材實測數據。':G.flow.bins.some(a=>a.riser)?'綠線為煙層離地高度。上升距離從煙進入垂直通道起算，假設向上連通，顯示至 54 m。':'起火居室上層煙氣估溫達 600°C 並持續 3 秒即示範閃燃。綠線為煙層高度，時間與高度僅供教學。')
+ put('caution',lining?'兩側火源上限均為 300 kW。左圖另計木牆燃燒釋放的熱與煙。上層估溫達 600°C 時示範閃燃。數值僅供教學。':G.flow.bins.some(a=>a.riser)?'綠線為煙層離地高度。上升距離從煙進入垂直通道起算，假設向上連通，顯示至 54 m。':'起火居室上層煙氣估溫達 600°C 並持續 3 秒即示範閃燃。綠線為煙層高度，時間與高度僅供教學。')
 }
 function layerReading(st){
  const G=panes[0].G,m=G.flow;if(!m?.layerModel)return;
@@ -5622,8 +5813,9 @@ function layerReading(st){
     const p=panes[i],s=i?p.G.at(t):st,flow=p.G.flow,z=s.ms[p.G.src.z].layer;
     showThermal(i?'heatB':'heatA',s,p);
     const q=Math.round(atSample(flow.power,t)),extra=Math.round(atSample(flow.extraPower,t));
-    const power=i?'共同火源 '+q+' kW':'總功率 '+q+' kW（含裝修 '+extra+' kW）';
-    refresh(i?'readingB':'readingA',s.flashed?'室內多處起火 · 後續火勢為示意':'蓄煙 '+Math.floor(z.c*100)+'%　'+power)
+    const power='總熱釋放率 '+q+' kW'+(i?'（石膏板 0 kW）':'（含木牆 '+extra+' kW）');
+    const smoke='煙層離地 '+z.h.toFixed(2)+' m　室內碳煙 '+(1000*z.soot).toFixed(2)+' g';
+    refresh(i?'readingB':'readingA',s.flashed?'室內多處同時起火\n閃燃後的火勢為示意':power+'\n'+smoke)
    }
    return
  }

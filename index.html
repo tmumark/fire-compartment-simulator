@@ -317,14 +317,16 @@ body.projector .meterActions{display:none}
 #area:not(.compare) figcaption{display:none}
 #area.compare.lining figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.3em 1em;line-height:1.4;font-weight:750;padding:.15em 0 .35em}
 #pairRead{display:flex;border-block:1px solid #d4e2e0;background:#f5f9f8;line-height:1.32;color:#284353;font-size:clamp(13px,1.05vw,20px);font-variant-numeric:tabular-nums}
-#pairRead>div{flex:1;text-align:center;padding:.55em .1em}
+#pairRead>div{flex:1;text-align:center;padding:.46em .1em;white-space:pre-line;line-height:1.6}
+#pairRead>div::first-line{font-weight:700;color:#113943}
+#pairRead>div:first-child::first-line{color:#a24014}
 #pairRead>div+div{border-left:1px solid #cedcd8}
 .thermo{--warm:0%;white-space:nowrap;position:relative;color:#124957;font-size:.98em;line-height:1.55;display:inline-block;font-weight:720;font-variant-numeric:tabular-nums;border-bottom:3px solid #dce6e6}
 .thermo:after{position:absolute;content:'';height:3px;left:0;bottom:-3px;width:var(--warm);background:#cf5019}
 .thermo.hot{color:#b4450e}.thermo.flash{color:#a73008;border-color:#b1340e;background:#fff0df;padding-inline:.38em}
 #area.lining figcaption .thermo{font-size:.96em;min-width:9em}
 @media(min-width:896px){#area.compare.lining figcaption{flex-wrap:nowrap;font-size:clamp(15px,1.29vw,26px)}#area.compare.lining figcaption span:first-child{white-space:nowrap}#area.compare.lining figcaption .thermo{font-size:clamp(13px,1.15vw,24px)}}
-#heatInfo{font-size:.92em;padding:.12em .3em}
+#ductMeter,#heatInfo{font-size:.92em;padding:.12em .3em}
 @media(max-width:1120px){
  #area.compare.lining figcaption{flex-direction:column;gap:.22em}
  #resultStrip{flex-wrap:wrap}
@@ -339,7 +341,7 @@ body.projector .meterActions{display:none}
 @media(max-width:560px){
  #area.compare.lining figcaption span:first-child{max-width:8em;text-wrap:balance;line-height:1.4;min-height:2.8em}
  #area.compare.lining,body.projector #area.compare.lining{height:calc(39vw + 86px)}
- #pairRead>div{padding:.32em .65em;text-wrap:balance}
+ #pairRead>div{padding:.32em .3em;text-wrap:balance;font-size:clamp(11px,3.15vw,13px);word-break:keep-all;overflow-wrap:anywhere}
  #area.compare.lining .thermo{font-size:clamp(10px,3.2vw,13px);min-width:0}
 }
 </style></head>
@@ -381,7 +383,7 @@ body.projector .meterActions{display:none}
  <div class="chart" id="heightChart" title="起火空間的煙層離地高度，橫向為最近 90 秒"><svg viewBox="-3 -2 141 44" aria-label="煙層離地高度隨時間變化" role="img"><path d="M0 2H135 M0 36H135" stroke="#b3c8c7" stroke-width="1"/><path id="curveArea" fill="#314a5a" opacity=".17"/><path id="curveLine" stroke="#006963" fill="none" stroke-width="2.2"/><circle id="curveTip" r="3.5" fill="#006963"/></svg></div>
  <div class="meterActions"><button class="link" id="physics">計算依據</button><button id="watchSmoke">分段看蓄煙</button></div>
 </div>
-<div id="resultStrip"><span id="heatTower" class="thermo" hidden></span><span id="heatRoom" class="thermo" hidden></span><div id="ventBar" hidden>
+<div id="resultStrip"><button hidden class="link" id="ductMeter">冷氣閘板</button><span id="heatTower" class="thermo" hidden></span><span id="heatRoom" class="thermo" hidden></span><div id="ventBar" hidden>
 <button id="ventHelp" class="link" title="進排風原理、操作紀錄與教學假設">排煙室</button>
 <span id="ventRead"></span>
 <span class="ventMeter" title="點排煙室查看計算假設">積煙<span id="ventLoad"><span id="ventLevel"></span></span></span>
@@ -445,4 +447,4 @@ body.projector .meterActions{display:none}
 </aside></div>
 <dialog id="modal"><div class="split closeRow"><h2 id="dialogTitle"></h2><button id="close">關閉</button></div><div id="dialogBody"></div></dialog><input type="file" id="reader" accept=".json,application/json" hidden>
 <noscript>這份教材需要用支援 JavaScript 的瀏覽器開啟。</noscript>
-<script src="classroom-22d280d7b7.js"></script></body></html>
+<script src="classroom-3ec9e9acd4.js"></script></body></html>
