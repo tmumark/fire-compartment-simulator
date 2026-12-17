@@ -230,7 +230,7 @@ body.projector #openPanel,body.projector #side,body.projector #brand{display:non
 #gateActions{margin-left:auto;flex-wrap:nowrap}
 #gateInfo{min-width:0;overflow-wrap:anywhere}
 #leaveDemo{font-size:.94em;font-weight:720;padding:.16em .35em}
-#eventTicks .stop{height:7px;bottom:10px;background:var(--teal);width:2px}
+#eventTicks .auto{height:10px;bottom:9px;background:#ae3215;width:2.5px}#eventTicks .stop{height:7px;bottom:10px;background:var(--teal);width:2px}
 #time,#end{font-variant-numeric:tabular-nums;white-space:nowrap}
 #play{min-width:5.06em}
 #area.compare figcaption{line-height:1.35;padding:0 .35em .35em}
@@ -313,6 +313,35 @@ body.projector .meterActions{display:none}
 @media(max-width:790px){#viewRail{gap:.3em;font-size:13px}#viewRail button{padding-inline:.42em}#viewRail #doorSelection{margin-left:0}#doorSet{gap:.28em}#doorLegend{font-size:.92em;gap:.39em}#orbitBar{gap:.16em}}
 @media(pointer:coarse){#viewRail button{min-height:38px}#viewRail #orbitPlus,#viewRail #orbitMinus{min-width:38px}}
 @media(max-height:760px) and (min-width:940px){#viewRail button{min-height:2.04em}}
+
+#area:not(.compare) figcaption{display:none}
+#area.compare.lining figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.3em 1em;line-height:1.4;font-weight:750;padding:.15em 0 .35em}
+#pairRead{display:flex;border-block:1px solid #d4e2e0;background:#f5f9f8;line-height:1.32;color:#284353;font-size:clamp(13px,1.05vw,20px);font-variant-numeric:tabular-nums}
+#pairRead>div{flex:1;text-align:center;padding:.55em .1em}
+#pairRead>div+div{border-left:1px solid #cedcd8}
+.thermo{--warm:0%;white-space:nowrap;position:relative;color:#124957;font-size:.98em;line-height:1.55;display:inline-block;font-weight:720;font-variant-numeric:tabular-nums;border-bottom:3px solid #dce6e6}
+.thermo:after{position:absolute;content:'';height:3px;left:0;bottom:-3px;width:var(--warm);background:#cf5019}
+.thermo.hot{color:#b4450e}.thermo.flash{color:#a73008;border-color:#b1340e;background:#fff0df;padding-inline:.38em}
+#area.lining figcaption .thermo{font-size:.96em;min-width:9em}
+@media(min-width:896px){#area.compare.lining figcaption{flex-wrap:nowrap;font-size:clamp(15px,1.29vw,26px)}#area.compare.lining figcaption span:first-child{white-space:nowrap}#area.compare.lining figcaption .thermo{font-size:clamp(13px,1.15vw,24px)}}
+#heatInfo{font-size:.92em;padding:.12em .3em}
+@media(max-width:1120px){
+ #area.compare.lining figcaption{flex-direction:column;gap:.22em}
+ #resultStrip{flex-wrap:wrap}
+ #resultStrip #feedback{flex-basis:100%}
+}
+@media(max-width:895px){
+ #area.compare.lining,body.projector #area.compare.lining{flex-direction:row;height:clamp(230px,46vw,420px);min-height:215px}
+ #area.compare.lining figure+figure{border-top:none;border-left:1px solid var(--line)}
+ #area.compare.lining figcaption{flex-direction:column;gap:.42em;font-size:clamp(13px,2.05vw,17px)}
+ #area.compare.lining figcaption .thermo{font-size:.92em}
+}
+@media(max-width:560px){
+ #area.compare.lining figcaption span:first-child{max-width:8em;text-wrap:balance;line-height:1.4;min-height:2.8em}
+ #area.compare.lining,body.projector #area.compare.lining{height:calc(39vw + 86px)}
+ #pairRead>div{padding:.32em .65em;text-wrap:balance}
+ #area.compare.lining .thermo{font-size:clamp(10px,3.2vw,13px);min-width:0}
+}
 </style></head>
 <body>
 <header><div id="brand">防火區劃</div><nav><button id="unitTab" class="active">主題剖面</button><button id="schoolTab">16 層全棟</button><button id="boatTab">船舶分艙</button></nav>
@@ -320,7 +349,7 @@ body.projector .meterActions{display:none}
 <div id="work"><main id="workspace">
 <div id="visualHead"><div id="routeBar"><div id="chapterChoice"><div class="split navScroll"><button id="unitPrev" aria-label="上一個主題">‹</button><select id="units" aria-label="主題剖面"></select><button id="unitNext" aria-label="下一個主題">›</button></div>
 </div><div id="lessonChoice" hidden><div id="chooser"><button id="prev" aria-label="上一個情境">‹</button><select id="lesson" aria-label="教學情境"></select><button id="next" aria-label="下一個情境">›</button></div>
-</div><div id="number">建築剖面　16 層</div></div><div id="tools"><button id="detailLink" hidden>放大看膨脹封堵</button><button id="manualFlash" hidden>示範閃燃</button><button id="liningChange" hidden>換牆面</button><button id="setPoint">選起火點</button><button id="inkTab">切換單線圖</button><button id="solidTab">切換立體圖</button><select id="camera" aria-label="觀察角度"></select><select id="pairKind" aria-label="單圖或情境對照"></select></div></div>
+</div><div id="number">建築剖面　16 層</div></div><div id="tools"><button id="detailLink" hidden>放大看膨脹封堵</button><button id="setPoint">選起火點</button><button id="inkTab">切換單線圖</button><button id="solidTab">切換立體圖</button><select id="camera" aria-label="觀察角度"></select><select id="pairKind" aria-label="單圖或情境對照"></select></div></div>
 <h1 id="title">教室、排煙室與梯間依序相連</h1>
 <div id="gateBar" hidden>
 <p id="gateInfo" role="status" aria-live="polite"></p>
@@ -341,22 +370,23 @@ body.projector .meterActions{display:none}
 <div id="doorSelection" role="group" aria-label="起火層特別安全梯門"><b id="doorFloor"></b><button id="doorOne" type="button">第一道</button><button id="doorTwo" type="button">第二道</button></div>
 <button id="focusPair" type="button" hidden>放大兩道門</button>
 </div></div>
-<div id="area"><figure><figcaption hidden id="capA">目前設定</figcaption><div class="box" id="box"><canvas id="cv" aria-label="預設拖曳平移，選旋轉後拖曳轉動模型。可用滾輪或雙指縮放。點選圖中元件或標示切換狀態。"></canvas><div hidden aria-hidden="true" id="gateFocus" class="selectionBox"></div></div></figure>
-<figure id="ref" hidden><figcaption id="capB">對照情境</figcaption><div class="box"><canvas id="cvB" aria-label="同步對照模型，可直接點選部位"></canvas><div hidden aria-hidden="true" id="gateFocusB" class="selectionBox"></div></div></figure></div>
+<div id="area"><figure><figcaption><span hidden id="capA">目前設定</span><span id="heatA" class="thermo" hidden></span></figcaption><div class="box" id="box"><canvas id="cv" aria-label="預設拖曳平移，選旋轉後拖曳轉動模型。可用滾輪或雙指縮放。點選圖中元件或標示切換狀態。"></canvas><div hidden aria-hidden="true" id="gateFocus" class="selectionBox"></div></div></figure>
+<figure id="ref" hidden><figcaption><span id="capB">對照情境</span><span id="heatB" class="thermo" hidden></span></figcaption><div class="box"><canvas id="cvB" aria-label="同步對照模型，可直接點選部位"></canvas><div hidden aria-hidden="true" id="gateFocusB" class="selectionBox"></div></div></figure></div>
+<div id="pairRead" hidden><div id="readingA"></div><div id="readingB"></div></div>
 <div id="buildingRead" hidden>
  <div class="measure"><b id="sourceArea"></b><span id="boxSize"></span></div>
  <div class="measure"><span>熱釋放率</span><b id="sPower"></b></div>
- <div class="measure"><span>熱煙層體積</span><b id="sVolume"></b></div>
- <div class="measure depth"><span>煙層離地</span><b id="sLevel"></b></div>
- <div class="chart" title="起火空間的煙層離地高度，橫向為最近 90 秒"><svg viewBox="-3 -2 141 44" aria-label="煙層離地高度隨時間變化" role="img"><path d="M0 2H135 M0 36H135" stroke="#b3c8c7" stroke-width="1"/><path id="curveArea" fill="#314a5a" opacity=".17"/><path id="curveLine" stroke="#006963" fill="none" stroke-width="2.2"/><circle id="curveTip" r="3.5" fill="#006963"/></svg></div>
+ <div class="measure"><span id="sVolumeName">熱煙層體積</span><b id="sVolume"></b></div>
+ <div class="measure depth"><span id="sLevelName">煙層離地</span><b id="sLevel"></b></div>
+ <div class="chart" id="heightChart" title="起火空間的煙層離地高度，橫向為最近 90 秒"><svg viewBox="-3 -2 141 44" aria-label="煙層離地高度隨時間變化" role="img"><path d="M0 2H135 M0 36H135" stroke="#b3c8c7" stroke-width="1"/><path id="curveArea" fill="#314a5a" opacity=".17"/><path id="curveLine" stroke="#006963" fill="none" stroke-width="2.2"/><circle id="curveTip" r="3.5" fill="#006963"/></svg></div>
  <div class="meterActions"><button class="link" id="physics">計算依據</button><button id="watchSmoke">分段看蓄煙</button></div>
 </div>
-<div id="resultStrip"><div id="ventBar" hidden>
+<div id="resultStrip"><span id="heatTower" class="thermo" hidden></span><span id="heatRoom" class="thermo" hidden></span><div id="ventBar" hidden>
 <button id="ventHelp" class="link" title="進排風原理、操作紀錄與教學假設">排煙室</button>
 <span id="ventRead"></span>
 <span class="ventMeter" title="點排煙室查看計算假設">積煙<span id="ventLoad"><span id="ventLevel"></span></span></span>
 </div>
-<p id="feedback">正在載入模擬器</p></div>
+<button id="heatInfo" class="link" hidden>示範條件</button><p id="feedback">正在載入模擬器</p></div>
 <section id="timebar"><div id="clockRow"><b id="time">0.0 秒</b><div id="seekBox"><div id="eventTicks" aria-hidden="true" hidden></div><input id="seek" type="range" aria-label="示範時間軸" step=".1" min="0" max="80" value="0"></div><span id="end">80 秒</span></div>
 <div id="cues" class="flow"></div><div id="transport"><div class="row"><button class="major" id="play">播放</button><button id="zero">從頭播</button><button id="stepBack" class="slim">−1 秒</button><button id="stepAhead" class="slim">＋1 秒</button><select id="rate" aria-label="播放倍率"><option value="0.1">0.1 倍</option><option value="0.25">0.25 倍</option><option value="0.5">0.5 倍</option><option value="1" selected>1 倍</option><option value="2">2 倍</option><option value="4">4 倍</option><option value="8">8 倍</option><option value="12">12 倍</option><option value="24">24 倍</option><option value="48">48 倍</option></select></div><span id="speednote"></span></div>
 </section>
@@ -379,7 +409,7 @@ body.projector .meterActions{display:none}
 
 <div id="newSide">
 <div id="fastChoices"></div>
-<div id="ignSet"><h2>火源設定</h2><select id="powerSet" class="wide" aria-label="火源設定，改變後將從零開始"><option value="std">固定 300 kW</option><option value="low">固定 100 kW</option><option value="fast">快速成長 · 150 秒達 1055 kW</option><option value="medium">中速成長 · 300 秒達 1055 kW</option></select><p>改變火源會清除開關紀錄，從零開始推演。</p>
+<div id="ignSet"><h2>火源設定</h2><select id="powerSet" class="wide" aria-label="火源設定，改變後將從零開始"><option value="std">固定 300 kW</option><option value="low">固定 100 kW</option><option value="ultra">超快速成長 · 75 秒達 1055 kW</option><option value="fast">快速成長 · 150 秒達 1055 kW</option><option value="medium">中速成長 · 300 秒達 1055 kW</option></select><p>改變火源會清除開關紀錄，從零開始推演。</p>
 <div class="split"><h2>起火位置</h2><button id="pick" class="link">在圖上選點</button></div>
 <select id="choosePos" class="wide" aria-label="起火位置"></select>
 <div id="configSet">
@@ -415,4 +445,4 @@ body.projector .meterActions{display:none}
 </aside></div>
 <dialog id="modal"><div class="split closeRow"><h2 id="dialogTitle"></h2><button id="close">關閉</button></div><div id="dialogBody"></div></dialog><input type="file" id="reader" accept=".json,application/json" hidden>
 <noscript>這份教材需要用支援 JavaScript 的瀏覽器開啟。</noscript>
-<script src="classroom-624e5bd843.js"></script></body></html>
+<script src="classroom-22d280d7b7.js"></script></body></html>
