@@ -431,11 +431,149 @@ body.projector #stage{padding-block:0}
  #pairRead>div{line-height:1.4}
 }
 
+/* Fire development lesson */
+#burnLab{display:flex;flex:1;min-height:0;flex-direction:column;background:white;border:1px solid var(--line);border-radius:10px;margin:0 9px 9px;overflow:auto;--rust:#b44318;--gap:clamp(16px,2.3vw,52px)}
+#burnSteps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-bottom:1px solid var(--line)}
+#burnSteps button{position:relative;display:flex;justify-content:center;align-items:baseline;gap:clamp(8px,1.25vw,26px);height:100%;color:var(--sub);background:transparent;border:0;border-radius:0;padding:clamp(10px,1.85vh,24px) 3px;font-size:clamp(17px,1.5vw,27px)}
+#burnSteps button+button:before{content:"";position:absolute;left:0;top:24%;bottom:24%;border-left:1px solid var(--line)}
+#burnSteps button span{font-weight:790;color:var(--ink)}
+#burnSteps i{font-style:normal;color:#647981;font-size:.78em;margin-right:.54em;font-weight:600}
+#burnSteps small{font-size:.79em;font-weight:540}
+#burnSteps button:hover{background:#f6faf9}
+#burnSteps button[aria-pressed=true]{background:#eaf5f3;box-shadow:inset 0 -3px var(--teal)}
+#burnSteps button[aria-pressed=true] :is(i,span,small){color:var(--teal)}
+#burnBody{display:grid;flex:1;grid-template-columns:minmax(0,56fr) minmax(348px,44fr);min-height:clamp(392px,50vh,500px)}
+#burnScene,#burnContent,#burnGraph{display:flex;flex-direction:column;min-width:0;min-height:0}
+#burnScene{position:relative;padding:clamp(4px,1vh,11px) 8px 12px}
+#burnSceneTop,#burnSceneTop button,#burnStats,#burnBar,#burnPlay,#burnZero,#burnLabel,#burnGoal{display:flex;align-items:center}
+#burnSceneTop{justify-content:space-between;margin-inline:clamp(0px,1vw,22px)}
+#burnSceneTop button{font-size:.985em;padding:.31em .39em;gap:.42em;font-weight:560}
+#burnSceneTop svg{color:var(--teal)}
+#burnBox,#burnPlot{position:relative;flex:1;min-height:0}
+#burnBox:active canvas{cursor:grabbing}
+#burnContent{padding:clamp(14px,3.6vh,54px) var(--gap) clamp(12px,2.6vh,39px);border-left:1px solid var(--line);justify-content:center;gap:clamp(12px,2.8vh,46px)}
+#burnStory{display:grid;align-content:start;gap:clamp(6px,.96vh,13px)}
+#burnLabel{color:var(--rust);font-weight:720;font-size:clamp(15px,1.23vw,22px);gap:.69em}
+#burnStamp{font-size:1.14em;letter-spacing:.026em}
+#burnPhase{display:flex;align-items:center;gap:.65em}
+#burnPhase:before{content:'';width:1.65em;height:2px;background:#dd9d80}
+#burnHeadline{font-size:clamp(23px,2.23vw,42px);font-weight:800;line-height:1.35;letter-spacing:.018em;text-wrap:balance}
+#burnObservation,#burnGoal{font-size:clamp(15px,1.28vw,24px);line-height:1.62;letter-spacing:.012em;text-wrap:pretty}
+#burnObservation{color:var(--sub);min-height:3.25em}
+#burnGoal{color:var(--teal);gap:.76em;align-items:baseline;margin-top:.14em;font-weight:620}
+#burnGoal b{white-space:nowrap;border-left:3px solid var(--teal);padding-left:.58em;font-size:.94em;line-height:1.34}
+#burnGraph{max-height:46vh;flex:1;border-top:1px solid var(--line);padding-top:clamp(9px,2.2vh,28px)}
+#burnStats{justify-content:space-between;line-height:1.2;font-size:clamp(16px,1.32vw,25px)}
+#burnPower{color:var(--rust);font-weight:760;font-size:1.27em}
+#burnPlot{min-height:74px;margin:clamp(4px,.7vh,12px) 0 clamp(6px,1.1vh,16px)}
+#burnChart{cursor:crosshair}
+#burnEvents{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(5px,.72vw,13px)}
+#burnEvents button{font-size:clamp(13px,1.12vw,19px);padding:.43em .2em;color:var(--ink);background:#fff}
+#burnEvents button b{font-weight:700}
+#burnEvents #burnFlash{color:var(--rust);border-color:#efbaa5}
+#burnEvents button:hover,#burnEvents button[aria-pressed=true],#burnEvents #burnFlash:hover{border-color:#de845b;color:var(--rust);background:#fff4ed}
+#burnBar{border-top:1px solid var(--line);gap:clamp(8px,1.2vw,26px);padding:clamp(9px,1.7vh,22px) var(--gap);font-size:clamp(15px,1.2vw,22px);font-weight:680}
+#burnPlay,#burnZero{justify-content:center;align-items:center;min-height:2.55em}
+#burnPlay{border:0;min-width:5.65em;gap:.58em}
+#burnPlay:before{content:'';display:block;border:.46em solid transparent;border-right:0;border-left:.72em solid currentColor}
+#burnPlay[data-running=yes]:before{width:.36em;height:.89em;border:0;border-inline:.22em solid currentColor}
+#burnZero{min-width:2em;padding:.15em}
+#burnSeek{flex:1;margin:0;height:28px;min-width:44px;touch-action:none}
+#burnDuration{color:var(--sub);font-weight:550}
+#burnRate{font-size:.96em;padding:.42em;min-width:6.3em}
+body.projector #burnLab{margin:0;border-radius:0;border:0}
+@media(min-width:700px) and (max-width:1050px){
+ #burnSteps button{flex-direction:column;align-items:center;gap:1px;padding:8px 0}
+ #burnLab{--gap:16px}#burnContent{gap:16px}
+ #burnEvents button b{display:block}
+}
+@media(min-width:700px) and (max-width:829px){
+ #brand span{display:none}#brand{width:auto;margin-right:2vw}
+ header nav{gap:1.86vw}
+}
+@media(max-width:699px){
+ #burnLab{margin:0;border:0;border-radius:0;--gap:14px}
+ #burnSteps button{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:15px;padding:7px 0}
+ #burnSteps small{font-size:11px}#burnSteps i{font-size:11px;margin-right:.34em}
+ #burnBody{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(188px,1.15fr) auto;min-height:max-content}
+ #burnScene{padding:0 6px}#burnSceneTop{position:absolute;top:4px;left:6px;right:6px;z-index:1;pointer-events:none}
+ #burnSceneTop button{pointer-events:auto;font-size:12px;background:#fffe}
+ #burnBox{margin-top:20px}
+ #burnContent{padding:9px 16px;border-top:1px solid var(--line);border-left:0;gap:7px}
+ #burnStory{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 9px}
+ #burnHeadline{font-size:18px}#burnObservation,#burnGoal{font-size:14px;line-height:1.45;width:100%;min-height:0}
+ #burnObservation{min-height:2.9em}
+ #burnLabel{font-size:13px;gap:0}#burnPhase{display:none}
+ #burnGraph{padding-top:5px;max-height:26vh}
+ #burnStats{font-size:14px}#burnPlot{min-height:clamp(66px,11vh,148px);margin:2px 0 4px}
+ #burnEvents button{font-size:12px;padding:5px 0}
+ #burnBar{padding:7px 10px;gap:6px;font-size:13px;position:sticky;bottom:0;background:white;z-index:2}
+ #burnPlay{min-width:4.8em}#burnRate{padding:4px 1px;min-width:0;width:6em}#burnZero{min-width:1.8em}#burnDuration{display:none}
+}
+@media(max-width:549px){
+ header #brand{display:none}
+ header nav{gap:clamp(6px,2.25vw,14px)}
+ header nav button{font-size:clamp(12px,3.34vw,15px)}
+ #utility #project{font-size:0;width:29px}#utility #project:before{width:17px;height:17px}
+}
+@media(max-width:349px){
+ header{padding-inline:5px}header nav{gap:5px}header nav button{padding:0}
+ #burnSteps i{display:none}#burnSteps small{font-size:10px}
+}
+@media(min-width:700px) and (max-height:670px){
+ #burnSteps button{padding-block:6px}#burnContent{gap:8px;padding-block:10px}#burnStory{gap:4px}
+ #burnHeadline{font-size:clamp(21px,2vw,28px)}#burnObservation,#burnGoal{font-size:15px}
+ #burnBar{padding-block:6px}#burnGraph{padding-top:6px}
+ #burnPlot{margin-block:2px}#burnBody{min-height:366px}
+}
+
+
 </style></head>
 <body>
 <header id="mast"><div id="brand"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 21V3h13v5M3 9h9M3 15h6M1 21h8" stroke-width="2"/><path d="M16 22c-4 0-6-2-6-5 0-2 1-4 2-5 0 2 1 3 2 3 2-2 2-5 2-7 4 3 6 6 6 9 0 3-2 5-6 5Z" fill="#de642f" stroke="none"/></svg><span>防火區劃</span></div>
-<nav aria-label="模型"><button id="unitTab" class="active">主題剖面</button><button id="schoolTab">16 層全棟</button><button id="boatTab">船舶分艙</button></nav>
+<nav aria-label="模型"><button id="unitTab" class="active">主題剖面</button><button id="schoolTab">16 層全棟</button><button id="boatTab">船舶分艙</button><button id="burnTab" aria-pressed="false">火災歷程</button></nav>
 <div id="utility"><button type="button" id="openPanel" title="模擬設定" aria-label="模擬設定" aria-controls="side" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 7h5m4 0h7M4 17h9m4 0h3M9 4v6h4V4ZM13 14v6h4v-6Z"/></svg><span>設定</span></button><button id="project" title="投影模式">投影</button></div></header>
+<main id="burnLab" aria-label="火災歷程與防火目標" hidden>
+ <nav id="burnSteps" aria-label="火災歷程與防火目標">
+  <button id="burnP0"><span><i>01</i>初期</span><small>防止起火</small></button>
+  <button id="burnP1"><span><i>02</i>成長期</span><small>減緩火勢成長</small></button>
+  <button id="burnP2"><span><i>03</i>全盛期</span><small>阻止跨區延燒</small></button>
+  <button id="burnP3"><span><i>04</i>衰退期</span><small>防止結構倒塌</small></button>
+ </nav>
+ <div id="burnBody">
+  <section id="burnScene" aria-label="客廳立體剖面">
+   <div id="burnSceneTop"><button class="link" id="burnSource" title="實驗資料與模型說明">NIST 客廳實驗 01 <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9v5m0-9v2"/></svg></button>
+    <button class="link" id="burnHome" title="還原視角" aria-label="還原視角"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg>視角復位</button></div>
+   <div id="burnBox"><canvas id="burnCanvas" aria-label="拖曳旋轉客廳模型，滾輪或雙指縮放，按兩下還原視角。"></canvas></div>
+  </section>
+  <div id="burnContent">
+   <section id="burnStory">
+    <div id="burnLabel"><time id="burnStamp"></time><span id="burnPhase"></span></div>
+    <h2 id="burnHeadline"></h2><p id="burnObservation"></p>
+    <p id="burnGoal"><b>防火對策</b><span id="burnMeasure"></span></p>
+   </section>
+   <section id="burnGraph">
+    <div id="burnStats"><strong>熱釋放率 <small>（MW）</small></strong><span id="burnPower"></span></div>
+    <div id="burnPlot"><canvas id="burnChart" aria-label="本次實驗的熱釋放率曲線。可點選或拖曳跳轉，也可使用下方時間軸。"></canvas></div>
+    <div id="burnEvents" role="group" aria-label="跳至實驗關鍵時刻">
+     <button id="burnHeat"><b>03:20</b> 熱危害</button>
+     <button id="burnFlash"><b>06:54</b> 閃燃</button>
+     <button id="burnPeak"><b>07:37</b> 峰值</button>
+    </div>
+   </section>
+  </div>
+ </div>
+ <div id="burnBar">
+  <button id="burnPlay" class="major" aria-keyshortcuts="Space"><span id="burnPlayText">播放</span></button>
+  <button id="burnZero" class="link" title="回到起點" aria-label="回到起點"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 5h2.5v14H4zM19 5 8 12l11 7z"/></svg></button>
+  <time id="burnClock">00:00</time><input id="burnSeek" type="range" min="0" max="2226" step="1" value="0" aria-label="起火後經過時間">
+  <time id="burnDuration">37:06</time>
+  <select id="burnRate" aria-label="播放速度" title="導覽會在閃燃前後放慢，衰退期加快">
+   <option value="0">導覽速度</option><option value="1">原速</option><option value="5">5 倍速</option><option value="15">15 倍速</option><option value="60">60 倍速</option>
+  </select>
+ </div>
+</main>
+
 <div id="work"><nav id="topicDock" aria-label="切換主題" hidden></nav><main id="workspace">
 <div id="visualHead"><div id="routeBar"><div id="chapterChoice"><div class="split navScroll"><button id="unitPrev" aria-label="上一個主題">‹</button><select id="units" aria-label="主題剖面"></select><button id="unitNext" aria-label="下一個主題">›</button></div>
 </div><div id="lessonChoice" hidden><div id="chooser"><button id="prev" aria-label="上一個情境">‹</button><select id="lesson" aria-label="教學情境"></select><button id="next" aria-label="下一個情境">›</button></div>
@@ -536,4 +674,4 @@ body.projector #stage{padding-block:0}
 </aside></div>
 <dialog id="modal"><div class="split closeRow"><h2 id="dialogTitle"></h2><button id="close">關閉</button></div><div id="dialogBody"></div></dialog><input type="file" id="reader" accept=".json,application/json" hidden>
 <noscript>這份教材需要用支援 JavaScript 的瀏覽器開啟。</noscript>
-<script src="classroom-9493959d0f.js"></script></body></html>
+<script src="classroom-07e24be6ec.js"></script></body></html>
