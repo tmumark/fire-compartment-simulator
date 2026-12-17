@@ -92,6 +92,12 @@ function plan(o){
  if(i>0){let x=all?2.83:1.33;join(zones[i*2-1],b,id!=='pipe'||o.pipeFloor!==false,id==='pipe'?'樓板孔隙':'向上',id==='pipe'?[high(1.19,-.67,z-.14),high(1.26,-.69,z+.13)]:[high(x,-1,z-.86),high(x,-1,z+2.74)],'v')}
  let yy=id==='window'?.38:-.87;
  if(id==='pipe'&&!i)join(a,b,k&1,'穿牆孔隙',[high(-.18,-1.03,2.61),high(.22,-1.03,2.61)],'sleeve');
+ else if(id==='pipe'){
+  const hatch=typeof serviceHatch==='undefined'?require('./model').serviceHatch:serviceHatch;
+  const y=-1.12,jet=z+hatch.head-.11;
+  join(a,b,k&2,'上層維修門',[high(-.18,y,jet),high(.19,y,jet)]);
+  Object.assign(paths.at(-1),hatch)
+ }
  else join(a,b,id==='window'?windowIsOpen(o,i):all?levelPassage(o,i):i?k&2:k&1,id==='window'?'外窗':i?'上層開口':'下層開口',[high(-.18,yy,2.07+z),high(.19,yy,2.07+z)],id==='window'?'jet':'h')
  }
  if(id==='window')join(A,C,k&2,'樓板邊縫',[high(-.34,-1.84,2.93),high(-.34,-1.84,4.07)],'v');
@@ -101,7 +107,10 @@ function plan(o){
  view=all?[15,7,-2.52,0,7.36,18.55]:[25,12,-2.04,0,3.48,13.37];
  ratio=all?.892:.69;
  labels=[[[C.label,[-4,1,all?12.7:5.4]],[label,[1.233,.07,5.514]]],[[A.label,[-5.24,.15,.3]],[id==='window'?'防火窗':id==='pipe'?'管線貫穿處':id==='lift'?'井道出入口':'四樓梯口',[0,-1.62,1.4]]]];
- if(id==='pipe')labels=[[['上層設備間',[-4.4,1.1,5.65]],['上層維修門',[0,-1.41,5.06]],['管道間',[1.7,-.41,6.08]]],[['下層設備間',[-4.65,1,.36]],['穿牆孔隙',[.036,-1.02,2.62]],['樓板貫穿處',[1.41,-.79,3.53]]]];
+ if(id==='pipe'){
+  const hatch=paths.at(-1),center=[.11,hatch.route[0][1],H+(hatch.head+hatch.sill)/2];
+  labels=[[['上層設備間',[-4.4,1.1,5.65]],['上層維修門',center],['管道間',[1.7,-.41,6.08]]],[['下層設備間',[-4.65,1,.36]],['穿牆孔隙',[.036,-1.02,2.62]],['樓板貫穿處',[1.41,-.79,3.53]]]]
+ }
  if(all)labels=[[['走廊測點',[-6,.011,12.21]],['樓梯間',[3.53,0,13.49]]],[]];
  }else if(id==='lining'){
  A=area('試驗室',-2.45,2.45,0,2.9,1.79,true);spots=[pt(A,-2.04,.98),pt(A,.01,-.81),pt(A,2.02,1.1)];
@@ -126,6 +135,9 @@ function plan(o){
 
 'use strict';
 
+// Shared illustrative clear opening, in metres above the finished floor.
+const serviceHatch={sill:.9,head:2.0,width:.9};
+
 // Keys and centres are shared by the section, solid mesh, picking and transport.
 // The only common corridor is in the service bay between x=-5 and x=5.72.
 const floorDoors=[
@@ -135,7 +147,8 @@ const floorDoors=[
  ['inner',20.4,'outer','inner'],['outdoor',34.8,'office','outdoor']
 ].map(([key,x,a,b])=>{
  const service=key==='pipe';
- return {key,x,a,b,y:service?-1.12:-3.27,w:service?1.44:1.66,service}
+ return {key,x,a,b,y:service?-1.12:-3.27,w:service?serviceHatch.width:1.66,service,
+  sill:service?serviceHatch.sill:0,head:service?serviceHatch.head:2.31}
 });
 const doorOpenColor=0xed791a,doorClosedColor=0x007d85;
 // The damper spindle stays in the mid-plane of the wall in both positions.
@@ -833,8 +846,8 @@ function boardRoom(x,q,type,f){
  }
 }
 function alignedDoor(d){
- const {key,x,w,service}=d,open=bad(key),y=d.y-w/2,y2=d.y+w/2;
- const paint=open?doorOpenColor:doorClosedColor,h=2.31,l=service?faceY:baseY,top=3.362;
+ const {key,x,w,service,sill,head:h}=d,open=bad(key),y=d.y-w/2,y2=d.y+w/2;
+ const paint=open?doorOpenColor:doorClosedColor,l=service?faceY:baseY,top=3.362;
  seg('門框與分隔 '+key,1);
  const end=key==='read'&&bad('low')?2.30:top;
  b(x-.079,l,0,.158,y-l,top,concrete);
@@ -851,15 +864,29 @@ function alignedDoor(d){
  partition(y2,4.566,0,end);
  partition(y,y2,h,top);
  if(end<top)b(x-.1,y2,2.242,.2,4.56-y2,.061,ochre);
- for(const p of [y-.075,y2])b(x-.109,p,0,.218,.075,h,slate);
+ if(service){
+  b(x-.079,y,0,.158,w,sill,concrete);
+  b(x-.11,y-.08,sill-.068,.22,w+.155,.068,slate)
+ }
+ for(const p of [y-.075,y2])b(x-.109,p,sill,.218,.075,h-sill,slate);
  b(x-.11,y-.08,h-.048,.22,w+.155,.093,slate);
  // The front edge identifies the door even when viewed edge-on.
- b(x-.157,l-.023,.04,.314,.064,h-.05,paint);
+ b(x-.157,l-.023,sill+.04,.314,.064,h-sill-.05,paint);
  b(x-.106,l-.025,h-.01,.212,.063,.12,ivory);
- b(x-.12,y,.006,.24,w,.018,paint);
+ b(x-.12,y,sill+.006,.24,w,.018,paint);
  seg('門扇 '+key+(open?' 開':' 關'),1);
  // +X for all hinged leaves. Hinge is always at the rear jamb.
- if(open){
+ if(service){
+  // Solid maintenance hatch, with a short latch and a continuous wall below.
+  const mid=(sill+h)/2;
+  if(open){
+   b(x,y2-.109,sill+.02,w-.03,.103,h-sill-.08,paint);
+   b(x+w-.28,y2-.15,mid-.031,.17,.18,.062,ivory)
+  }else{
+   b(x-.053,y,sill+.02,.106,w,h-sill-.08,paint);
+   b(x-.092,y+.109,mid-.031,.184,.17,.062,ivory)
+  }
+ }else if(open){
   b(x,y2-.109,.02,w-.03,.103,2.227,paint);
   b(x+.21,y2-.122,1.29,.42,.137,.698,navy);
   b(x+.26,y2-.139,1.35,.32,.17,.584,0xb9cdd0);
@@ -1328,7 +1355,26 @@ function modelStudio(){
    rod([-1.58,y,2.601],[1.37,y,2.601],.094,edgec,16);
    for(let x of [-.19,.15])rod([x,y,2.601],[x+.06,y,2.601],.129,sm,16)
   }}
- else entrance(0,k&2)
+ else{
+  // An elevated, solid access hatch. Its frame and leaf surround the same
+  // opening used by the smoke path and the interactive section.
+  const {sill,head,width,route}=s.paths.at(-1),height=head-sill;
+  const near=route[0][1]-width/2,far=near+width,mid=(sill+head)/2;
+  const open=k&2,paint=open?doorOpenColor:doorClosedColor;
+  b(-.1,-2.17,0,.2,4.33,sill,pl);
+  b(-.1,-2.17,head,.2,4.33,3.43-head,pl);
+  b(-.1,-2.17,sill,.2,near+2.17,height,pl);
+  b(-.1,far,sill,.2,2.16-far,height,pl);
+  for(const y of [near-.05,far])b(-.124,y,sill,.248,.05,height,paint);
+  for(const z of [sill-.05,head])b(-.124,near-.05,z,.248,width+.1,.05,paint);
+  if(open){
+   b(.105,far-.067,sill+.012,width-.016,.067,height-.024,paint);
+   b(width-.09,far-.098,mid-.074,.062,.042,.148,shine)
+  }else{
+   b(.045,near+.005,sill+.005,.069,width-.01,height-.01,paint);
+   b(.115,near+.118,mid-.074,.033,.065,.148,shine)
+  }
+ }
  }else if(id==='window'){desk3(-4.693,.23);b(-.091,-2.168,0,.182,4.37,.921,pl);b(-.107,-2.16,2.511,.214,4.33,.914,pl);
  for(let y of [-2.017,.03,1.98])b(-.058,y,.875,.11,.13,1.663,tint);
  b(-.131,-2.18,.841,.25,4.241,.112,tint);if(!windowIsOpen(o,a.id>0))b(-.02,-2.038,.954,.068,4.099,1.587,blue);
@@ -1441,7 +1487,8 @@ function compute(o,raw=false){
  function node(k,i){return lookup[k+iString(i)]}
  function bridge(a,b,kind='h',both=true,port=null){
  if(!a||!b)return;let [x,y,z]=a.p,dx=b.p[0]-x,dy=b.p[1]-y,dz=b.p[2]-z;
- let aperture=port?[port.x,port.y,iZ(a)+(port.rise||0)]:null;function iZ(a){return a.i*DH+2.13}const range=(p,q)=>Math.hypot(...p.map((x,k)=>x-q[k]));let lead=port?range(a.p,aperture):0;let dist=port?lead+range(aperture,b.p):Math.hypot(dx,dy,dz),sec=kind==='v'?dist/vv:dist/vh;
+ const crossing=port?.service?(port.sill+port.head)/2:2.13+(port?.rise||0);
+ let aperture=port?[port.x,port.y,a.i*DH+crossing]:null;const range=(p,q)=>Math.hypot(...p.map((x,k)=>x-q[k]));let lead=port?range(a.p,aperture):0;let dist=port?lead+range(aperture,b.p):Math.hypot(dx,dy,dz),sec=kind==='v'?dist/vv:dist/vh;
  let pair={a,b,kind,sec,dist,both,port,aperture,fraction:lead/dist};edges.push(pair);a.adj.push([b,sec,pair]);if(both)b.adj.push([a,sec,pair]);
  }
  for(let i=0;i<N;i++){
@@ -1665,7 +1712,7 @@ function annotations(o){
  if(c==='doorview')return [[['區劃牆',p(5.738,-4.377,2.974),K.hot]],[['走廊防火門',p(5.804,-3.338,1.32),K.sea]]];
  if(c==='specialview')return [[['教室',p(11.7,2.4,1.01)],['排煙室',p(18,1.03,2.27),K.purple],['樓梯間',p(23.31,.411,1.743),K.sea]],[['第一道門',p(15.9,-3.27,1.34),K.sea],['第二道門',p(20.4,-3.27,1.34),K.purple]]];
  if(c==='stairs')return [[['室內安全梯',p(-34.997,-2,1.48),K.sea],['分間牆頂',p(-22,-2,o.defects.low?2.265:3.32),K.amber]],[['閱覽區',p(-26.1,1,.899)],['實作教室',p(-16.546,.566,.649)],['一般樓梯',p(-8.495,-1.5,.887),K.hot]]];
- if(c==='network'||c==='plant'||c==='ventview'||c==='doorview')return [[['管道間',p(-3.714,.895,2.45),K.sea],['風管閘門',p(towerDuct.walls[2],towerDuct.y,towerDuct.z),K.amber],['區劃牆',p(5.715,-4.511,2.929),K.hot]],[['維修門',p(-2,-1.12,1.18)],['中央連通走廊',p(2.9,-3.27,1.452),K.water],['防火門',p(5.804,-3.33,1.264),K.hot]]];
+ if(c==='network'||c==='plant'||c==='ventview'||c==='doorview')return [[['管道間',p(-3.714,.895,2.45),K.sea],['風管閘門',p(towerDuct.walls[2],towerDuct.y,towerDuct.z),K.amber],['區劃牆',p(5.715,-4.511,2.929),K.hot]],[['維修門',p(-2,-1.12,1.45)],['中央連通走廊',p(2.9,-3.27,1.452),K.water],['防火門',p(5.804,-3.33,1.264),K.hot]]];
  if(c==='special'||c==='specialview')return [[['排煙室',p(18.26,.804,2.37),K.purple],['特別安全梯',p(23.572,1.16,1.79),K.purple],['戶外安全梯',p(38.217,-1.212,1.85)]],[['第一道門',p(15.9,-3.27,1.34),K.sea],['第二道門',p(20.4,-3.27,1.34),K.sea],['鄰戶外窗',p(32.899,-4.492,1.81),K.water]]];
  if(c==='balcony')return [[['外牆交接',p(29.186,-4.644,.236)],['鄰戶外窗',p(32.899,-4.492,1.81),K.water]],[['陽臺',p(30.021,-6.733,.286),K.sea],['戶外梯',p(38.25,-1.352,.672)]]];
  if(c==='main'||c==='elev')return [[['室內安全梯',[-33,-1,55]],['一般樓梯',[-8.12,.48,55]],['特別安全梯',[22.998,-1,55]],['戶外梯',[38.04,-1.14,55]]],[['管道間',[-3.655,-.08,1.3]],['風管閘門',[towerDuct.walls.at(-1),towerDuct.y,towerDuct.z]],['排煙室',[17.456,-1.093,1.2]],['鄰戶外窗',p(32.899,-4.492,1.81)]]];
@@ -1810,7 +1857,9 @@ function plume(g,f,G,o,t,tex,m){
 }
 function towerFireScale(a,t,G){
  const room=G.flow?.roomHeat?.rooms.find(r=>r.source===a);
- return room?.power?.length ? .52+.55*Math.pow(clamp(atSample(room.power,t-a.t)/5000,0,1),.4):1
+ if(!room?.power?.length)return 1;
+ const power=clamp(atSample(room.power,t-a.t)/5000,0,1);
+ return a.spread ? .76+.31*Math.pow(power,.4):.52+.55*Math.pow(power,.4)
 }
 function flame(g,f,a,time,scale=1){
  let {project,sc}=f;let [x,y]=project([a.p[0],a.p[1]-.524,a.f*3.6+.118]),age=time-a.t;if(age<0)return;
@@ -1863,11 +1912,13 @@ function overlay(canvas,back,frame,m,o,G,t,tex,q={}){
  dotOn(c,x-.326*fs,y,fs*.185,known?hue:'#b8c5c8')
  }}
  for(let a of G.starts){
+ if(a.spread&&a!==live.latestSpread)continue;
  if(o.cam==='specialview'&&(a.p[0]<5.8||a.p[0]>26.3))continue;
  if(a.f<m.opts.start||a.f>m.opts.end||t<a.t)continue;
  let [x,y]=project(a.p);if(x<0||x>w||y<0||y>h)continue;
- let fs=Math.min(ft*.94,sc*2.05),txt=G.flow?.roomHeat?.rooms.some(r=>r.source===a&&t>=r.flashAt)?'閃燃示意':a===G.starts[0]?'起火點':'第二起火點',side=x>w*.61?-1:1;
- if(a.s==='classroom')side=-1;let tx=x+side*fs*1.575,ty=y+(a.s==='classroom'?-1.45:1.076)*fs;
+ let fs=Math.min(ft*.94,sc*2.05),txt=a.spread?(a.f+1)+'F 延燒':G.flow?.roomHeat?.rooms.some(r=>r.source===a&&t>=r.flashAt)?'閃燃示意':a===G.starts[0]?'起火點':'第二起火點',side=x>w*.61?-1:1;
+ if(live.latestSpread&&a===G.starts[0])side=-1;
+ if(a.s==='classroom')side=-1;let tx=x+side*fs*1.575,ty=y+(a.spread&&a.f>o.f?-1.35:a.s==='classroom'?-1.45:1.076)*fs;
  if(ty>h-fs*.82)ty=y-fs*1.136;
  if(tx+5*fs>w||tx-fs*2<0)tx=x-side*fs*1.46;
  trace(c,x,y,tx,ty,fs*.212,'#fff');trace(c,x,y,tx,ty,fs*.095,col.hot);
@@ -1930,11 +1981,22 @@ function towerFlashDraw(g,f,m,o,G,t){
   if(o.cam==='specialview'&&source.s!=='classroom')continue;
   const state=room.thermalAt(t);
   const hot=state.flashed?1:clamp((state.upperC-420)/180,0,1);
-  if(!hot)continue;
+  const size=clamp((atSample(room.power,t-source.t)-400)/4600,0,1);
+  if(!hot&&!size)continue;
   const age=t-flashAt,w=a.r-a.l,n=Math.ceil(w/1.2);
   const tx=source.p[0],z=a.z;
   g.save();const pane=towerFlameClip(g,f,a);
-  // Before flashover, show only heat at the ceiling, not extra ignition.
+  // Footprint of the local fire grows with prescribed heat release, even
+  // if ventilation keeps the upper layer below the flashover indicator.
+  if(size>0&&!state.flashed)for(let dir of [-1,1])for(let j=1;j<=3;j++){
+   const extent=clamp(3.6*size-j+.75,0,1);
+   if(!extent)continue;
+   const x=tx+dir*j*.73;
+   if(x<=a.l+.4||x>=a.r-.4)continue;
+   insetFire(g,pane,[x,-1.24,z+.18],t,extent*(1.06-.136*j)*(.91+.09*Math.sin(t*3+j)),1.16,6+dir*j)
+  }
+  // The hot ceiling is not a separate fire.
+
   const p=[tx,-.88,z+a.h-.24],[cx,cy]=f.project(p),rad=f.sc*w*.58;
   g.save();
   g.translate(cx,cy);g.scale(1,.39);
@@ -2095,7 +2157,15 @@ function draft(g,f,o,G,front=false){
   box(-1.58,2.52,2.963,.174,'#d6dfe0',.849,pencil);
   for(const h of [2.263,2.982])line(-.171,h,.171,h,1.2,pencil)
  }else{
-  door(0,z,nw,'');floor(0,.38,z);floor(2.39,r,z);
+  const {sill,head}=serviceHatch,low=z+sill,high=z+head;
+  wall(0,z,sill);wall(0,high,3.6-head);
+  for(const edge of [low,high])line(-.128,edge,.128,edge,1.61,slabInk);
+  if(nw)line(0,low+.03,0,high-.03,2.65,'#df6915',[4.8,3.6]);
+  else{
+   box(-.054,low,.108,head-sill,jadeline,1.95,jadeline);
+   line(-.132,(low+high)/2,.132,(low+high)/2,1.89,jadeline)
+  }
+  floor(0,.38,z);floor(2.39,r,z);
   if(o.pipeFloor===false)box(.38,z-.189,2.01,.205,jadeline,.671,jadeline);
   else for(let x of [.38,2.39])line(x,z-.172,x,z+.12,1.97,pencil);
  }
@@ -2451,15 +2521,19 @@ function elevationDraw(g,f,o,fore,live){
  for(let j=0;j<16;j++){
  let z=j*3.6,gate=floorGates(o,j);
  line(26.4,z,26.4,z+3.6,1.35,slabInk);
- for(const {key,x} of floorDoors){
+ for(const {key,x,w,sill,head,service} of floorDoors){
   const clr=gate[key]?'#c4580e':'#00777a';
   const top=key==='read'&&gate.low?2.42:3.6;
+  if(sill>0)line(x,z,x,z+sill,1.16,'#4f6466');
   if(towerDuct.walls.includes(x)){
-   line(x,z+2.32,x,z+towerDuct.z-.32,1.16,'#4f6466');
+   line(x,z+head+.01,x,z+towerDuct.z-.32,1.16,'#4f6466');
    line(x,z+towerDuct.z+.32,x,z+top,1.16,'#4f6466')
-  }else line(x,z+2.32,x,z+top,1.16,'#4f6466');
-  if(gate[key]){line(x,z+2.3,x+1.48,z+2.3,3.12,clr)}
-  else{line(x,z+.03,x,z+2.31,3.02,clr);line(x-.31,z+1.08,x+.31,z+1.08,1.31,clr)}
+  }else line(x,z+head+.01,x,z+top,1.16,'#4f6466');
+  if(gate[key]){line(x,z+head-.01,x+(service?w:1.48),z+head-.01,3.12,clr)}
+  else{
+   const latch=service?.19:.31,mid=z+(service?(sill+head)/2:1.08);
+   line(x,z+sill+.03,x,z+head,3.02,clr);line(x-latch,mid,x+latch,mid,1.31,clr)
+  }
  }
  drawFloorParts(g,f,o,j,z,line,gate,live)
  }
@@ -2494,7 +2568,7 @@ function towerStroke(canvas,back,f,m,o,G,t,tex,q){
  elevationDraw(g,f,o,true,v);if(G.vent)towerFan(g,f,o,G,t);
  if(f.label&&v.highest&&o.smoke!==false){let a=v.highest,[x,y]=p([a.a.a.p[0],0,a.z]),sg=a.k==='inner'?1:x>w*.55?-1:1;
  trace(g,x,y,x+sg*ft*1.45,y,ft*.1,burnt);dotOn(g,x,y,ft*.163,burnt);printOn(g,a.z.toFixed(1)+' m',x+sg*ft*1.61,y,ft*.89,burnt,sg>0?'left':'right')}
- if(f.label){let a=G.starts[0],[x,y]=p([a.p[0],0,a.f*3.6+1]),sg=x>w*.52?-1:1;if(x>0&&x<w){const fs=Math.min(ft*.82,sc*1.91);printOn(g,G.flow?.roomHeat?.rooms.some(r=>r.source===a&&t>=r.flashAt)?'閃燃示意':'起火點',x,y-(a.f<15?1.94:-1.52)*fs,fs,burnt,'center',760,sc*5.31)}}
+ if(f.label){let a=v.latestSpread||G.starts[0],[x,y]=p([a.p[0],0,a.f*3.6+1]),sg=x>w*.52?-1:1;if(x>0&&x<w){const fs=Math.min(ft*.82,sc*1.91);printOn(g,a.spread?(a.f+1)+'F 延燒':G.flow?.roomHeat?.rooms.some(r=>r.source===a&&t>=r.flashAt)?'閃燃示意':'起火點',x,y-(a.f<15?1.94:-1.52)*fs,fs,burnt,'center',760,sc*5.31)}}
  return v
 }
 
@@ -2758,6 +2832,7 @@ function mapDoorTargets(canvas,p){
   let r=letter?size*.747:Math.min(5.4*px,sc*aperture*.63,rowHeight*.32);
   if(r<.77*px)return;
   let ww=letter?r*2.07:r*2,hh=2*r;
+  if(a.key==='pipe')hh=Math.min(hh,sc*(serviceHatch.head-serviceHatch.sill));
   if(!priority&&!studio&&visibleRows>3&&!letter&&step&&sc<6.1*px)return;
   if(occupied.some(b=>Math.abs(u-b.u)<(ww+b.w)*.52&&Math.abs(v-b.v)<(hh+b.h)*.52))return;
   occupied.push({u,v,w:ww,h:hh});
@@ -2765,7 +2840,10 @@ function mapDoorTargets(canvas,p){
  }
  if(studio){
   if(o.unit===0){tag(gateUnit(o,1),-1.86,-2.19,1.04);tag(gateUnit(o,2),2.08,-2.19,1.04)}
-  else if(o.unit===7)tag(gateUnit(o,2),0,-2.19,4.62);
+  else if(o.unit===7){
+   const {sill,head,route}=p.G.layout.paths.at(-1);
+   tag(gateUnit(o,2),.11,route[0][1],3.6+(sill+head)/2)
+  }
   else if(o.unit===1){tag(gateUnit(o,1),1.35,1.38,1.04);tag(gateUnit(o,2),0,-.67,1.76)}
   else tag(gateUnit(o,1),0,-2.19,1.04);
  }else{
@@ -2776,7 +2854,7 @@ function mapDoorTargets(canvas,p){
    if(i!==hot&&rowHeight<5.5*px)continue;
    for(const d of floorDoors){
     if(o.cam==='specialview'&&!['outer','inner'].includes(d.key))continue;
-    tag(gateUnit(o,d.key,i),d.x,d.service?-2.13:-4.647,i*3.6+1.13,false,i===hot,d.service)
+    tag(gateUnit(o,d.key,i),d.x,d.service?-2.13:-4.647,i*3.6+(d.service?(d.sill+d.head)/2:1.13),false,i===hot,d.service)
    }
   }
  }
@@ -2819,7 +2897,7 @@ const floors=Array.from({length:16},(_,i)=>(i+1)+'F');
 for(let id of ['floor','floorB','targetFloor'])html(id,opts(floors));
 for(let id of ['source','sourceB'])html(id,opts(byId(sources)));
 const fieldIds=defects.map(d=>d[0]);
-const startSchool=()=>({...initial(8),defects:{...initial(8).defects,duct:true},line:false,cam:"main",time:28,rate:4}),newBoat=(i=0)=>({...initial(),variant:'ship',topic:i,cam:boats[i][1],dry:i===4,bits:boats[i][2],f:0,time:0});
+const startSchool=()=>({...initial(8),src:"read",defects:{...initial(8).defects,duct:true,read:true,slab:true},line:false,cam:"main",time:28,rate:12}),newBoat=(i=0)=>({...initial(),variant:'ship',topic:i,cam:boats[i][1],dry:i===4,bits:boats[i][2],f:0,time:0});
 function liningPair(o=opt){return o.cam==='studio'&&o.unit===14}
 const compareSettings=o=>{if(liningPair(o))return {...o,proof:'d',alt:undefined};if(fanPair()&&o===opt)return o.refFan?{...o,...o.refFan,refFan:undefined,fanCompare:false}:fanReference(o);if(duo&&o.alt&&!o.real)return pinRight(o);if(o.section)return {...o,mask:0,steps:undefined};if(o.cam==='studio')return {...opposite(o),steps:undefined};let clone={...o,steps:undefined};if(isBoat()){clone.valves=undefined;clone.bits=marineMask(o)?0:boats[o.topic][2]||15;clone.dry=false}
  else{clone.gateRows=undefined;clone.defects=Object.entries(o.defects).some(([k,v])=>k!=='duct'&&v)?{}:makeDef(cases[o.lesson][5])}return clone}
@@ -2914,12 +2992,22 @@ function paintPane(i,canvas,quick=false,dims=null){
 }
 function horizon(){return Math.max(autoHorizon(),panes[0]?.holdTime||0)}
 function autoHorizon(){if(inStudio()&&opt.real&&duo&&opt.unit===11)return 402;if(inStudio())return Math.max(...panes.map(p=>p.G.maxTime));return Math.max(...panes.map(s=>s.G?.maxTime||0),40)}
+function nextIgnition(){
+ return panes[0]?.G.flow?.roomHeat?.spread.find(s=>s.t>opt.time+1e-6)
+}
+tap('heatTower',()=>{
+ const target=nextIgnition();if(target)atTime(target.t+2)
+});
 function paint(quick){
  syncOrbit();
  show("returnFloor",cs.detail!=null&&!inStudio()&&!isBoat()&&opt.line);
  if(hoveredGate&&panes[0]?.frame&&!panes.some(p=>p.frame?.gateHits?.includes(hoveredGate)))dropGate();
  let stats=paintPane(0,$('cv'),quick);if(duo)paintPane(1,$('cvB'),quick);if(!stats)return;if(hasVent(opt))updateVent();if(opt.section){sectionFeedback(stats);return}if(inStudio()){frameFeedback(stats);layerReading(stats);return}
  showThermal('heatTower',stats,panes[0],true);
+ const jump=nextIgnition(),readout=$('heatTower');
+ if(readout.disabled!==!jump)readout.disabled=!jump;
+ const tip=jump?'跳至下一處延燒 · '+(jump.f+1)+'F '+rnames[jump.s]+'（'+jump.spread+'）':'';
+ if(readout.title!==tip)readout.title=tip;
  const ds=stats.dampers;
  if(ds?.length&&!picking){
   const n=ds.filter(d=>d.closed).length;
@@ -2937,7 +3025,7 @@ function paint(quick){
  let q=G.arrivals[stats.top-1].hall;
  if(stats.top>opt.f+1)txt+=stats.top+'F 走廊'+(q&&q.t<=ti?'已有煙進入。':'尚未有煙進入。');
  else txt+=(G.arrivals[opt.f].hall?.t??Infinity)<=ti?'煙已進入起火層走廊。':'煙尚未到達起火層走廊。';
- if(opt.secondary&&ti>=opt.secondary.time)txt='已加入第二起火點。示範時間 '+sl(ti)+' 秒。最高有煙樓層 '+stats.top+'F。';
+ if(opt.secondary&&ti>=opt.secondary.time&&G.starts.some(s=>s.t===opt.secondary.time&&!s.spread))txt='已加入第二起火點。示範時間 '+sl(ti)+' 秒。最高有煙樓層 '+stats.top+'F。';
  if(opt.src==='office'){
  const at=k=>(G.node(k,opt.f)?.t??Infinity)<=ti;
  txt=at('outdoor')?'煙已到達戶外梯，留意鄰戶外窗到平台的路徑。':at('window')?'煙已經從鄰戶外窗逸出，正逼近戶外平台。':'觀察鄰戶外窗，梯門與外窗可以分開操作。'
@@ -3107,7 +3195,7 @@ window.onkeydown=e=>{
  if(k==='escape'&&picking){arm(false);return}if(act[k]){e.preventDefault();act[k]()}else if(k==='escape'&&document.body.classList.contains('projector'))project()
 };
 
-const unitSeries=[0,1,2,4,60,7,70,14],recordSeries=[];
+const recordSeries=[];
 function currentTab(){return inStudio()?'unit':isBoat()?'ship':'school'}
 function updateModes(){
  const tabNow=currentTab(),studio=inStudio(),ship=isBoat();
@@ -3993,7 +4081,12 @@ function gateTargets(p){
   }else if(which===4)unitDoor(0,1,0,true);
   else if(which===5||which===12)box(one(1),-.24,.24,0,3.57,-2,2);
   else if(which===6){unitDoor(0,2);box(one(1),-4.09,4.09,2.69,3.39,-.4,1.04)}
-  else if(which===7){unitDoor(0,2,3.6);box(one(4),.36,2.44,3.21,3.78,-1.19,.54);box(one(1),-1.55,1.08,2.21,2.91,-1.55,-.36)}
+  else if(which===7){
+   const {width,head,sill,route}=p.G.layout.paths.at(-1),a=one(2),far=route[0][1]+width/2;
+   box(a,-.124,.124,3.6+sill,3.6+head,far-width,far);
+   if(!line&&a.shut)box(a,.1,.1+width,3.6+sill,3.6+head,far-.1,far);
+   box(one(4),.36,2.44,3.21,3.78,-1.19,.54);box(one(1),-1.55,1.08,2.21,2.91,-1.55,-.36)
+  }
   else if(which===8){unitDoor(0);unitDoor(0,2,3.6);box(one(2),.49,3.13,3.95,6.42,-.32,1.24)}
   else if(which===9){for(let z of [0,3.6])box(one(1,z?1:0),-.13,.13,z+.98,z+2.55,-2.08,2.04);box(one(2),-.87,1.38,3.24,3.84,-2,2)}
   else if(which===13){
@@ -4046,7 +4139,11 @@ function gateTargets(p){
     box(one('low',i),-22.24,-21.76,z+2.43,z+3.46);
     if(f.label){let {x,y,size}=floorBadge(f,i);label({zoom:true,i,name:(i+1)+'F'},x-size*1.04,y,size*2.17,Math.min(sc*2.1,ft*1.12))}
     for(const [k,x0,x1,z0,z1] of floorSymbols)box(one(k,i),x0,x1,z+z0,z+z1);
-    for(const d of floorDoors)box(one(d.key,i),d.x-.22,d.x+.22,z+.02,z+2.34);
+    for(const d of floorDoors){
+     const a=one(d.key,i);
+     box(a,d.x-.22,d.x+.22,z+d.sill+.02,z+d.head+.03);
+     if(d.service&&a.shut)box(a,d.x,d.x+d.w,z+d.head-.12,z+d.head+.08)
+    }
    }else{
     if(o.cam==='specialview'){
      for(const {x,key,y,w} of floorDoors.filter(q=>q.key==='outer'||q.key==='inner')){
@@ -4065,9 +4162,9 @@ function gateTargets(p){
     box(one('edge',i),26.42,34.75,z-.15,z+.77,-4.72,-4.21);
     box(one('edge',i),26.48,34.77,z-.216,z+.149,-6.74,-4.53);
     for(const d of floorDoors){
-     const {key,x,w,y}=d,a=one(key,i);
-     box(a,x-.126,x+.126,z+.014,z+2.34,y-w*.5,y+w*.5);
-     if(a.shut)box(a,x,x+w,z+.01,z+2.27,y+w*.5-.125,y+w*.5+.02)
+     const {key,x,w,y,sill,head}=d,a=one(key,i);
+     box(a,x-.126,x+.126,z+sill+.014,z+head+.03,y-w*.5,y+w*.5);
+     if(a.shut)box(a,x,x+w,z+sill+.01,z+head-.04,y+w*.5-.125,y+w*.5+.02)
     }
    }
   }
@@ -4116,7 +4213,8 @@ function gateAt(e,cv){
  const touch=e.pointerType==='touch';
  for(const mark of f.gateHits){
   const {l,r,t,b,pad,poly,a}=mark;
-  const widen=pad||Math.min((touch?20:12)/sx,(inStudio()||opt.cam==='demo'?.55:1.04)*f.sc);
+  const margin=pad||Math.min((touch?20:12)/sx,(inStudio()||opt.cam==='demo'?.55:1.04)*f.sc);
+  const widen=a.key==='pipe'?Math.min(margin,.24*f.sc):margin;
   if(x<l-widen||x>r+widen||y<t-widen||y>b+widen)continue;
   let inside=true,near=Infinity;
   for(let i=0;i<poly.length;i++){
@@ -4243,8 +4341,9 @@ function listActions(){
  actionTicks=timeMarks();stepText='';
  const end=horizon(),on=actionTicks.length>0,guide=lessonContext();
  const marks=panes.map(p=>p.G?.flow?.flashAt).filter(t=>Number.isFinite(t)&&t<=end);
- show('eventTicks',on||!!guide||marks.length);show('historyTray',on);
- html('eventTicks',marks.map(t=>'<i class="auto" style="left:'+(100*t/end).toFixed(3)+'%"></i>').join('')+(guide?guide.stops.map(([t])=>'<i class="stop" style="left:'+Math.min(100,100*t/end).toFixed(3)+'%"></i>').join(''):'')+actionTicks.map(([t])=>'<i style="left:'+Math.min(100,100*t/end).toFixed(3)+'%"></i>').join(''));
+ const ignitions=panes.flatMap(p=>p.G?.flow?.roomHeat?.spread||[]).filter(s=>s.t<=end);
+ show('eventTicks',on||!!guide||marks.length||ignitions.length);show('historyTray',on);
+ html('eventTicks',ignitions.map(s=>'<i class="spread" style="left:'+(100*s.t/end).toFixed(3)+'%"></i>').join('')+marks.map(t=>'<i class="auto" style="left:'+(100*t/end).toFixed(3)+'%"></i>').join('')+(guide?guide.stops.map(([t])=>'<i class="stop" style="left:'+Math.min(100,100*t/end).toFixed(3)+'%"></i>').join(''):'')+actionTicks.map(([t])=>'<i style="left:'+Math.min(100,100*t/end).toFixed(3)+'%"></i>').join(''));
  html('historyLog',actionTicks.map(([t,label])=>'<button data-when="'+t+'"><b>'+stepStamp(t)+'</b> '+label+'</button>').join(''));
  $('zero').title=on?'重播操作（R）':'從頭播（R）'
 }
@@ -4520,7 +4619,7 @@ function transit(o,network){
  const steps=o.ventLog||[],auto=o.ventBase!=='off';
  const lastChange=Math.max(frames.at(-1)[0],steps.at(-1)?.[0]||0,o.secondary?.time||0);
  const tail=unit?Math.max(105,Math.ceil(25/o.vh+18/o.vv)):Math.max(125,Math.ceil(72/o.vh+56/o.vv));
- const horizon=Math.ceil(Math.max(unit?120:210,tail,(o.secondary?.time||0)+210,lastChange+(unit?55:Math.max(60,tail-50)),o.time||0)/5)*5;
+ const horizon=Math.ceil(Math.max(unit?120:450,tail,(o.secondary?.time||0)+210,lastChange+(unit?55:Math.max(60,tail-50)),o.time||0)/5)*5;
  const max=smokeHz*horizon+1,series=()=>new Float32Array(max);
  const fanRemoval=series(),lostSeries=series(),madeSeries=series(),movingSeries=series(),heat=series(),flame=series();
  let fi=0,vi=0,userFan=null,fanRemoved=0,loss=0,made=0,moving=0;
@@ -4545,7 +4644,15 @@ function transit(o,network){
  // Reachability includes openings scheduled for later. Their discovery order
  // must never change the order of earlier transfers on a shared branch.
  reachable.sort((a,b)=>a.id-b.id);
- const roomHeat=network.origins?towerRoomHeat(o,network.origins,links,frames,horizon):null;
+ const roomHeat=network.origins?towerRoomHeat(o,network.origins,links,frames,horizon,network.node):null;
+ // Reuse the smoke, heat, HVAC and rendering paths for each new source.
+ for(const s of roomHeat?.spread||[]){
+  // An earlier fire at the same site supersedes a scripted ignition.
+  const duplicate=network.origins.findIndex(a=>a.a===s.a);
+  if(duplicate>=0){network.origins.splice(duplicate,1);starts.splice(duplicate,1)}
+  network.origins.push(s);
+  starts.push({...s,bin:s.a.bin})
+ }
  const dampers=roomHeat?towerDamperModel(roomHeat.rooms,bins,links,reachable,frames,max):null;
  const activate=(a,i,p,via=null,blast=0)=>{
   const t=i/smokeHz;if(t>=a.t)return;
@@ -4749,12 +4856,14 @@ function towerTransit(o){
   // front has already reached the leaf, only the remaining distance is due.
   const fraction=!gated?0:e.port?e.fraction:up?.46:hall?.5:A==='lab'&&B==='low'?.79:A==='low'?.08:tube?.46:.68;
   const lead=sec*fraction,backLead=gated?sec*(1-fraction):0;
-  const rate=up?3.15:tube||ex?1.9:A==='outer'||B==='outer'?5.4:3.63;
+  // Scale tracer exchange by the clear area relative to a full-size door.
+  const areaFactor=e.port?.service?e.port.w*(e.port.head-e.port.sill)/(1.66*2.31):1;
+  const rate=up?3.15:tube||ex?1.9:A==='outer'||B==='outer'?5.4:3.63*areaFactor;
   return e.stream={id,left:bins[a.id],right:bins[b.id],both:e.both,start:a.p,end:b.p,raw:e,rate,
    lead,backLead,delay:Math.max(.1,sec-lead),backDelay:Math.max(.1,sec-backLead),key:gated?flags[gate]:-1,mask:(1<<f)|extra}
  });
  const frames=historyFor(o).map(([t,c])=>[t,links.map(e=>e.key<0||!!(c[e.key]&e.mask)),true]);
- const flow=transit(o,{unit:false,bins,links,frames,origins:starts,starts:starts.map(s=>({...s,bin:s.a.bin,p:s.a.p})),vent:hasVent(o)?node('outer',o.f).bin:null});
+ const flow=transit(o,{unit:false,bins,links,frames,node,origins:starts,starts:starts.map(s=>({...s,bin:s.a.bin,p:s.a.p})),vent:hasVent(o)?node('outer',o.f).bin:null});
  const roomHeat=flow.roomHeat;
  flow.flashAt=roomHeat.flashAt;
  for(const a of ns){a.t=a.bin.t;let via=a.bin.via?.raw;if(via)a.prev=via.a===a?via.b:via.a}
@@ -4784,15 +4893,74 @@ function smokeModel(o){
  return o.cam==='studio'?studioTransit(o,study(o)):towerTransit(o)
 }
 
+// A target represents combustible contents next to a particular opening.
+// Effective radiation factors, cooling and ignition dose are teaching
+// assumptions, NOT measured material or door ratings. Only the exposed fuel
+// can ignite. Shafts, stairs and duct segments are never secondary fuels.
+function towerExposure(o,room,node,frames,horizon,pending,burning){
+ const {source}=room,{s,f,t:ignition}=source;
+ const through=(from,to)=>from?.adj.find(([n])=>n===to)?.[2].stream.id;
+ function expose(target,paths,x,y){
+  if(!target||burning.has(target))return;
+  const routes=paths.filter(p=>p.ids.every(id=>id!=null)&&frames.some(([,v])=>p.ids.every(i=>v[i])));
+  if(!routes.length)return;
+  const history=frames.map(([t,v])=>[t,routes.filter(p=>p.ids.every(i=>v[i])).sort((a,b)=>b.factor-a.factor)[0]]);
+  const dt=1/smokeHz,decay=Math.exp(-dt/55),ambient=293.15;
+  let stored=0,j=0;
+  const until=Math.min(horizon,pending.get(target)?.t??Infinity);
+  for(let i=Math.round(ignition*smokeHz);i<until*smokeHz;i++){
+   const t=i/smokeHz;
+   while(j+1<history.length&&history[j+1][0]<=t+1e-9)j++;
+   const route=history[j][1];
+   // One effective exposure per target, never add parallel views of a
+   // single flame. Closing the opening stops input; cooling continues.
+   stored*=decay;
+   if(!route)continue;
+   const kelvin=ambient+Math.min(580,room.ductHeat(t));
+   const incident=route.factor*5.67e-11*(kelvin**4-ambient**4);
+   stored+=Math.max(0,incident-10)*dt;
+   if(stored<125)continue;
+   const when=(i+1)/smokeHz,z=target.i*DH;
+   if(when>=until)break;
+   const p=[x,y,z+.515];
+   pending.set(target,{a:target,s:target.k,f:target.i,p,t:when,
+    time:when+(target.p[2]-p[2])/o.vv,spread:route.name,from:source.a.id});
+   break
+  }
+ }
+ const a=source.a;
+ if(s==='lab'||s==='read'){
+  const b=node(s==='lab'?'read':'lab',f),gap=node('low',f);
+  expose(b,[
+   {ids:[through(a,b)],factor:.58,name:'連通門'},
+   {ids:[through(a,gap),through(gap,b)],factor:.44,name:'牆頂空隙'}
+  ],s==='lab'?-24:-19.7,-2.5)
+ }
+ if(f+1>=N||!['lab','office'].includes(s))return;
+ const b=node(s,f+1);
+ function vertical(k,factor,name){
+  const below=node(k,f),above=node(k,f+1);
+  return {ids:[through(a,below),through(below,above),through(above,b)],factor,name}
+ }
+ if(s==='lab')expose(b,[vertical('slab',.45,'樓板孔')],-18.77,-.75);
+ else expose(b,[vertical('window',.47,'上下層外窗'),vertical('edge',.43,'外牆層間縫')],31.2,-2.93)
+}
+
+
 // The tower tracer is dimensionless. Do not convert it to degrees or ignite
 // smoke-filled shafts. Only a burning furnished room gets a separate upper-
 // layer energy balance. Adjacent compartments are simplified as a pressure
 // sink for the heat calculation only; tower transport still uses the graph.
-function towerRoomHeat(o,starts,links,frames,horizon){
+function towerRoomHeat(o,starts,links,frames,horizon,node){
  const spans={read:[-30,-22],lab:[-22,-11],classroom:[5.72,15.9],office:[26.4,34.8]};
- const rooms=[];
- for(const source of starts){
-  const range=spans[source.s];if(!range||rooms.some(a=>a.source.a===source.a))continue;
+ const rooms=[],pending=new Map(),burning=new Set();
+ for(const source of starts)if(spans[source.s]&&!pending.has(source.a))pending.set(source.a,source);
+ // A new ignition may beat a later scripted one. Resolve candidates in time
+ // order so a door action in the future cannot change an earlier frame.
+ while(pending.size){
+  const source=[...pending.values()].sort((a,b)=>a.t-b.t)[0];
+  pending.delete(source.a);burning.add(source.a);
+  const range=spans[source.s];
   const [l,r]=range,z=source.f*3.6,h=3.37;
   const geo={l,r,z,h,d:4.58,fuels:true},start={geo,id:0};
   const sink={id:1,outside:true,geo:{l:r,r:r+40,z,h,d:8}};
@@ -4802,7 +4970,7 @@ function towerRoomHeat(o,starts,links,frames,horizon){
    if(a!==source.a&&b!==source.a)continue;
    const other=a===source.a?b:a;
    const kind=other.k==='window'?'jet':port?'door':e.raw.kind==='duct'?'duct':other.k==='low'?'gap':'hole';
-   const raw=kind==='jet'?{kind,width:2.17,sill:.92,head:2.53}:kind==='door'?{kind,width:port.w,head:2.31}:{kind};
+   const raw=kind==='jet'?{kind,width:2.17,sill:.92,head:2.53}:kind==='door'?{kind,width:port.w,head:port.head??2.31,sill:port.sill??0}:{kind};
    const p=port?[port.x,port.y,z+raw.head]:[other.p[0],other.p[1],z+(kind==='duct'?2.98:3.19)];
    openings.push({id:openings.length,key:e.id,left:start,right:sink,both:false,start:p,end:p,raw,delay:.1,backDelay:.1,lead:0,backLead:0})
   }
@@ -4815,7 +4983,7 @@ function towerRoomHeat(o,starts,links,frames,horizon){
   const opts={vh:o.vh,vv:o.vv,time:Math.max(0,horizon-source.t),hrr:'tower5',ventBase:'off'};
   const result=upperLayers(opts,{unitID:'tower',bins:[start,sink],links:openings,frames:localFrames,
    starts:[{bin:start,p:source.p,time:(h-.515)/o.vv}],vent:null});
-  const flashAt=source.t+result.flashAt;
+  const when=source.t+result.flashAt,flashAt=when<=horizon?when:Infinity;
   const windowHistory=[],win=openings.find(e=>e.raw.kind==='jet');
   if(win)for(const [t,flags] of frames){
    const open=!!flags[win.key];
@@ -4838,12 +5006,16 @@ function towerRoomHeat(o,starts,links,frames,horizon){
    return {upperC:t>=flashAt?null:s.upperC,hotFor:t>=flashAt?result.holdSeconds:s.hotFor,
     flashed:t>=flashAt,flashAt,flashEligible:t>=source.t,flashLimit:result.holdSeconds,thresholdC:result.thresholdC,fireFloor:source.f+1}
   }})
+  towerExposure(o,rooms.at(-1),node,frames,horizon,pending,burning)
  }
+ const spread=rooms.filter(r=>r.source.spread).map(r=>r.source);
  const flashAt=Math.min(Infinity,...rooms.map(r=>r.flashAt));
  const unavailable={upperC:null,hotFor:0,flashed:false,flashEligible:false,flashAt:Infinity,flashLimit:3,thresholdC:600};
- return {rooms,flashAt,at(t){
+ return {rooms,flashAt,spread,at(t){
   const r=rooms.find(r=>r.flashAt<=t)||rooms.find(r=>r.source.t<=t);
-  return r?r.thermalAt(t):unavailable
+  if(!r)return unavailable;
+  let latest;for(const s of spread){if(s.t>t)break;latest=s}
+  return latest?{...r.thermalAt(t),latestSpread:latest}:r.thermalAt(t)
  }}
 }
 
@@ -5048,7 +5220,8 @@ function towerTraces(G,t,m,puff){
   const {a,b,stream:s}=e;
   if(s.t>t||Math.max(a.i,b.i)<lo||Math.min(a.i,b.i)>hi)continue;
   const up=e.kind==='v',duct=e.kind==='duct',pipe=up&&['pipe','slab','duct'].includes(a.k);
-  const n=Math.max(3,Math.ceil(e.dist/(pipe?.284:up?.45:duct?.55:.79)));
+  const hatch=e.port?.service;
+  const n=Math.max(3,Math.ceil(e.dist/(pipe?.284:hatch?.31:up?.45:duct?.55:.79)));
   for(let rev of [false,true]){
    if(t<(rev?s.firstMinus:s.firstPlus))continue;
    const A=rev?b:a,B=rev?a:b,delay=rev?s.backDelay:s.delay,lead=rev?s.backLead:s.lead;
@@ -5065,8 +5238,8 @@ function towerTraces(G,t,m,puff){
     }
     if(p[2]<lo*3.6-.069||p[2]>(hi+1)*3.6)continue;
     if(up){p[0]+=.105*Math.sin(4.2*t-u*8);p[1]-=.42}
-    if(!up&&!duct)p[2]-=.19*alpha;
-    const radius=pipe?.596:up?1.32:duct?.476:1.037;
+    if(!up&&!duct&&!hatch)p[2]-=.19*alpha;
+    const radius=pipe?.596:up?1.32:duct?.476:hatch?Math.min(.79,e.port.w*.36+Math.abs(p[0]-e.port.x)*.38):1.037;
     puff(p,radius*(.56+.44*alpha),alpha*(up?.82:.74),up?1.24:.76,k);
     if(up&&j<n){
      const j2=(j+(t/Math.max(.1,delay)*n)%1)/n;
@@ -5191,7 +5364,7 @@ function sectionTitle(){
  put('trackTitle','構造示意');put('speednote','動畫進度，不代表實際受熱時間');
  put('end','100%');put('resetCase','重播構造示意');
  put('teachNote',pipe?'套環固定在受火側，限制膨脹方向，使膨脹材往中心擠壓軟化的塑膠管。管外原有的環形縫隙和管子熔掉後留下的孔洞，要分開看。':'兩側防火閘板都依感溫元件作動。閘板關閉後，比較管外留縫與完整填塞。點火焰可停止或恢復加熱，點閘板可暫停觀察。');
- put('caution',pipe?'以適用於塑膠管的膨脹型防火套環為例。實際選用須核對管材、管徑、樓板及經認可的整組構造。':'冷氣風管示例　正常運轉最高溫假設 '+hvacNormal+'°C，另加 28°C 作動。接管脫落與升溫歷程均為示意。');
+ put('caution',pipe?'以適用於塑膠管的膨脹型防火套環為例。實際選用須核對管材、管徑、牆體及經認可的整組構造。':'冷氣風管示例　正常運轉最高溫假設 '+hvacNormal+'°C，另加 28°C 作動。接管脫落與升溫歷程均為示意。');
 }
 function sectionFeedback(st){
  const pipe=opt.section==='plastic',t=opt.time;
@@ -5204,7 +5377,7 @@ function sectionFeedback(st){
  let txt;
  if(pipe){
   const v=states.find(a=>!a.missing)||st;
-  txt=v.exposure<3.3?'先看兩支管子的中空斷面。火焰從樓板下方加熱塑膠管。':v.foam<.99?'塑膠管逐漸軟化、塌陷。受套環約束的膨脹材往管心擠壓。':'甲圖塑膠管熔損後留下通道，乙圖膨脹材向內封住管孔。';
+  txt=v.exposure<3.3?'塑膠管水平穿牆，從左側受熱。':v.foam<.99?'塑膠管逐漸軟化、塌陷。受套環約束的膨脹材往管心擠壓。':'甲圖塑膠管熔損後留下通道，乙圖膨脹材向內封住管孔。';
   if(states.some(a=>!a.hot))txt='已停止加熱的那一側，熔損與膨脹狀態會保留。再點熱源可繼續加熱。'
  }else{
   const shut=states.every(a=>a.blade===1);
@@ -5225,7 +5398,7 @@ tap('detailLink',()=>{
  }
 });
 function modelHelp(){
- dialog('貫穿部與防火填塞','<h3>塑膠管受熱後，孔洞由誰封住</h3><p>管子完好時，管外環形縫隙已做填塞。塑膠管遇熱軟化或熔損時，原來由管身占據的地方也可能變成通道。這裡示範適用的膨脹型防火套環。套環限制膨脹方向，膨脹材向內擠壓軟化的管子，封住開孔。非膨脹型填塞材料不具這種膨脹效果。</p><h3>風管有兩條路徑</h3><p>一條在牆與風管之間，另一條在風管裡。《建築技術規則》建築設計施工編第 85 條要求在貫穿部位任一側的風管內設防火閘門或閘板，並就與貫穿部位合成的構造要求一小時以上防火時效。示意圖將關閉的閘板當作阻隔，實際遮煙與漏煙性能另須核對。</p><h3>冷氣風管的感溫關閉</h3><p>依<a target="_blank" rel="noopener" href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0070117&amp;flno=94">建築設備編第 94 條第 5 至 7 款</a>，防火閘板的作動溫度比正常運轉的最高溫度高 28°C。本例假設最高 '+hvacNormal+'°C，因此感溫元件到 '+hvacLimit+'°C 時釋放閘板，關閉後保持原位。牆心安裝為本示例的固定方式，實際位置與固定方式依核准圖說及認可構造核對。</p><p>剖面以 20°C 起始，開啟熱源時假設元件周圍為 175°C。感溫元件會逐步升溫，熱源停止則逐步冷卻。進度僅表示先後順序，沒有套用產品實測秒數。排煙室進排風管另依《各類場所消防安全設備設置標準》第 189 條檢討。</p><h3>管道間與樓板</h3><p>先看樓板是否連續。防火構造建築物內，屬第 79 條之 2 第 1 項的垂直貫穿樓板管道間，其維修門須具一小時以上防火時效及遮煙性能。若管道間內的防火構造樓板連續，風管或管線與貫穿部位合成的構造符合第 85 條且未形成樓板缺口，四周牆壁及維修門得免適用第 79 條之 2 第 1 項。</p><p><a target="_blank" rel="noopener" href="https://www.nlma.gov.tw/ch/titlelist/interpcomp/16526">營署建管字第 1111144557 號函</a></p><h3>上課時請提醒</h3><p>現場可核對被貫穿構造、孔徑、貫穿物材質與尺寸、填塞組合及固定方式。動畫為機理示意，時間軸百分比只表示進度，不能當成耐火試驗結果。</p><p><a target="_blank" rel="noopener" href="https://www.nlma.gov.tw/uploads/files/57006561ec2ef8b8f9cd860348013312.pdf#page=5">國土署工程規範 2.1.7</a>　<a target="_blank" rel="noopener" href="https://www.pcc.gov.tw/upload/Upload/old/oldupload/upload/article/Electromechanical_device_1_3.pdf#page=23">工程會教材，防火填塞材料</a>　<a target="_blank" rel="noopener" href="https://www.nlma.gov.tw/ch/legislation/regsearch/6175">建築設計施工編第 85 條</a></p>')
+ dialog('貫穿部與防火填塞','<h3>塑膠管受熱後，孔洞由誰封住</h3><p>管子完好時，管外環形縫隙已做填塞。塑膠管遇熱軟化或熔損時，原來由管身占據的地方也可能變成通道。此圖示範塑膠管水平穿牆。套環的位置與數量須核對該組認可構造。套環限制膨脹方向，膨脹材向內擠壓軟化的管子，封住開孔。非膨脹型填塞材料不具這種膨脹效果。</p><h3>風管有兩條路徑</h3><p>一條在牆與風管之間，另一條在風管裡。《建築技術規則》建築設計施工編第 85 條要求在貫穿部位任一側的風管內設防火閘門或閘板，並就與貫穿部位合成的構造要求一小時以上防火時效。示意圖將關閉的閘板當作阻隔，實際遮煙與漏煙性能另須核對。</p><h3>冷氣風管的感溫關閉</h3><p>依<a target="_blank" rel="noopener" href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0070117&amp;flno=94">建築設備編第 94 條第 5 至 7 款</a>，防火閘板的作動溫度比正常運轉的最高溫度高 28°C。本例假設最高 '+hvacNormal+'°C，因此感溫元件到 '+hvacLimit+'°C 時釋放閘板，關閉後保持原位。牆心安裝為本示例的固定方式，實際位置與固定方式依核准圖說及認可構造核對。</p><p>剖面以 20°C 起始，開啟熱源時假設元件周圍為 175°C。感溫元件會逐步升溫，熱源停止則逐步冷卻。進度僅表示先後順序，沒有套用產品實測秒數。排煙室進排風管另依《各類場所消防安全設備設置標準》第 189 條檢討。</p><h3>管道間與樓板</h3><p>先看樓板是否連續。防火構造建築物內，屬第 79 條之 2 第 1 項的垂直貫穿樓板管道間，其維修門須具一小時以上防火時效及遮煙性能。若管道間內的防火構造樓板連續，風管或管線與貫穿部位合成的構造符合第 85 條且未形成樓板缺口，四周牆壁及維修門得免適用第 79 條之 2 第 1 項。</p><p><a target="_blank" rel="noopener" href="https://www.nlma.gov.tw/ch/titlelist/interpcomp/16526">營署建管字第 1111144557 號函</a></p><h3>上課時請提醒</h3><p>現場可核對被貫穿構造、孔徑、貫穿物材質與尺寸、填塞組合及固定方式。動畫為機理示意，時間軸百分比只表示進度，不能當成耐火試驗結果。</p><p><a target="_blank" rel="noopener" href="https://www.nlma.gov.tw/uploads/files/57006561ec2ef8b8f9cd860348013312.pdf#page=5">國土署工程規範 2.1.7</a>　<a target="_blank" rel="noopener" href="https://www.pcc.gov.tw/upload/Upload/old/oldupload/upload/article/Electromechanical_device_1_3.pdf#page=23">工程會教材，防火填塞材料</a>　<a target="_blank" rel="noopener" href="https://www.nlma.gov.tw/ch/legislation/regsearch/6175">建築設計施工編第 85 條</a></p>')
 }
 
 function paintSection(canvas,p,t,w,h,tex){
@@ -5279,102 +5452,131 @@ function paintSection(canvas,p,t,w,h,tex){
  function circle(x,y,r,cl){g.beginPath();g.arc(x,y,r,0,2*Math.PI);g.closePath();g.fillStyle=cl;g.fill()}
  const steelGrad=(x,y,X,Y)=>grad(x,y,X,Y,['#647881','#bcc7c9','#f3f6f6','#899ba2','#566971']);
  const heater={role:'heater',name:'局部加熱',shut:o.heat};
- if(plastic){
-  const X=245,Y=250,R=54,loss=st.damage,fm=st.foam,ex=st.exposure;
-  const burnEnd=425-loss*170;
-  const gap=st.missing,top=st.internal;
-  const pipeLight=grad(X-R,0,X+R,0,['#637987','#b4c6cc','#eaf2f2','#a2b7bf','#667987']);
-  // Floor, annulus and an axial slice of a hollow thermoplastic pipe.
-  concrete(27,157,148,89);concrete(315,157,134,89);
-  rect(175,157,16,89,'#7c908e',steel);rect(299,157,16,89,'#7c908e',steel);
-  for(let y=161;y<240;y+=12)for(let x of [176,300])line(x,y+6,x+13,y,'#c9d5d6',1.13);
-  rect(X-R,28,R*2,216,pipeLight,navy,1.7);rect(X-R+10,28,R*2-20,216,'#fafcfc',steel,1.2);
-  line(X-R+10,28,X+R-10,28,'white',3);
-  // A softened tube narrows at the band. The unexposed stub remains above.
-  const bore=44*(1-fm),sag=loss*10;
-  for(let side of [-1,1]){
-   g.beginPath();g.moveTo(X+side*54,244);
-   g.bezierCurveTo(X+side*54,255,X+side*(bore+10),258,X+side*(bore+9),275);
-   const foot=X+side*(54-12*loss)+loss*9;
-   g.lineTo(foot,burnEnd+sag);g.lineTo(foot-side*10,burnEnd+sag*(side>0?.43:1.26));
-   g.bezierCurveTo(X+side*bore,302,X+side*bore,274,X+side*bore,269);
-   g.lineTo(X+side*44,244);g.closePath();g.fillStyle=loss>.65?'#778890':pipeLight;g.fill();g.lineWidth=1.36;g.strokeStyle=steel;g.stroke();
-  }
-  // Fire plume is confined to the exposed side except for a real path.
-  g.save();g.beginPath();g.rect(21,247,434,187);g.clip();
-  for(let j=0;j<23;j++){
-   let v=(j/23+t*.29)%1;
-   fogAt(X+Math.sin(j*3.56)*v*146,416-v*153,22+v*52,st.smoke*v*.22,j)
-  }
-  for(let j=0;j<6;j++)burn(132+44*j,432,95+53*(1-Math.abs(j-2.7)/3)+21*loss,j);
+ // Both penetrations share one datum. Only the exposed pipe can sag.
+ const left=282,right=406,thick=right-left,cx=(left+right)/2;
+ const top=159,base=305,cy=(top+base)/2,start=85,finish=625;
+ function clipped(l,r,up,down,paint){
+  g.save();g.beginPath();g.rect(l,up,r-l,down-up);g.clip();paint();g.restore()
+ }
+ function wall(){
+  concrete(left,32,thick,100);concrete(left,332,thick,95)
+ }
+ function centreline(){
+  g.save();g.setLineDash([8,5]);
+  line(cx,8,cx,450,'#ffffff',4.6);line(cx,8,cx,450,'#1b5777',2.4);
   g.restore();
+  text('牆心',cx,67,22,'#164864');text('區劃牆',cx,383,22)
+ }
+ if(plastic){
+  const loss=st.damage,fm=st.foam,gap=st.missing,rad=56,inner=rad-11;
+  const collar=left-55,end=start+(left-12-start)*loss,sag=loss*(1-loss)*118;
+  const detail={detailPause:true,role:'playback',name:'管口動畫',shut:running};
+  // The annulus stays filled in BOTH examples. Smoke can only pass inside.
+  wall();
+  for(const y of [132,cy+rad]){
+   rect(left,y,thick,44,'#36766e',teal);
+   for(let x=left+3;x<right-16;x+=11)line(x,y+40,x+15,y+4,'#a4c4ba',1.1)
+  }
+  // The flame stays upright. As the exposed end melts, the plume approaches
+  // the opening from the left. Only the damaged lumen admits the hot stream.
+  clipped(10,left,25,439,()=>{
+   for(let j=0;j<31;j++){
+    const v=(j/31+t*.29)%1;
+    fogAt(76+23*(j%6)+65*v*loss+18*Math.sin(j*2.7+t),389-v*283,32+v*35,.34*st.smoke*Math.sin(v*3.14),j)
+   }
+   for(let j=0;j<6;j++)burn(63+30*j,422,106+35*Math.sin(j*.74)+31*loss,j)
+  });
+  if(st.flow>.001)clipped(80,left,cy-inner,cy+inner,()=>{
+   for(let j=0;j<18;j++){
+    const v=(j/18+t*.69)%1;
+    fogAt(120+v*164,cy+Math.sin(j*2)*11,41,.61*st.flow*v,j)
+   }
+  });
+  rect(left,cy-inner,finish-left,2*inner,'#f1f5f6');
+  for(const sign of [-1,1]){
+   const y=cy+sign*rad;
+   const skin=steelGrad(0,y,0,y-sign*11);
+   rect(left,sign<0?y:y-11,finish-left,11,skin,navy,1.5);
+   const tip=cy+sag+sign*(rad-22*loss*(1-loss));
+   const pinch=cy+sign*rad*(1-fm);
+   const neck=Math.max(end,left-34),dist=neck-end;
+   g.beginPath();g.moveTo(left,y);
+   g.bezierCurveTo(left-6,y,neck+6,pinch,neck,pinch);
+   g.bezierCurveTo(neck-.36*dist,pinch,end+.36*dist,tip,end,tip);
+   g.lineTo(end+5*loss,tip-sign*11*(1-.61*loss));
+   g.bezierCurveTo(end+dist*.4,tip-sign*11,neck-dist*.33,pinch-sign*11*(1-fm),neck,pinch-sign*11*(1-fm));
+   g.lineTo(left,y-sign*11);g.closePath();
+   g.fillStyle=loss>.06?'#8298a1':skin;g.fill();g.strokeStyle=steel;g.lineWidth=1.6;g.stroke();
+   if(loss>.06)line(end,tip,end+5*loss,tip-sign*11*(1-.61*loss),'#78432a',3)
+  }
+  if(st.internal>.0001){
+   clipped(left-12,finish,cy-inner+1,cy+inner-1,()=>{
+    for(let j=0;j<48;j++){
+     const v=(j/48+t/2.2)%1,age=v*2.2;
+     if(t<age)continue;
+     fogAt(left-12+(finish-left+12)*v,cy-7+14*Math.sin(j*3.2+t),41,.78*p.G.at(t-age).internal,j)
+    }
+   });
+   clipped(finish,700,36,cy+inner,()=>{
+    for(let j=0;j<19;j++){
+     const v=(j/19+t*.77)%1,age=2.2+v*1.3;
+     if(t<age)continue;
+     fogAt(finish+44*v,cy-8-125*v*v,36+12*v,.55*p.G.at(t-age).internal*(1-v),j)
+    }
+   })
+  }
   if(!gap){
-   for(let side of [-1,1]){
-    const x=side<0?X-85:X+85;
-    rect(side<0?x-29:x-6,246,35,7,steelGrad(0,245,0,254),steel);
-    rect(x-4.5,250,9,49,steelGrad(x-5,250,x+5,250),steel);
-    rect(side<0?x-5:x-26,295,31,6,'#819299',navy);
-    let u=x+side*18;rect(u-2.6,222,5.2,33,'#56676b');rect(u-6,251,12,6,'#728288',steel);
-    const b=side<0?X-80:X+54*(1-fm),width=26+54*fm;
-    let c=grad(b,0,b+width,0,side<0?['#963619','#cd6337','#743722']:['#743722','#cd6337','#963619']);
-    rect(b,253,width,42,c,'#6c321c');
-    if(fm>.002){
-     const zz=side<0?X-54:X+54*(1-fm);
-     rect(zz,253,54*fm,42,'#4c3830');
-     charTexture(zz,255,54*fm,37,'#a8765688',130*fm)
+   for(let sign of [-1,1]){
+    const y=cy+sign*81,bolt=y+sign*22,lo=cy+sign*rad;
+    rect(left-7,sign<0?y-32:y-2,7,34,steelGrad(left-7,0,left,0),navy);
+    rect(left-9,bolt-3,36,6,'#586a71');rect(left-13,bolt-6,6,12,'#728288',steel);
+    rect(collar,y-5,49,10,steelGrad(0,y-5,0,y+5),navy);
+    rect(collar-4,sign<0?y-5:y-23,7,28,'#82959a',navy);
+    rect(collar+3,sign<0?y+5:lo,45,20,grad(0,y,0,lo,['#993319','#e48043','#88351c']),'#753921');
+    if(fm>.001){
+     const h=fm*rad,y0=sign<0?lo:lo-h;
+     rect(collar+3,y0,45,h,'#4c3830');
+     charTexture(collar+4,y0,43,h,'#b3836388',100*fm)
     }
    }
-   if(fm>.99)rect(X-3,254,6,40,'#4c3830')
+   if(fm>.985)rect(collar+3,cy-2,45,4,'#48362f')
   }
-  if(top>.001){
-   g.save();g.beginPath();g.rect(X-43,28,86,235);g.clip();
-   for(let j=0;j<29;j++){let v=(j/29+t*.45)%1;if(v>Math.min(1,top*3.6))continue;fogAt(X+8*Math.sin(j*3),256-v*228,39,top*.81,j)}g.restore();
-   if(top>.26)for(let j=0;j<25;j++){
-    let d=(j/25+t*.25)%1;
-    fogAt(X+Math.sin(6.6*j)*d*114,25-d*22,16+25*d,.59*(top-.26),j)
-   }
-  }
-  // End-on view of the same band at the bottom face.
-  const u=564,v=211,r=88;let hole=Math.max(0,1-fm);
-  text('管口橫切面',u,74,21,navy);
-  circle(u,v,96,'#e3e9e8');circle(u,v,92,'#fcfcfb');
-  circle(u,v,r,steelGrad(u-r,v,u+r,v));circle(u,v,r-6,gap?'#ced8da':'#bd592c');
-  circle(u,v,66,gap?'#f9fbfa':'#46352d');
-  if(!gap&&fm>0){
-   for(let j=0;j<310;j++){
-    let a=j*2.4,rad=65*Math.sqrt(turbulent(j*7.67,5.35));if(rad<67*hole)continue;
-    disk(u+Math.sin(a)*rad,v+Math.cos(a)*rad,.87+(j%5)*.43,j%2?'#745544':'#332924')
-   }
+  centreline();
+  const u=494,v=382,r=61,hole=1-fm;
+  // This inset is a view along the horizontal pipe at the collar.
+  disk(u,v,r+5,'#e3e9e8');disk(u,v,r+2,'white');
+  circle(u,v,r,steelGrad(u-r,v,u+r,v));circle(u,v,r-5,gap?'#c4d3d8':'#be562b');
+  circle(u,v,46,gap?'#f9fbfa':'#46352d');
+  if(!gap&&fm>0)for(let j=0;j<161;j++){
+   const a=j*2.4,d=44*Math.sqrt(turbulent(j*7.67,5.35));if(d<46*hole)continue;
+   disk(u+Math.sin(a)*d,v+Math.cos(a)*d,.7+(j%4)*.45,j%2?'#815944':'#302824')
   }
   if(hole>.001){
-   circle(u,v,65.3*hole,'#fafbfa');
+   circle(u,v,46*hole,'#fafbfa');
    if(loss<.985){
-    g.save();g.translate(u,v);g.scale(1,1-.19*loss);circle(0,0,65*hole,steelGrad(-62,0,65,0));circle(0,0,Math.max(0,(65-10*(1-loss))*hole),'#f9fbfb');g.restore()
+    g.save();g.translate(u,v);g.scale(1,1-.19*loss);circle(0,0,46*hole,steelGrad(-45,0,45,0));circle(0,0,(46-9*(1-loss))*hole,'#f9fbfb');g.restore()
    }
   }
-  if(top>.001){g.save();g.beginPath();g.arc(u,v,64,0,Math.PI*2);g.clip();
-   for(let j=0;j<13;j++)fogAt(u+39*Math.sin(j*11.7),v+39*Math.cos(j*4.38+t*.5),48,top*.85,j);g.restore()}
-  const status=fm>.99?'管孔已封堵':loss>.965?'留下開孔':fm>.006?'向管心膨脹':loss>.02?'管壁軟化':'管身完整';
-  text(status,u,338,25,fm>.99?teal:loss>.02?hot:navy);
+  if(st.internal>.001){g.save();g.beginPath();g.arc(u,v,45*hole,0,Math.PI*2);g.clip();
+   for(let j=0;j<18;j++)fogAt(u+27*Math.sin(j*11.7),v+27*Math.cos(j*4.38+t*.5),33,st.internal*.9,j);g.restore()}
+  const status=fm>.99?'管孔已封堵':loss>.965?'留下開孔':fm>.006?'向內膨脹':loss>.02?'管壁軟化':'管身完整';
+  text(status,626,402,22,fm>.99?teal:loss>.02?hot:navy,'center',134);
   if(o.labels){
-   call('塑膠管',118,86,X-R+4,114,navy,'right',100);
-   text('樓板',87,204,21,navy);
-   call('管外填塞',340,117,307,169,navy,'left',111);
-   if(!gap)call('膨脹材',413,340,314,275,hot,'left',99);
-   else call(loss>.88?'熔損處':'受火側',409,329,283,277,hot,'left',105);
-   text(st.hot?'加熱中':'加熱停止',244,445,20,st.hot?hot:steel)
+   call(gap?(loss>.83?'熔損處':'塑膠管'):'膨脹材',148,69,gap?end+8:collar+22,gap?cy+sag-rad+22*loss+4:cy-rad-10,gap&&loss<.83?navy:hot,'right',120);
+   call('管外填塞',535,92,right-27,153,teal,'left',120);
+   text('管口斷面',626,364,20,steel);
+   text(st.hot?'加熱中':'加熱停止',134,447,20,st.hot?hot:steel)
   }
-  hit(heater,X,393,246,138);
-  const detail={detailPause:true,role:'playback',name:'管口動畫',shut:running};
-  hit(detail,u,v,195,207);hit(detail,X,201,207,208)
+  hit(heater,125,392,192,132);
+  hit(detail,u,v,135,138);hit(detail,625,385,124,78);
+  hit(detail,(left+finish)/2,cy,finish-left,2*rad);
+  hit(detail,(collar+left)/2,cy,58,174);
+  if(end<collar-5)hit(detail,(end+collar)/2,cy+sag*.5,collar-end,2*rad)
  }else{
-  // One datum for the concrete, fixed sleeve, shafts, clipping and picking.
-  const left=282,right=406,thick=right-left,cx=(left+right)/2;
-  const top=159,base=305,cy=(top+base)/2,boreT=top+8,boreB=base-8;
-  const inlet=left-12,outlet=right+12,start=85,finish=625;
+  const boreT=top+8,boreB=base-8,inlet=left-12,outlet=right+12;
   const slot=(boreB-boreT)/3,axis=i=>boreT+slot*(i+.5);
   const gapH=27,gapYs=[top-gapH,base],{leftDrop,rightDrop}=st;
-  concrete(left,32,thick,100);concrete(left,332,thick,95);
+  wall();
   for(let y of gapYs){
    rect(left,y,thick,gapH,st.gap?'#fff':'#36766e',st.gap?'#b9653e':teal,1.2);
    if(!st.gap)for(let i=left+2;i<right-12;i+=10)line(i,y+24,i+12,y+3,'#a4c4ba',1)
@@ -5418,9 +5620,6 @@ function paintSection(canvas,p,t,w,h,tex){
     line(x+side*8,anchor,x-side*19,anchor,navy,3);
     rect(x+(side<0?-10:6),anchor-4,4,8,steel,navy,1)
    }
-  }
-  function clipped(l,r,up,down,paint){
-   g.save();g.beginPath();g.rect(l,up,r-l,down-up);g.clip();paint();g.restore()
   }
   // The upstream smoke front stops exactly at the centre plane. Downstream
   // parcels retain the aperture at the time they crossed it.
@@ -5489,9 +5688,7 @@ function paintSection(canvas,p,t,w,h,tex){
    g.restore()
   }
   // The dashed wall centreline passes through all three bearing axes.
-  g.save();g.setLineDash([8,5]);
-  line(cx,8,cx,450,'#ffffff',4.6);line(cx,8,cx,450,'#1b5777',2.4);
-  g.restore();
+  centreline();
   for(let j=0;j<3;j++){
    const y=axis(j);g.save();g.translate(cx,y);g.rotate(-Math.PI*.5*st.blade);
    rect(-slot/2,-4,slot,8,steelGrad(-slot/2,0,slot/2,0),navy,1.6);g.restore();
@@ -5612,7 +5809,9 @@ tap('guide',showGuide);
 function jumpTag(t){return t==null?'未連通':'<button data-t="'+t+'">'+sl(t)+' 秒</button>'}
 function timings(){
  let G=panes[0].G,arr=G.arrivals;
- dialog('逐層煙前緣到達時間','<p>點選秒數跳到該時刻。時間從起火算起。豎向通道包含樓梯、井道、管線貫穿及外牆路徑。走廊和房間分別記錄最早到達的節點。</p><p><b>'+rnames[opt.src]+' '+(opt.f+1)+'F 起火　水平 '+roundAt(opt.vh,2)+' m/s　垂直 '+roundAt(opt.vv,1)+' m/s</b></p><table><thead><tr><th>樓層</th><th>首條豎向通道</th><th>通道</th><th>走廊</th><th>房間</th></tr></thead><tbody>'+arr.slice().reverse().map(q=>'<tr><td>'+(q.floor+1)+'F</td><td>'+nameOf(q.vert)+'</td><td>'+jumpTag(q.vert?.t)+'</td><td>'+jumpTag(q.hall?.t)+'</td><td>'+jumpTag(q.rooms?.t)+'</td></tr>').join('')+'</tbody></table><p>空間的測點是示意節點。未連通不等於安全，煙抵達也不代表已達危險濃度。</p>'+method);
+ const spread=G.flow?.roomHeat?.spread||[];
+ const brief=spread.length?'<h3>延燒示意</h3>'+spread.map(s=>'<p>'+jumpTag(s.t)+'　'+s.spread+' → '+(s.f+1)+'F '+rnames[s.s]+'</p>').join('')+'<h3>煙前緣</h3>':'';
+ dialog('逐層煙前緣到達時間',brief+'<p>點選秒數跳到該時刻。時間從起火算起。豎向通道包含樓梯、井道、管線貫穿及外牆路徑。走廊和房間分別記錄最早到達的節點。</p><p><b>'+rnames[opt.src]+' '+(opt.f+1)+'F 起火　水平 '+roundAt(opt.vh,2)+' m/s　垂直 '+roundAt(opt.vv,1)+' m/s</b></p><table><thead><tr><th>樓層</th><th>首條豎向通道</th><th>通道</th><th>走廊</th><th>房間</th></tr></thead><tbody>'+arr.slice().reverse().map(q=>'<tr><td>'+(q.floor+1)+'F</td><td>'+nameOf(q.vert)+'</td><td>'+jumpTag(q.vert?.t)+'</td><td>'+jumpTag(q.hall?.t)+'</td><td>'+jumpTag(q.rooms?.t)+'</td></tr>').join('')+'</tbody></table><p>空間的測點是示意節點。未連通不等於安全，煙抵達也不代表已達危險濃度。</p>'+method);
  for(let b of document.querySelectorAll('[data-t]'))b.onclick=()=>{$('modal').close();if(!['main','elev','shaft'].includes(opt.cam))camChange('main');atTime(Math.ceil((+b.dataset.t)*10)/10)}
 }
 tap('listTimes',timings);
@@ -5683,6 +5882,7 @@ function validated(c){
  }
  expect((c.version===1||c.version===2)&&['school','ship'].includes(s.variant)&&int(s.topic,boats.length-1)&&int(s.lesson,cases.length-1)&&int(s.bits,15)&&int(s.f,15)&&sources.includes(s.src));
  if(s.cam==='studio'){
+ if(s.unit===1)throw Error('retired');
  expect(!s.real&&unitSeries.includes(sectionIndex(s))&&int(s.unit,14)&&int(s.point,2)&&int(s.mask,numPaths(s.unit))&&(!s.real||isTrial(s.unit))&&['a','b','c','d'].includes(s.proof));
  let fresh=newTheme(s.unit,!s.real);if(!s.real&&((s.unit===7&&s.section==='plastic')||(s.unit===6&&s.section==='air')))fresh.section=s.section;fresh.mask=s.mask;fresh.labels=!!s.labels;fresh.line=!!fresh.section||!!s.line;fresh.heat=s.heat!==false;fresh.hrr=['std','low','fast','medium','ultra'].includes(s.hrr)?s.hrr:'std';fresh.smoke=s.smoke!==false;fresh.proof=s.proof;fresh.point=s.point;fresh.chair=!!s.chair;
  if(s.unit===14){
@@ -5844,15 +6044,18 @@ function showThermal(id,st,p,tower=false){
  const name=tower?(st.fireFloor||opt.f+1)+'F 上層煙氣':'上層煙氣';
  const flow=p.G.flow,threshold=flow?.thresholdC||600;
  const at=st.flashAt??p.G.flow?.flashAt;
- const reading=st.flashed?(tower?(st.fireFloor||opt.f+1)+'F ':'')+'閃燃示意 · '+sl(at)+' 秒':name+' '+(temp<threshold?Math.min(threshold-1,Math.round(temp)):Math.floor(temp))+'°C';
+ const spread=tower&&st.latestSpread;
+ const reading=spread?(spread.f+1)+'F '+rnames[spread.s]+'延燒':st.flashed?(tower?(st.fireFloor||opt.f+1)+'F ':'')+'閃燃示意 · '+sl(at)+' 秒':name+' '+(temp<threshold?Math.min(threshold-1,Math.round(temp)):Math.floor(temp))+'°C';
  if(n.textContent!==reading)n.textContent=reading;
- n.className='thermo'+(st.flashed?' flash':temp>=threshold-90?' hot':'');
- n.style.setProperty?.('--warm',st.flashed?'100%':Math.round(clamp((temp-20)/(threshold-20),0,1)*100)+'%');
+ n.className='thermo'+(spread||st.flashed?' flash':temp>=threshold-90?' hot':'');
+ n.style.setProperty?.('--warm',spread||st.flashed?'100%':Math.round(clamp((temp-20)/(threshold-20),0,1)*100)+'%');
 }
 function heatNotes(){
  return '<h3>閃燃的示範條件</h3><p>起火居室累積熱量後，高溫煙層與受熱表面向室內輻射熱，使多處可燃物接近同時起火。單憑煙的多少，無法判斷是否閃燃。</p>'+
  '<p>全棟及一般主題剖面借用上層煙氣約 600°C 作為指標，連續 3 秒才切換成閃燃畫面。3 秒是本教材為濾掉短暫高溫所設的條件。時間軸上的秒數來自本次設定，不能據此判斷可用避難時間。僅有煙通過的梯間、井道與戶外平台不觸發。</p>'+
  '<h3>16 層全棟</h3><p>起火居室採快速增長的示範火源，75 秒達 1,055 kW，繼續成長至 5,000 kW。居室按簡化雙層模型估溫，考慮開口散熱並假設供氧足夠。跨樓層的煙流用獨立的相對煙量模型，煙越深不表示當地溫度越高。未模擬門扇燒損。</p>'+
+ '<h3>跨房與跨層延燒</h3><p>本例假設開口旁有可燃物。閱覽區與實作教室可經連通門或牆頂空隙互相受熱。實作教室可經未封堵的樓板孔向上一層傳熱，陽臺側鄰戶則經上下層開啟的外窗或外牆層間縫傳熱。關閉通道後，未起火的可燃物逐漸冷卻，已引燃的火源會自行發展。其他通道只示範煙流。</p>'+
+ '<p>教學假設採熱煙層的等效輻射熱通量，估算溫度最高取 600°C。連通門、牆頂空隙、樓板孔、上下層外窗及外牆縫的傳熱係數分別設為 0.58、0.44、0.45、0.47、0.43，取同一處最強的傳熱路徑。超過 10 kW/m² 的部分累積受熱量，按 55 秒時間常數衰減，達 125 kJ/m² 示範引燃。這些是情境設定，沒有對應特定材料的實測引燃條件，不能用來預測火災時間。</p>'+
  '<h3>木牆延燒會增加多少熱和煙</h3><p>兩間房的火源位置、功率與通風條件相同。共同火源上限 300 kW，各有一個寬 0.80 m、高 2.15 m 的等效開口。左圖在火源超過 100 kW 後，假設木牆開始延燒，額外熱釋放率按時間平方增加，47 秒後達上限 1,800 kW。右圖石膏板不提供額外燃料。室內若另有大量可燃物，仍可能閃燃。</p>'+
  '<p>熱釋放率（kW）是每秒放出的熱量。室內碳煙量（g）是產生的碳煙扣掉已排出部分的存量。假設共同火源與木牆的碳煙產率分別為 0.004 和 0.0377 kg/kg，等效燃燒熱均取 35.2 MJ/kg。PVC 天花板僅呈現配置，未另計熔滴、熱釋放及產煙。</p>'+
  '<p>本對照以上層煙氣估溫達 600°C 作為閃燃示意的切換點。觸發後只呈現火勢，不再顯示該室的估算值。以上為教學設定，未使用特定板材組合的實測數據。</p>'+
@@ -5927,7 +6130,6 @@ tap('heatInfo',()=>{play(false);dialog('閃燃與火源設定',heatNotes())});
 // One shared selector for screen, projection and phone. Keys are stable in saved lessons.
 const cutawayDeck=[
  [0,'unit','特別安全梯','M2 19h5v-4h5v-4h5V7h5M2 5h8v5M6 5v5M2 5v10'],
- [1,'outside','戶外安全梯','M2 21V3h10v7H8v4h4v-4M9 21h4v-4h4v-4h4V9M15 7h6M5 6h3'],
  [2,'stairs','室內安全梯','M2 21V3h20v18H2Zm2-4h4v-4h5V9h5V6'],
  [4,'area','面積區劃','M3 3h18v18H3zM12 3v7m0 11v-6M3 11h5m8 2h5'],
  [60,'damper','風管閘板','M9 3h6v5H9zM9 16h6v5H9zM2 8h20M2 16h20M12 8v8M7 12h-4m3-2 2 2-2 2'],
@@ -5935,6 +6137,7 @@ const cutawayDeck=[
  [70,'pipes','膨脹封堵','M9 2v8H2v4h7v8m6-20v8h7v4h-7v8M6 6v4m12-4v4M6 18v-4m12 4v-4M9 12h6'],
  [14,'lining','裝修與閃燃','M3 20V4h18v16M8 4v9m4-9v5M6 20h10m-4 0c-4-4 2-5 2-9 5 4 5 8 2 9']
 ];
+const unitSeries=cutawayDeck.map(row=>row[0]);
 const vesselDeck=boats.map((b,n)=>[n,'ship'+n,['分艙總覽','面積區劃','層間區劃','豎道區劃','乾艙拆層'][n],[
  'M2 12h20l-5 7H6zM6 12V7h12v5M10 7V4h4v3',
  'M2 9h20v9H2zM9 9v9m6-9v9','M3 5h18M3 12h18M3 19h18M6 5v14m12-14v14',
@@ -6001,11 +6204,19 @@ tap('arrivalLabels',()=>{
  down('arrivalLabels',opt.showArrivalTimes);request()
 });
 function openEntry(key){
+ if(key==='outside')key='unit';
  const room=cutawayDeck.find(r=>r[1]===key),boat=vesselDeck.find(r=>r[1]===key);
  if(room)switchTopic(room[0]);
  else if(boat)loadScenario(newBoat(boat[0]));
  else if(lessons.some(x=>x[0]===key))startDemo(key);
- else loadScenario(startSchool())
+ else {
+  loadScenario(startSchool());
+  if(key==='spread'||key==='upstairs'){
+   const list=panes[0].G.flow?.roomHeat?.spread||[];
+   const a=key==='spread'?list[0]:list.find(s=>s.f>opt.f);
+   if(a)atTime(a.t+(key==='spread'?16:30))
+  }
+ }
 }
 
 const entryKey=typeof location==="undefined"?"":new URLSearchParams(location.search).get("demo");openEntry(entryKey)

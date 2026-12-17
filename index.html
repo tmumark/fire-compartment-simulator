@@ -223,6 +223,12 @@ figcaption{display:flex;align-items:center;justify-content:center;gap:.3em .95em
 #rate{width:5.4em;padding-left:.66em}
 #seek{width:100%;height:2em;touch-action:none}
 #eventTicks{bottom:3px}
+#eventTicks .spread{width:7px;height:7px;background:#ce4816;bottom:0;transform:translateX(-50%) rotate(45deg);border-radius:1px}
+#heatTower{padding-block:.14em;min-height:0;border:none;background:transparent}
+#heatTower.flash{background:#fff0df}
+#heatTower:enabled:hover{background:#fdefdf}
+#heatTower:enabled::before{content:'▸';font-size:.85em;margin-right:.33em}
+#heatTower:disabled{opacity:1;cursor:default}
 #eventTicks .auto,#eventTicks .stop{bottom:1px}
 #drawerTop{background:white}
 #side{position:absolute;inset:0 0 0 auto;z-index:14;background:white;width:min(92vw,415px);border-left:1px solid var(--line);overflow:auto;padding-top:0;overscroll-behavior:contain}
@@ -440,7 +446,7 @@ body.projector #stage{padding-block:0}
  
  
 </div>
-<div id="resultStrip"><button hidden class="link" id="ductMeter">冷氣閘板</button><span id="heatTower" class="thermo" hidden></span><span id="heatRoom" class="thermo" hidden></span><div id="ventBar" hidden>
+<div id="resultStrip"><button hidden class="link" id="ductMeter">冷氣閘板</button><button type="button" id="heatTower" class="thermo" hidden></button><span id="heatRoom" class="thermo" hidden></span><div id="ventBar" hidden>
 <button id="ventHelp" class="link" title="進排風原理、操作紀錄與教學假設">排煙室</button>
 <span id="ventRead"></span>
 <span class="ventMeter" title="點排煙室查看計算假設">積煙<span id="ventLoad"><span id="ventLevel"></span></span></span>
@@ -509,4 +515,4 @@ body.projector #stage{padding-block:0}
 </aside></div>
 <dialog id="modal"><div class="split closeRow"><h2 id="dialogTitle"></h2><button id="close">關閉</button></div><div id="dialogBody"></div></dialog><input type="file" id="reader" accept=".json,application/json" hidden>
 <noscript>這份教材需要用支援 JavaScript 的瀏覽器開啟。</noscript>
-<script src="classroom-960be3f517.js"></script></body></html>
+<script src="classroom-e4a6e6ed40.js"></script></body></html>
