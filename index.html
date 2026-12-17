@@ -134,14 +134,14 @@ header{height:var(--navH);gap:0;padding:0 var(--pad);flex:none}
 #brand{width:calc(var(--rail) - 6px);font-weight:800;letter-spacing:.02em;font-size:1.2em;gap:.44em}
 #brand svg{width:1.55em;height:1.55em}
 header nav{gap:clamp(18px,2.45vw,48px);height:100%}
-header button,#topicDock button,#viewRail button,#tools button,#tools select,#routeBar button,#routeBar select,#zero,#ductMeter,#ventHelp,#doorSet button{border:0;background:transparent;font-weight:650;color:var(--sub)}
+header button,#topicDock button,#viewRail button,#tools button,#tools select,#routeBar button,#routeBar select,#zero,#ventHelp,#doorSet button{border:0;background:transparent;font-weight:650;color:var(--sub)}
 header nav button{padding:0 .12em;height:100%;border-radius:0;border-bottom:3px solid transparent;font-size:1.045em}
 header nav button.active,header nav button[aria-pressed=true]{color:var(--teal);border-color:var(--teal);background:transparent}
 #utility{margin-left:auto;gap:.4em}
 #utility button,#viewRail button,#tools button,#tools select,#routeBar button,#routeBar select,#zero,#rate{justify-content:center;font-size:.98em;line-height:1.25;min-height:34px;gap:.35em;padding:.36em .62em}
 #utility button svg,#viewRail svg,#zero svg{width:1.25em;height:1.25em}
 #project:before{content:'';width:1.22em;height:1.2em;background:currentColor;clip-path:polygon(0 5%,100% 5%,100% 78%,55% 78%,55% 90%,76% 90%,76% 100%,24% 100%,24% 90%,45% 90%,45% 78%,0 78%,0 5%,10% 15%,10% 68%,90% 68%,90% 15%,10% 15%)}
-header button:hover,#utility button:hover,#topicDock button:hover,#tools button:hover,#tools select:hover,#viewRail button:hover,#zero:hover,#routeBar button:hover,#ductMeter:hover,#ventHelp:hover,#doorSet button:hover{background-color:#e4ecee;color:var(--ink)}
+header button:hover,#utility button:hover,#topicDock button:hover,#tools button:hover,#tools select:hover,#viewRail button:hover,#zero:hover,#routeBar button:hover,#ventHelp:hover,#doorSet button:hover{background-color:#e4ecee;color:var(--ink)}
 #openPanel[aria-expanded=true]{background:#dceae8;color:var(--teal)}
 #work{display:flex;position:relative;flex:1;min-height:0;min-width:0;padding:0 9px 9px}
 #topicDock{display:flex;flex-direction:column;align-items:stretch;flex:0 0 calc(var(--rail) - 9px);padding:10px 10px 6px 0;gap:4px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
@@ -189,7 +189,7 @@ figcaption{display:flex;align-items:center;justify-content:center;gap:.3em .95em
 #pairRead>div::first-line{font-weight:710;color:#0b6765}
 #pairRead>div:first-child::first-line{color:#9d411d}
 #buildingRead,#resultStrip{gap:.3em 1.4em;justify-content:center;flex-wrap:wrap}
-#readBar .ventMeter,#resultStrip:has(#ductMeter[hidden] + #heatTower[hidden] + #heatRoom[hidden] + #ventBar[hidden]),#doorSet:has(#doorLegend[hidden] + #doorSelection[hidden] + #focusPair[hidden]),#shortStatus:empty{display:none}
+#readBar .ventMeter,#resultStrip:has(#heatTower[hidden] + #heatRoom[hidden] + #ventBar[hidden]),#doorSet:has(#doorLegend[hidden] + #doorSelection[hidden] + #focusPair[hidden]),#shortStatus:empty{display:none}
 #readBar .measure{gap:.55em;color:var(--sub);white-space:nowrap}
 .measure b{font-size:1.12em;color:var(--ink);min-width:4.45em}
 #readBar #sLevel{color:var(--teal)}
@@ -198,11 +198,13 @@ figcaption{display:flex;align-items:center;justify-content:center;gap:.3em .95em
 #shortStatus:enabled:hover{color:var(--teal);background:#eaf2f1}
 #shortStatus,#heatTower,#heatRoom{font-weight:730;font-size:1.04em}
 #ventBar{gap:.44em;font-size:.96em}
-#ventHelp,#ductMeter,#doorSet button{padding:.3em .35em;color:var(--teal);font-size:1em}
-#ventHelp:after,#ductMeter:after{content:" ⓘ";font-size:.85em}
+#ventHelp,#doorSet button{padding:.3em .35em;color:var(--teal);font-size:1em}
+#ventHelp:after{content:" ⓘ";font-size:.85em}
 #doorSet,#doorLegend,#doorSelection{gap:.5em}
 #doorLegend{color:var(--ink);gap:.7em;font-weight:680}
-#doorSet #focusPair{border:1px solid #c7dbd9}
+#doorSet #focusPair,#doorSet #stairFuel{border:1px solid #c7dbd9}
+#doorSet #stairFuel[aria-pressed=true]{color:#914108;background:#fff3df;border-color:#e3be89}
+#work[data-mode=school] #doorSet{flex-wrap:wrap;justify-content:center}
 #doorSet .unlatched{color:#af4604}#doorSet .latched{color:#056a68}
 #doorSelection{gap:.1em}
 #doorFloor{margin-inline:.6em .25em}
@@ -355,8 +357,8 @@ figcaption{display:flex;align-items:center;justify-content:center;gap:.3em .95em
  #readBar{font-size:12.5px}
  #work[data-mode=school] #readBar{font-size:12px}
  #work[data-mode=school] #resultStrip{column-gap:.48em}
- #work[data-mode=school] #ductMeter,#ventHelp{padding-inline:.16em}
- #work[data-mode=school] #ductMeter:after,#ventHelp:after{display:none}
+ #work[data-mode=school] #ventHelp{padding-inline:.16em}
+ #work[data-mode=school] #ventHelp:after{display:none}
  #pairRead{font-size:12px}
  #area.compare.lining{flex-direction:column}
  #area.compare.lining figcaption{flex-direction:row;font-size:12px;gap:.3em .73em;line-height:1.35}
@@ -438,6 +440,7 @@ body.projector #stage{padding-block:0}
 <div id="readBar"><div id="doorSet"><span id="doorLegend"><span class="doorOn">開啟</span><span class="doorOff">關閉</span></span>
 <div id="doorSelection" role="group" aria-label="起火層特別安全梯門"><b id="doorFloor"></b><button id="doorOne" type="button">第一道</button><button id="doorTwo" type="button">第二道</button></div>
 <button id="focusPair" type="button" hidden>放大兩道門</button>
+<button id="stairFuel" type="button" hidden>堆放紙箱</button>
 </div><div id="buildingRead" hidden>
  
  <div class="measure"><span>熱釋放率</span><b id="sPower"></b></div>
@@ -446,7 +449,7 @@ body.projector #stage{padding-block:0}
  
  
 </div>
-<div id="resultStrip"><button hidden class="link" id="ductMeter">冷氣閘板</button><button type="button" id="heatTower" class="thermo" hidden></button><span id="heatRoom" class="thermo" hidden></span><div id="ventBar" hidden>
+<div id="resultStrip"><button type="button" id="heatTower" class="thermo" hidden></button><span id="heatRoom" class="thermo" hidden></span><div id="ventBar" hidden>
 <button id="ventHelp" class="link" title="進排風原理、操作紀錄與教學假設">排煙室</button>
 <span id="ventRead"></span>
 <span class="ventMeter" title="點排煙室查看計算假設">積煙<span id="ventLoad"><span id="ventLevel"></span></span></span>
@@ -515,4 +518,4 @@ body.projector #stage{padding-block:0}
 </aside></div>
 <dialog id="modal"><div class="split closeRow"><h2 id="dialogTitle"></h2><button id="close">關閉</button></div><div id="dialogBody"></div></dialog><input type="file" id="reader" accept=".json,application/json" hidden>
 <noscript>這份教材需要用支援 JavaScript 的瀏覽器開啟。</noscript>
-<script src="classroom-73ff83f807.js"></script></body></html>
+<script src="classroom-29e22cc6a2.js"></script></body></html>
