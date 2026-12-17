@@ -1,0 +1,418 @@
+<!DOCTYPE html><html lang="zh-Hant-TW"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="操作防火門與排煙設備，觀察火災時煙層蓄積、跨室及垂直流動。"><meta name="theme-color" content="#123949"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23113644%22%2F%3E%3Cpath%20d%3D%22M14%2051V12h27v39M8%2051h48M14%2025h27M14%2038h27%22%20stroke%3D%22%23e4faf6%22%20stroke-width%3D%224%22%20fill%3D%22none%22%2F%3E%3Cpath%20fill%3D%22%23ff8634%22%20d%3D%22M37%2049c-8-5-4-14%200-18%200%205%204%205%204%205%205-5%205-11%204-14%2014%2012%2015%2028%201%2029Z%22%2F%3E%3C%2Fsvg%3E"><title>防火區劃與煙流模擬器</title>
+<style>
+:root{--ink:#102f44;--sub:#456272;--pale:#edf3f3;--teal:#006d67;--hot:#b43b14;--line:#d5e1e4;--dull:#708992;--pad:clamp(12px,1.65vw,34px)}
+*{box-sizing:border-box}body{margin:0;background:white;color:var(--ink);font:clamp(14px,1.06vw,18px)/1.5 "PingFang TC","Microsoft JhengHei",system-ui,sans-serif;height:100vh;height:100dvh;display:flex;flex-direction:column;font-variant-numeric:tabular-nums}
+button,input,select,summary{font:inherit;cursor:pointer;accent-color:var(--teal);color:inherit}
+button,select{background:white;border:1px solid var(--line);font-weight:640;border-radius:6px;padding:.376em .684em}
+button{white-space:nowrap}select{padding:.37em .23em;max-width:100%;min-width:0}
+button:hover,select:hover{background:#eaf5f3;color:#005b56;border-color:#76b4ad}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #efa72e}
+button:disabled{opacity:.4;cursor:default}
+button.major,button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+button.major:hover{background:#005852;color:white}
+button.link{background:transparent;padding:.38em .45em;border-color:transparent;color:var(--sub)}
+button.link:hover{color:var(--teal);background:var(--pale)}
+[hidden]{display:none!important}p,h1,h2,h3,figure{margin:0}a{color:var(--teal);text-underline-offset:3px}
+.row,header,nav,#tools,#transport,#visualHead,.split,.flow{display:flex;align-items:center;gap:.54em}
+.split{justify-content:space-between}header{padding:0 var(--pad);height:clamp(54px,7.2vh,85px);border-bottom:1px solid var(--line);flex-shrink:0;gap:2.3vw}
+#brand{font-weight:830;font-size:1.37em;white-space:nowrap;letter-spacing:.027em}header nav{height:100%;gap:1.53em}
+nav button{height:100%;border:none;background:none;font-weight:700;border-radius:0;color:var(--sub);border-bottom:3px solid transparent;padding:.42em 0;font-size:1.06em}
+nav button.active{color:var(--teal);border-color:var(--teal)}header .row{margin-left:auto;gap:.24em}
+#work{flex:1;display:grid;grid-template-columns:minmax(0,1fr) clamp(335px,26vw,489px);min-height:0}
+#workspace{min-width:0;min-height:0;display:flex;flex-direction:column;padding:1.15em var(--pad) .78em;gap:.57em}
+#visualHead{justify-content:space-between;flex-shrink:0;flex-wrap:wrap;gap:.3em}
+#number{font-weight:720;color:var(--hot);font-size:1.035em;letter-spacing:.025em}
+h1{font-size:clamp(20px,2.08vw,42px);line-height:1.27;font-weight:795;letter-spacing:.01em}
+#tools{gap:.35em;flex-wrap:wrap}#tools button{padding:.302em .53em}#tools .zoom{font-weight:800;font-size:1.04em}
+#tools select{font-size:.98em}#area{position:relative;flex:1;min-height:155px;min-width:0;display:flex;align-items:stretch;gap:1px}
+figure{min-width:0;position:relative;flex:1;display:flex;flex-direction:column;overflow:hidden}
+figure+figure{border-left:1px solid var(--line)}figure figcaption{text-align:center;font-weight:700;color:var(--teal);font-size:1.07em}
+figure:first-child figcaption{color:var(--hot)}.box{position:relative;flex:1;min-height:0}
+canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+#feedback{font-weight:620;color:var(--sub);font-size:.983em;min-height:1.45em;text-align:center}
+#cues{gap:.21em .55em}#cues:empty{display:none}#cues button{border:0;padding:.2em .33em;background:#edf5f3;font-size:.88em;color:#00685f}#cues button:hover{background:#c9ece5}#timebar{padding-top:.6em;border-top:1px solid var(--line)}#clockRow{display:flex;align-items:center;gap:1em}
+#time{font-size:1.62em;letter-spacing:-.02em;font-weight:750;min-width:4.15em}#seek{flex:1;min-width:30px}
+input[type=range]{height:1.14em;margin:0;min-width:0}#end{font-size:.9em;color:var(--sub)}
+#transport{justify-content:space-between;flex-wrap:wrap;padding-top:.38em}#transport .row{gap:.34em}
+#transport button{padding:.43em .72em}#play{min-width:6.4em}
+#speednote{font-size:.924em;color:var(--sub)}
+#caution{font-size:.852em;color:var(--sub);flex-shrink:0}#caution strong{color:#9a3e1c}
+aside{padding:1.02em 1.11em 1.48em;border-left:1px solid var(--line);background:#f8fbfb;overflow-y:auto;scrollbar-width:thin;overscroll-behavior:contain}
+#chooser{display:flex;align-items:center;gap:.32em}#chooser select{flex:1;font-size:1.04em;font-weight:730}#chooser button{padding:.35em .534em}
+#lessonLine{color:var(--sub);padding:.7em 0 .85em}
+aside h2,aside summary{font-size:1.024em;font-weight:760}aside h2{margin:.3em 0 .47em}
+#params{display:grid;grid-template-columns:.78fr 1.48fr;gap:.64em;margin-bottom:.44em}
+#params label, .field{display:flex;flex-direction:column;gap:.2em}
+#params select{width:100%;font-size:.974em}
+#metrics{border:1px solid var(--line);background:white;border-radius:8px;margin:.812em 0;padding:.72em .75em}
+#live,#wetResult{font-size:1.056em;font-weight:720;color:var(--teal)}
+#nums{display:grid;grid-template-columns:1fr 1fr;gap:.65em;margin-top:.36em}
+#nums b{font-size:1.135em;font-weight:740;display:block;color:var(--ink)}
+#nums span,#metrics small{color:var(--sub);font-size:.895em}
+#nums label{line-height:1.46}
+#listTimes{font-weight:700;color:var(--teal);padding:.35em 0 0}
+#compare{width:100%;padding:.536em .32em;margin:.63em 0 0}
+details{border-top:1px solid var(--line);padding:.74em 0}summary{font-weight:720}details p{margin:.36em 0;color:var(--sub)}
+#rates label{display:grid;align-items:center;grid-template-columns:3.75em minmax(10px,1fr) 5.38em;gap:.55em;margin-top:.59em}#rates output{text-align:right;font-weight:715}
+#rates input{width:100%}.muted,.hint{font-size:.9em;color:var(--sub)}.hint{margin:.51em 0 .49em}
+.check{display:flex;align-items:center;gap:.49em;cursor:pointer;padding:.467em .055em;border-bottom:1px solid #e0e9ea}
+.check input{appearance:none;width:1.99em;height:1.17em;border-radius:1em;display:inline-block;background:#97aeaf;margin:0;position:relative;flex-shrink:0}
+.check input:checked{background:#c6481b}.check input:after{content:'';width:.856em;height:.856em;border-radius:50%;position:absolute;top:.154em;left:.159em;background:white}.check input:checked:after{left:.972em}
+.check span{font-weight:620;color:#156960}.check input:checked+span{color:#ac3b12}
+#pathBox .split{margin-top:.66em}#pathBox .split button{font-size:.91em;color:var(--teal)}
+#extras{margin-top:.54em}.wide{width:100%}#deckHead{padding-top:.54em}
+#boatFoot{border-top:1px solid var(--line);padding-top:1em;margin-top:1em}
+#sectionLaw{margin-top:.6em;white-space:normal}
+dialog{color:var(--ink);background:white;width:min(785px,94vw);padding:0 1.55em 1.45em;border:0;max-height:88vh;border-radius:12px;box-shadow:0 20px 80px #0c203e44;font-size:clamp(15px,1.08vw,19px)}
+dialog::backdrop{background:#112e42a3}
+dialog .closeRow{padding:1em 0 .7em;position:sticky;top:0;background:#fff;z-index:1;border-bottom:1px solid var(--line)}
+dialog h2{font-size:1.35em}dialog h3{color:var(--teal);font-size:1.12em;margin:.85em 0 .35em}
+dialog p{margin:.65em 0;line-height:1.7}dialog table{width:100%;border-collapse:collapse;text-align:left}
+td,th{padding:.37em .42em;border-bottom:1px solid var(--line)}th{color:var(--teal)}dialog td button{font:inherit;font-weight:650;color:var(--teal);padding:.2em .44em}
+dialog button{white-space:normal}dialog details+details{margin:0}dialog summary{color:var(--teal)}
+#more .flow,.flow{display:flex;flex-wrap:wrap}#dialog .foot{font-size:.91em;color:var(--sub)}
+body.projector #work{grid-template-columns:1fr}body.projector aside{display:none}body.projector #workspace{padding-top:.55em}body.projector h1{font-size:clamp(24px,2.12vw,40px)}body.projector #caution{text-align:center}
+@media(min-width:1600px){#workspace{gap:.72em}}
+@media(max-height:790px){#workspace{gap:.27em;padding-top:.52em;padding-bottom:.38em}header{height:48px}#timebar{padding-top:.25em}#transport button{padding:.26em .59em}#transport{padding-top:.05em}#clockRow{gap:.55em}#lessonLine{padding:.48em 0}#feedback{font-size:.908em}#params{gap:.3em}#metrics{margin:.44em 0;padding:.48em .62em}#time{font-size:1.43em}.check{padding:.39em .055em}details{padding:.58em 0}}
+@media(max-width:1160px){#work{grid-template-columns:minmax(0,1fr) 311px}aside{padding:.75em}.row,.split,header{gap:.39em}header nav{gap:1em}#brand{font-size:1.15em}#number{font-size:.946em}#transport{gap:.26em}#speednote{font-size:.862em}#tools{gap:.19em}header .link{padding:.26em .368em}#workspace{padding-left:12px;padding-right:12px}}
+@media(max-width:895px){body{height:auto;display:block}header{height:auto;min-height:46px;flex-wrap:wrap;gap:.15em 1em;padding:.3em 12px}header nav{gap:.91em;height:2.71em}#work{display:flex;flex-direction:column}#brand{font-size:1.13em}#workspace{padding:.64em 12px;gap:.5em}#area{flex:auto;height:clamp(300px,66vh,86vw);min-height:260px}#area.compare{height:clamp(570px,94vh,164vw);flex-direction:column}
+figure+figure{border-left:none;border-top:1px solid var(--line)}aside{border:0;border-top:1px solid var(--line);overflow:visible;padding:1em 1.1em 2em}#visualHead{align-items:center;gap:.53em}#tools button{padding:.28em .53em}#area.small{height:clamp(257px,56vw,421px)}#area.small.compare{height:clamp(473px,102vw,865px)}#extras{margin-top:.54em}#time{font-size:1.3em}#transport{gap:.38em}#speednote{font-size:.912em}#caution{font-size:.91em}body.projector #area{height:64dvh}#feedback{text-align:left}#transport button{padding:.33em .53em}}
+@media(max-width:568px){header .row{gap:.21em;justify-content:flex-start;flex-wrap:wrap;margin:0}header{gap:0 1em}#brand{font-size:1.16em}#tools{font-size:.94em}#brand{letter-spacing:0}#tools .zoom{display:none}#timebar #transport .slim{display:none}#transport button{font-size:.948em}h1{font-size:1.36em}#modal{padding:0 .87em 1.1em}.row{gap:.29em}#clockRow{gap:.4em}#end{font-size:.92em}dialog td,dialog th{font-size:.9em;padding:.3em .18em}}
+
+:root{--ink:#202c34;--sub:#47575a;--teal:#146963;--line:#d9e1df;--hot:#ad3913;--pale:#eff4f2}
+aside{background:#f8f9f8}
+header,header nav{gap:clamp(9px,1.27vw,26px)}
+#number{color:var(--teal);font-size:1.01em}
+#tools{gap:.12em}
+#tools button{font-size:.932em;padding:.35em .55em}
+#tools #setPoint{color:#ad3913;margin-right:.51em;background:#fff;border-color:#e1b396}
+#tools #setPoint[aria-pressed=true]{background:#ae3909;color:white}
+#newSide button,#newSide select{font-size:.974em}
+#units{font-weight:730;flex:1;font-size:1.073em}
+#newSide .navScroll{gap:.27em}
+#newSide .navScroll button{padding:.32em .618em}
+#fastChoices{display:grid;grid-template-columns:repeat(2,1fr);gap:.308em;margin:.65em 0 .98em}
+#fastChoices button{font-size:.938em;padding:.358em .23em}
+#newSide .link{font-size:.919em;padding:.261em 0;color:var(--teal);font-weight:680}
+#choosePos{padding-left:.55em}
+#newSide h2{font-size:1em;margin:.22em 0}
+#fireGroup{font-size:.955em}
+#hotSource:checked+span{color:var(--ink)}
+#switchControls .split{padding:.36em 0;border-bottom:1px solid var(--line);gap:.223em}
+#switchControls b{font-weight:620;flex:1}
+#switchControls button{font-size:.87em;padding:.23em .493em}
+#switchControls button.hazard[aria-pressed=true]{color:#9f3309;border-color:#d69370;background:#fff4ec}
+#contrast{padding:.56em .31em;margin:.846em 0 .49em}
+#fuel,#sample{margin:.54em 0}
+#fuel button,#sample button{flex:1;font-size:.936em;padding:.39em .29em}
+#sequence{margin-top:.418em}
+#sequenceRows button{border:0;border-radius:0;border-bottom:1px solid var(--line);background:none;display:flex;justify-content:space-between;text-align:left;font-weight:550;color:#546166;white-space:normal;width:100%;min-height:2.15em;padding:.328em .22em;font-size:.97em;gap:.43em;align-items:baseline}
+#sequenceRows button:disabled{cursor:default;opacity:1}
+#sequenceRows button:hover:enabled{background:#eaf1ed}
+#sequenceRows .past{font-weight:660;color:var(--teal)}
+#sequenceRows .here{color:var(--hot);font-weight:760}
+#sequenceRows b{white-space:nowrap}
+#teachNote{margin:.77em 0 .6em;color:#455659;line-height:1.65;font-size:.96em}
+#deeper,#resetCase{margin:.24em 0}
+#newSide{margin-bottom:.7em}
+#feedback{font-size:1.02em;font-weight:680}
+#caution{font-size:.85em}
+#area.picker canvas{cursor:crosshair}
+#cues{min-height:0;gap:.18em .43em}
+#cues button{padding:.24em .49em;font-size:.907em}
+#time{font-size:1.463em}#lessonLine{font-size:.995em}
+@media(max-width:1220px){header,header nav{gap:.735em}header .link{font-size:.955em}#tools{font-size:.952em}#brand{font-size:1.12em}}
+@media(max-width:1100px){header{flex-wrap:wrap;height:auto;gap:0 .824em;min-height:52px;padding-block:.29em}header nav{min-height:2.71em}header .row{flex-wrap:wrap;margin:.14em 0 .14em auto}#visualHead{gap:.23em}#number{font-size:.907em}#tools button{padding:.31em .371em}}
+@media(max-width:895px){header nav{height:auto;max-width:100%;gap:1em}#area.small{height:clamp(247px,61vw,530px)}#area.small.compare{height:clamp(537px,111vw,895px)}#area.compare{height:clamp(515px,137vw,990px)}#newSide{max-width:780px;margin:0 auto}#visualHead{flex-wrap:wrap}#clockRow{gap:.396em}}
+@media(max-width:630px){header nav{order:2;flex:1 0 100%;font-size:.92em;justify-content:space-between}header .row{flex-wrap:wrap;gap:.1em;margin:0 0 0 auto;font-size:.897em}#brand{font-size:1em}#transport{flex-wrap:wrap}#tools{flex-wrap:wrap}#tools #camera{max-width:11em}#feedback{font-size:.959em}#caution{font-size:.861em}#workspace{padding:.56em 10px}#cues button{font-size:.833em}}
+@media(max-height:730px) and (min-width:896px){#newSide{font-size:.966em}#fastChoices{margin:.44em 0 .63em}#contrast{margin:.52em 0}#workspace{gap:.18em}#number{font-size:.93em}#cues button{padding:.164em .32em;font-size:.856em}#work{grid-template-columns:minmax(0,1fr) 318px}body.projector #work{grid-template-columns:1fr}#time{font-size:1.235em}}
+#gateBar{display:flex;align-items:center;gap:.48em;min-width:0;flex-wrap:wrap;padding:0;margin:.06em 0 0;font-size:.94em;line-height:1.4}
+#gateInfo{font-weight:600;color:var(--sub);flex:1 1 14.5em;min-width:0}
+#gateInfo.active{color:var(--teal);font-weight:720}
+#gateActions,#gateAll{display:inline-flex;align-items:center;gap:.34em;flex-wrap:wrap}
+#gateBar select,#gateBar button{border-radius:5px;padding:.3em .65em;font-size:1em;line-height:1.4}
+#gateBar select{padding:.28em .18em;background:#f7fafa}
+#gateBar #gateShut{color:var(--teal)}
+#gateBar #gateOpen{color:var(--hot)}
+#gateBar #gateUndo{border-color:transparent;color:var(--sub)}
+#gateFocus{position:absolute;z-index:2;pointer-events:none;border:2px solid #08766c;background:rgba(18,129,117,.09);box-shadow:0 0 0 1.5px #ffffffe0;border-radius:6px}
+#gateFocus.gateGroup{border-style:dashed;background:rgba(18,129,117,.055)}
+#gateBar button:disabled{opacity:.51}
+#gateBar #gateUndo:disabled{opacity:.43}
+@media(max-width:660px){#gateBar{gap:.35em}#gateInfo{flex:1 1 100%;font-size:.98em}#gateBar button{padding:.42em .55em}#gateBar select{padding:.37em .12em}}
+@media(max-height:780px) and (min-width:896px){#workspace{gap:.37em}#gateBar{font-size:.9em}}
+#ventBar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.3em .56em;padding:.19em 0;color:var(--sub);font-size:.918em}
+#ventBar button,#ventBar select{padding:.27em .54em;border-radius:5px}
+#ventBar select{padding:.26em .14em}
+#ventBar #ventHelp{border:0;font-weight:700;color:var(--ink);padding:.22em .18em}
+#ventHelp:after{content:'ⓘ';font-size:.87em;margin-left:.37em}
+#ventRead{font-weight:710;white-space:nowrap}
+#ventRead.active{color:var(--teal)}
+#ventLoad{height:6px;width:clamp(40px,5vw,84px);background:#e4ecec;overflow:hidden;border-radius:1px}
+#ventLevel{display:block;width:0%;height:100%;background:#52656d}
+.ventMeter{display:inline-flex;align-items:center;gap:.36em;font-size:.93em;white-space:nowrap}
+@media(max-width:1120px) and (min-width:896px){.ventMeter{display:none}#ventBar{gap:.25em}#ventBar button{padding:.22em .45em}}
+@media(max-width:660px){#ventBar{gap:.38em .46em}#ventRead{font-size:.96em}#ventBar button,#ventBar select{padding:.42em .42em}}
+/* Drawings are the primary controls. The teaching panel is optional. */
+#work{grid-template-columns:minmax(0,1fr);position:relative}
+#side:not([hidden]){position:absolute;right:0;top:0;bottom:0;width:clamp(345px,30vw,498px);max-width:100%;z-index:14;overflow:auto;background:#fbfdfd;box-shadow:-9px 2px 25px #132e4213;padding-top:0}
+#drawerTop{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:3;background:#fbfdfd;border-bottom:1px solid var(--line);padding:.6em 0}
+#drawerTop h2{font-size:1.14em}
+#drawerTop button{color:var(--teal)}
+#side .utility{font-size:.94em;gap:.4em;margin:.7em 0}
+#side .utility .link{padding:.2em .29em}
+#advStairs,#advAir{padding:.68em 0;border-top:1px solid var(--line)}
+#advStairs h2,#advAir h2{margin-bottom:.45em}
+#advStairs select,#advAir select{width:auto}
+#advStairs button,#advAir button,#advAir select{padding:.32em .46em}
+#openPanel[aria-expanded=true]{background:var(--teal);color:#fff}
+#workspace{gap:.47em;padding-top:.79em;padding-bottom:.64em;overflow:auto}
+#visualHead{display:flex;align-items:center;justify-content:space-between;gap:.44em 1em;flex-wrap:wrap}
+#routeBar{display:flex;align-items:center;gap:1em;flex:1;min-width:0}
+#number{font-weight:590;color:#506672;font-size:.94em;line-height:1.4}
+#chapterChoice,#lessonChoice{max-width:100%;flex:0 1 auto}
+#chapterChoice .navScroll,#lessonChoice #chooser{display:flex;gap:.29em;align-items:center}
+#chapterChoice select,#lessonChoice select{width:auto;flex:none;max-width:min(48vw,20em);font-size:1em;color:#00665f;border:0;padding:.18em .28em;background:transparent;font-weight:730}
+#routeBar button{padding:.18em .39em;border-color:transparent;line-height:1.1;font-size:1.36em;background:transparent;color:var(--sub)}
+#routeBar button:hover{background:var(--pale);color:var(--teal)}
+#tools{gap:.45em}
+#tools button,#tools select,#tools #setPoint{margin:0;padding:.36em .65em;border:1px solid var(--line);font-size:.934em;font-weight:630;color:var(--ink);background:#fff}
+#tools select{padding-inline:.3em}
+#tools #setPoint[aria-pressed=true]{color:#fff;background:var(--hot)}
+#tools #inkTab[aria-pressed=true],#tools #solidTab[aria-pressed=true]{display:none}
+#tools #pairKind.paired{background:#e7f5f2;color:#085b56;border-color:#b6dcd4}
+#gateBar{min-height:1.62em;flex-wrap:nowrap;padding:0;gap:.48em}
+#gateInfo{color:#536872;font-size:1em;font-weight:545;line-height:1.43}
+#gateInfo.active{color:var(--teal)}
+#gateBar #gateUndo{font-weight:600;margin-left:auto;padding:.14em .38em;color:var(--teal)}
+#gateBar #gateUndo:disabled{visibility:hidden}
+
+#gateFocusB{position:absolute;z-index:2;pointer-events:none;border:2px solid #08766c;background:rgba(18,129,117,.09);box-shadow:0 0 0 1.5px #ffffffe0;border-radius:6px}
+#gateFocusB.gateGroup{border-style:dashed}
+#resultStrip{display:flex;justify-content:center;align-items:center;gap:.61em 1.3em;flex-wrap:wrap}
+#resultStrip #ventBar{display:flex;padding:0;gap:.58em}
+#ventBar #ventHelp{padding:0;background:none}
+#feedback{font-size:1em;line-height:1.5;max-width:96%}
+#timebar #cues{display:none}
+#pageNav{display:none}
+#timebar{padding-top:.41em}
+#transport{padding-top:.2em}
+#transport .slim{display:none}
+#transport .row{gap:.59em}
+#transport button{padding:.3em .86em}
+#time{font-size:1.23em}
+#area{min-height:225px}
+#caution{font-size:.89em;font-weight:450;line-height:1.42}
+#workspace h1{font-size:clamp(23px,2.03vw,38px);letter-spacing:.008em;line-height:1.26}
+body.projector #openPanel,body.projector #side,body.projector #brand{display:none!important}
+@media(min-width:1380px){#workspace{padding-left:3vw;padding-right:3vw}#area{min-height:269px}}
+@media(min-width:896px) and (max-height:755px){#workspace{gap:.23em;padding-top:.41em}#timebar{padding-top:.13em}#area{min-height:194px}#workspace h1{font-size:clamp(21px,1.76vw,30px)}#resultStrip{font-size:.922em}#gateInfo{font-size:.966em}}
+@media(max-width:1180px){#number{display:none}#routeBar{flex:auto}#routeBar select{max-width:36vw}#ventBar .ventMeter{display:none}#resultStrip{gap:.12em .93em}#side:not([hidden]){width:367px}}
+@media(max-width:895px){#side:not([hidden]){position:fixed;top:0;right:0;bottom:0;width:min(92vw,405px);max-height:100dvh}#workspace{padding-inline:14px;overflow:visible}#visualHead{gap:.35em}#routeBar{flex:0 1 auto}#chapterChoice select,#lessonChoice select{max-width:min(61vw,20em)}#tools{gap:.24em}#tools button,#tools select,#tools #setPoint{font-size:.94em;padding:.34em .45em}#gateInfo{flex:1 1 0}#area{height:clamp(321px,63vw,527px);min-height:270px}#area.small{height:clamp(210px,61vw,520px);min-height:205px}#area.compare{height:clamp(600px,142vw,998px)}#area.compare.small{height:clamp(430px,106vw,870px)}#workspace h1{font-size:clamp(20px,3.22vw,28px)}#feedback{font-size:.955em}}
+@media(max-width:620px){#workspace{gap:.44em}#tools{width:100%;justify-content:flex-start}#routeBar{width:100%}#routeBar>div{width:100%}#routeBar .navScroll,#routeBar #chooser{justify-content:space-between}#chapterChoice select,#lessonChoice select{max-width:72vw;text-align:center}#tools select{max-width:37vw}#brand{font-size:1.1em}#visualHead{justify-content:flex-start}#timebar #transport .row{flex-wrap:nowrap;gap:.34em}#transport button{padding:.29em .65em}#speednote{font-size:.8em}#transport{gap:.28em}#gateInfo{font-size:.94em}}
+#seekBox{display:flex;align-items:center;position:relative;flex:1;min-width:30px;margin-block:2px}
+#seekBox #seek{width:100%;margin:0}
+#eventTicks{pointer-events:none;position:absolute;left:8px;right:8px;bottom:-3px;height:5px}
+#eventTicks i{position:absolute;width:3px;height:5px;background:#bf4d1c;border-radius:2px;transform:translateX(-1px)}
+#historyTray{padding:.74em 0;border-bottom:1px solid var(--line)}
+#historyTray p{color:var(--sub);font-size:.91em;line-height:1.56;margin:.41em 0}
+#historyTray h2{margin:0}#historyTray .split{justify-content:space-between}
+#historyLog{max-height:23vh;overflow:auto}
+#historyLog button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);padding:.47em .3em;font-size:.92em;font-weight:500}
+#historyLog button b{display:inline-block;min-width:5em;color:var(--teal)}
+#tools #detailLink{color:var(--teal);background:#edf7f5;border-color:#abcac4}
+#demoBox{padding:.62em 0 .72em;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#demoBox h2{margin:0 0 .3em}
+#demoBox p{font-size:.91em;color:var(--sub);margin-top:.4em}
+#demoPlan{color:#006761;border-color:#a6d1ce}
+#gateActions{margin-left:auto;flex-wrap:nowrap}
+#gateInfo{min-width:0;overflow-wrap:anywhere}
+#leaveDemo{font-size:.94em;font-weight:720;padding:.16em .35em}
+#eventTicks .stop{height:7px;bottom:10px;background:var(--teal);width:2px}
+#time,#end{font-variant-numeric:tabular-nums;white-space:nowrap}
+#play{min-width:5.06em}
+#area.compare figcaption{line-height:1.35;padding:0 .35em .35em}
+#area.compare figure:first-child figcaption{color:#a23f18}
+#area.compare #ref figcaption{color:#00665f}
+#area.compare figure{min-height:0}
+#area canvas:focus-visible{outline:2px solid var(--teal);outline-offset:-2px}
+#gateActions #gateUndo:disabled{display:none}
+#side{overscroll-behavior:contain}
+#transport .row{min-width:0;flex-wrap:wrap}
+@media(min-width:896px){
+ #area{min-height:205px}
+ body.projector header{position:absolute;top:7px;right:var(--pad);width:auto;height:auto;min-height:0;border:0;background:transparent;z-index:4;padding:0}
+ body.projector header nav,body.projector #visualHead{display:none!important}
+ body.projector #workspace{gap:.28em;padding:10px 1.6vw .45em}
+ body.projector #workspace h1{margin-right:6em;font-size:clamp(24px,2.26vw,44px)}
+ body.projector #workspace #resultStrip{font-size:1.14em;line-height:1.4}
+ body.projector #gateInfo,body.projector figcaption{font-size:1.14em}
+ body.projector #speednote{font-size:.95em}
+ body.projector #caution{font-size:.9em}
+ body.projector #workspace #timebar{padding-top:.12em}
+}
+@media(max-width:895px){
+ #area.compare,body.projector #area.compare{height:clamp(545px,145vw,980px)}
+ #area.compare.small,body.projector #area.compare.small{height:clamp(475px,136vw,912px)}
+ #gateBar{flex-wrap:wrap}
+ #gateBar #gateInfo{flex:1 1 61%}
+ #gateActions:has(>button:not([hidden])){margin-left:auto}
+ #timebar{background:white}
+}
+@media(max-width:620px){
+ #area.compare figcaption{font-size:1em}
+ header nav{gap:.35em}
+ header nav button{padding-inline:.04em;font-size:clamp(12px,3.28vw,16px)}
+ #timebar #transport .row{gap:.32em;flex-wrap:wrap}
+ #transport #speednote{line-height:1.35}
+ #gateActions{gap:.15em}
+ #gateBar:has(#leaveDemo:not([hidden])) #gateInfo{flex-basis:52%}
+ #area .box{touch-action:none}
+}
+
+.labNav{font-size:1.05em;line-height:1.25;white-space:nowrap;font-weight:730;text-decoration:none;color:var(--teal)}.labNav:hover{text-decoration:underline}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg width='16' height='10' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2 2l5 5 5-5' stroke='%233c646a' stroke-width='1.8' fill='none'/%3E%3C/svg%3E");background-position:calc(100% - 6px) 52%;background-size:13px;background-repeat:no-repeat;padding-left:.6em;padding-right:1.75em!important}
+select:hover{background-color:#edf7f6}
+#buildingRead{border-block:1px solid #cddfdc;background:#f4f8f8;padding:.46em 1.25em;display:flex;gap:clamp(10px,2.5vw,52px);align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.measure{display:flex;flex-direction:column;line-height:1.36;white-space:nowrap;font-size:1em;min-width:6em}
+.measure span{font-size:.91em;color:#46636e}.measure b{font-size:1.23em;font-weight:760}.measure.depth b{color:#006963}
+.chart svg{height:2.85em;display:block}.meterActions{display:flex;align-items:center;gap:.56em}.meterActions button{font-size:.96em}#watchSmoke{color:#006963;border-color:#83ada7}
+#fireGroup{display:none!important}#powerSet{margin-top:.32em}#ignSet>p{font-size:.94em;margin:.45em 0 .8em}
+body.projector .meterActions{display:none}
+@media(max-height:770px) and (min-width:896px){#buildingRead{padding:.22em 1em}.measure b{font-size:1.12em}}
+@media(max-width:1000px){#buildingRead{gap:1em;justify-content:space-around}.meterActions{gap:.22em}.chart{display:none}}
+@media(max-width:790px){#boxSize,#sourceArea{display:none}#buildingRead .measure:first-child{display:none}#buildingRead{padding:.42em .5em;gap:6px}.measure{min-width:5.6em}.meterActions{flex-direction:column-reverse}.meterActions button{padding:.23em .35em;font-size:.88em}}
+@media(max-width:620px){header nav{gap:.1em!important}header nav button,.labNav{font-size:clamp(12px,3.37vw,16px)!important}.measure span{font-size:.88em}.measure b{font-size:1.04em}.measure{min-width:4.94em}#buildingRead{gap:.25em}}
+@media(max-width:364px){.meterActions #watchSmoke{display:none}.measure{min-width:4.55em}}
+#viewRail,#orbitBar,#doorSet,#doorSelection,.modeStrip,.zoomStrip,#doorLegend{display:flex;align-items:center;gap:.35em}
+#viewRail{justify-content:space-between;flex-wrap:wrap;gap:.38em 1em;font-size:clamp(13px,1vw,16px);font-variant-numeric:tabular-nums}
+#viewRail button{font:inherit;font-weight:600;letter-spacing:0;min-height:2.24em;padding:.29em .58em;background:transparent;color:#28434d;border:1px solid transparent;white-space:nowrap;line-height:1}
+#viewRail button:focus-visible{outline:2px solid #1e649d;outline-offset:2px}
+#viewRail button:hover{background:#e2ebec}
+#orbitBar,#doorSet{flex-wrap:wrap}
+.modeStrip,.zoomStrip{gap:0;background:#eff3f4;border-radius:7px;padding:2px}
+#orbitBar .modeStrip [aria-pressed=true]{background:#163d4b;color:white;border-radius:5px}
+#orbitBar #orbitPlus,#orbitBar #orbitMinus{min-width:2.09em;padding:0}
+#orbitScale{width:3.6em;text-align:center;color:#183742;font-weight:650}
+#orbitAngles,#orbitHint{color:#4a6369;margin-left:.54em;font-size:.94em}
+#orbitAngles{min-width:8.2em}
+#doorFloor:empty{display:none}
+#doorSelection{margin-left:.56em}
+#doorLegend{font-weight:750;gap:.76em}
+#doorLegend .doorOn,#doorSet .unlatched{color:#b84904}
+#doorLegend .doorOff,#doorSet .latched{color:#006d72}
+#doorSet .doorState{font-weight:750;background:transparent;border:0;padding-inline:.45em}
+#doorSet .doorState:hover{text-decoration:underline;text-underline-offset:.22em}
+#doorSet #focusPair{border-color:#b5c8cd}
+#doorSet button:hover{filter:brightness(.94)}
+#viewRail:has(#orbitBar[hidden]):has(#doorLegend[hidden]){display:none}
+@media(max-width:1279px){#orbitHint{display:none}}
+@media(max-width:945px){#orbitAngles{display:none}}
+@media(max-width:790px){#viewRail{gap:.3em;font-size:13px}#viewRail button{padding-inline:.42em}#viewRail #doorSelection{margin-left:0}#doorSet{gap:.28em}#doorLegend{font-size:.92em;gap:.39em}#orbitBar{gap:.16em}}
+@media(pointer:coarse){#viewRail button{min-height:38px}#viewRail #orbitPlus,#viewRail #orbitMinus{min-width:38px}}
+@media(max-height:760px) and (min-width:940px){#viewRail button{min-height:2.04em}}
+</style></head>
+<body>
+<header><div id="brand">防火區劃</div><nav><button id="unitTab" class="active">主題剖面</button><button id="schoolTab">16 層全棟</button><button id="boatTab">船舶分艙</button></nav>
+<div class="row"><button id="openPanel" aria-controls="side" aria-expanded="false">模擬設定</button><button id="project" class="link">投影模式</button></div></header>
+<div id="work"><main id="workspace">
+<div id="visualHead"><div id="routeBar"><div id="chapterChoice"><div class="split navScroll"><button id="unitPrev" aria-label="上一個主題">‹</button><select id="units" aria-label="主題剖面"></select><button id="unitNext" aria-label="下一個主題">›</button></div>
+</div><div id="lessonChoice" hidden><div id="chooser"><button id="prev" aria-label="上一個情境">‹</button><select id="lesson" aria-label="教學情境"></select><button id="next" aria-label="下一個情境">›</button></div>
+</div><div id="number">建築剖面　16 層</div></div><div id="tools"><button id="detailLink" hidden>放大看膨脹封堵</button><button id="manualFlash" hidden>示範閃燃</button><button id="liningChange" hidden>換牆面</button><button id="setPoint">選起火點</button><button id="inkTab">切換單線圖</button><button id="solidTab">切換立體圖</button><select id="camera" aria-label="觀察角度"></select><select id="pairKind" aria-label="單圖或情境對照"></select></div></div>
+<h1 id="title">教室、排煙室與梯間依序相連</h1>
+<div id="gateBar" hidden>
+<p id="gateInfo" role="status" aria-live="polite"></p>
+<div id="gateActions"><button id="leaveDemo" class="link" hidden>返回原情境</button>
+<button class="link" id="returnFloor" hidden>回到全棟</button><button id="gateUndo" title="復原上一次圖上操作（⌘ / Ctrl + Z）" disabled>復原</button>
+</div></div>
+<div id="viewRail">
+<div id="orbitBar" role="group" aria-label="鏡頭控制">
+<div class="modeStrip">
+<button type="button" id="orbitPan" aria-pressed="true">平移</button>
+<button type="button" id="orbitRotate" aria-pressed="false">旋轉</button>
+</div>
+<div class="zoomStrip"><button type="button" id="orbitMinus" aria-label="縮小">−</button><span id="orbitScale">100%</span><button type="button" id="orbitPlus" aria-label="放大">＋</button></div>
+<button type="button" id="orbitFront">正視</button><button type="button" id="orbitHome">復位</button>
+<span id="orbitAngles"></span><span id="orbitHint"></span>
+</div>
+<div id="doorSet"><span id="doorLegend"><span class="doorOn">開啟</span><span class="doorOff">關閉</span></span>
+<div id="doorSelection" role="group" aria-label="起火層特別安全梯門"><b id="doorFloor"></b><button id="doorOne" type="button">第一道</button><button id="doorTwo" type="button">第二道</button></div>
+<button id="focusPair" type="button" hidden>放大兩道門</button>
+</div></div>
+<div id="area"><figure><figcaption hidden id="capA">目前設定</figcaption><div class="box" id="box"><canvas id="cv" aria-label="預設拖曳平移，選旋轉後拖曳轉動模型。可用滾輪或雙指縮放。點選圖中元件或標示切換狀態。"></canvas><div hidden aria-hidden="true" id="gateFocus" class="selectionBox"></div></div></figure>
+<figure id="ref" hidden><figcaption id="capB">對照情境</figcaption><div class="box"><canvas id="cvB" aria-label="同步對照模型，可直接點選部位"></canvas><div hidden aria-hidden="true" id="gateFocusB" class="selectionBox"></div></div></figure></div>
+<div id="buildingRead" hidden>
+ <div class="measure"><b id="sourceArea"></b><span id="boxSize"></span></div>
+ <div class="measure"><span>熱釋放率</span><b id="sPower"></b></div>
+ <div class="measure"><span>熱煙層體積</span><b id="sVolume"></b></div>
+ <div class="measure depth"><span>煙層離地</span><b id="sLevel"></b></div>
+ <div class="chart" title="起火空間的煙層離地高度，橫向為最近 90 秒"><svg viewBox="-3 -2 141 44" aria-label="煙層離地高度隨時間變化" role="img"><path d="M0 2H135 M0 36H135" stroke="#b3c8c7" stroke-width="1"/><path id="curveArea" fill="#314a5a" opacity=".17"/><path id="curveLine" stroke="#006963" fill="none" stroke-width="2.2"/><circle id="curveTip" r="3.5" fill="#006963"/></svg></div>
+ <div class="meterActions"><button class="link" id="physics">計算依據</button><button id="watchSmoke">分段看蓄煙</button></div>
+</div>
+<div id="resultStrip"><div id="ventBar" hidden>
+<button id="ventHelp" class="link" title="進排風原理、操作紀錄與教學假設">排煙室</button>
+<span id="ventRead"></span>
+<span class="ventMeter" title="點排煙室查看計算假設">積煙<span id="ventLoad"><span id="ventLevel"></span></span></span>
+</div>
+<p id="feedback">正在載入模擬器</p></div>
+<section id="timebar"><div id="clockRow"><b id="time">0.0 秒</b><div id="seekBox"><div id="eventTicks" aria-hidden="true" hidden></div><input id="seek" type="range" aria-label="示範時間軸" step=".1" min="0" max="80" value="0"></div><span id="end">80 秒</span></div>
+<div id="cues" class="flow"></div><div id="transport"><div class="row"><button class="major" id="play">播放</button><button id="zero">從頭播</button><button id="stepBack" class="slim">−1 秒</button><button id="stepAhead" class="slim">＋1 秒</button><select id="rate" aria-label="播放倍率"><option value="0.1">0.1 倍</option><option value="0.25">0.25 倍</option><option value="0.5">0.5 倍</option><option value="1" selected>1 倍</option><option value="2">2 倍</option><option value="4">4 倍</option><option value="8">8 倍</option><option value="12">12 倍</option><option value="24">24 倍</option><option value="48">48 倍</option></select></div><span id="speednote"></span></div>
+</section>
+<div class="split" id="pageNav" hidden><button id="prev2">上一個情境</button><button id="flip">對照分隔</button><button id="next2">下一個情境</button></div>
+<p id="caution"></p></main>
+<aside id="side" hidden aria-label="模擬設定">
+<div id="drawerTop"><h2>模擬設定</h2><button id="dismissTools" class="link" aria-label="收起模擬設定">收起</button></div>
+<div class="flow utility"><button class="link" id="law">原理與法規</button><button class="link" id="guide">講師手冊</button><button class="link" id="save">備課與匯出</button><button class="link" id="fs">全螢幕</button></div>
+<div class="flow utility"><button hidden id="minus" aria-label="縮小" class="zoom">－</button><button hidden id="plus" aria-label="放大" class="zoom">＋</button><button hidden id="home">復位</button><button id="markers" aria-pressed="true">標示</button><button id="smoke" aria-pressed="true">煙流</button></div>
+<section id="demoBox"><h2>分段示範</h2><select id="demoPlan" class="wide" aria-label="選擇分段示範"></select><p>按「下一段」或空白鍵，在關鍵畫面自動暫停。點圖改變條件後，改為自由操作。</p></section>
+<section id="historyTray" hidden><div class="split"><h2>操作紀錄</h2><button id="blankRun" class="link">沿用現況，從零開始</button></div><p>點紀錄可跳到當時。倒帶後再操作，會取代這張圖後續的操作。從零開始會保留目前分隔，清除操作紀錄。</p><div id="historyLog"></div></section><div id="advAir" hidden><h2>機械進排風</h2><div class="flow"><select id="ventMode" aria-label="排煙模式，變更時重設啟停紀錄"><option value="auto">自動連動</option><option value="off">全程停用</option><option value="history" id="ventReplay" hidden disabled>手動紀錄</option></select>
+<button id="ventNow">現在啟動</button><button id="ventMatch">排煙對照</button></div></div>
+<div id="advStairs" hidden><h2>整座梯間</h2><div id="gateAll">
+<select id="gateStair" aria-label="選擇要整座切換的樓梯">
+<option value="all">三座安全梯</option><option value="safe">室內安全梯</option><option value="special">特別安全梯</option><option value="outdoor">戶外安全梯</option><option value="open">一般樓梯</option>
+</select>
+<button id="gateOpen">全開</button><button id="gateShut">全關</button>
+</div>
+</div>
+
+<div id="newSide">
+<div id="fastChoices"></div>
+<div id="ignSet"><h2>火源設定</h2><select id="powerSet" class="wide" aria-label="火源設定，改變後將從零開始"><option value="std">固定 300 kW</option><option value="low">固定 100 kW</option><option value="fast">快速成長 · 150 秒達 1055 kW</option><option value="medium">中速成長 · 300 秒達 1055 kW</option></select><p>改變火源會清除開關紀錄，從零開始推演。</p>
+<div class="split"><h2>起火位置</h2><button id="pick" class="link">在圖上選點</button></div>
+<select id="choosePos" class="wide" aria-label="起火位置"></select>
+<div id="configSet">
+<div class="split" style="margin:.84em 0 .2em"><h2>分隔狀態</h2><button class="link" id="changeGate">切換對照</button></div>
+<div id="switchControls"></div></div>
+<label class="check" id="fireGroup" hidden><input type="checkbox" id="hotSource"><span>示範起火處火勢擴大</span></label>
+</div>
+<div id="experimental">
+<div class="split" id="fuel"><button id="gas">氣體燃燒器</button><button id="seatFire">扶手椅</button></div>
+<div class="split" id="sample"><button id="aSide">試驗 A</button><button id="dSide">試驗 B</button></div>
+</div>
+<button class="wide major" id="contrast">同步比較</button>
+<div id="sequence"><div class="split"><h2 id="trackTitle"></h2><button id="eventsBtn" class="link">看說明</button></div><div id="sequenceRows"></div></div>
+<p id="teachNote"></p><button id="resetCase" class="wide">還原本主題</button>
+<button id="deeper" class="wide">前往 16 層全棟</button>
+</div>
+<div id="oldSide"><p id="lessonLine"></p>
+<div id="params"><label>起火樓層<select id="floor"></select></label><label>起火位置<select id="source"></select></label></div>
+<div id="gateScope" class="row"><select id="scope" aria-label="開口失效適用樓層" style="flex:1"><option value="all">開口狀態套用各層</option><option value="fire">只套用起火層</option><option value="pair">起火層＋指定層</option></select><select aria-label="指定開口樓層" id="targetFloor" hidden></select></div>
+<div id="metrics"><div id="live"></div><div id="nums"><label><span>開始沿通道上升</span><b id="entry"></b></label><label><span>最早到達頂層</span><b id="top"></b></label></div><button id="listTimes" class="link">查看逐層到達時間</button><div id="wetResult"></div>
+<button class="wide" id="compare">並排比較分隔完整時</button></div>
+<div id="pathBox"><div class="split"><h2 id="setTitle">開口狀態</h2><button id="restore">全部關妥</button></div><div id="quick"></div>
+<details id="extras"><summary id="moreTitle">其他路徑</summary><div id="more"></div></details>
+<p class="hint" id="gateHelp"></p></div>
+</div><details id="rates"><summary>調整煙流速度</summary>
+<label>水平<input type="range" id="horizontal" min=".1" max="2" step=".05" value=".8"><output id="showH"></output></label><label>垂直<input type="range" id="vertical" min=".1" max="6" step=".1" value="3.6"><output id="showV"></output></label>
+<p class="hint">速度為教學假設。1 倍播放時，每過 1 秒，模型就推進 1 秒。</p><button id="defaultRate">還原本模式速度</button></details>
+<details id="ignition"><summary>手動示範第二起火點</summary><p class="hint">在目前時間插入另一處火源，演示延燒後的煙流。煙通過不會自動判定引燃。</p>
+<div class="row"><select id="floorB" aria-label="第二起火樓層"></select><select id="sourceB" aria-label="第二起火位置"></select></div>
+<div class="flow" style="margin-top:.55em"><button id="ignite">在此刻起火</button><button id="remove">移除</button></div><p id="event2" class="muted"></p></details>
+<button id="resetLesson" class="wide">還原本情境</button>
+<button id="sectionLaw" class="wide">本段講法與條文</button>
+</aside></div>
+<dialog id="modal"><div class="split closeRow"><h2 id="dialogTitle"></h2><button id="close">關閉</button></div><div id="dialogBody"></div></dialog><input type="file" id="reader" accept=".json,application/json" hidden>
+<noscript>這份教材需要用支援 JavaScript 的瀏覽器開啟。</noscript>
+<script src="classroom-558eb5ba55.js"></script></body></html>
