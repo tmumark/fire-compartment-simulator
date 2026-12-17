@@ -527,6 +527,22 @@ body.projector #burnLab{margin:0;border-radius:0;border:0}
  #burnPlot{margin-block:2px}#burnBody{min-height:366px}
 }
 
+/* Portrait tablets and the tall in-app presentation pane */
+@media(min-width:700px) and (max-aspect-ratio:19/20) {
+ #burnBody{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) clamp(227px,26vh,358px)}
+ #burnScene{padding:0}
+ #burnSceneTop{position:absolute;inset:6px 5px auto;pointer-events:none;z-index:1}
+ #burnSceneTop button{background:#fffffff2;pointer-events:auto}
+ #burnBox{margin-top:10px}
+ #burnContent{display:grid;grid-template-columns:47fr 53fr;grid-template-rows:minmax(0,1fr);border-left:0;border-top:1px solid var(--line);gap:0;padding:0}
+ #burnStory{padding:12px 18px;align-content:center;gap:5px}
+ #burnGraph{border-top:0;border-left:1px solid var(--line);padding:14px 17px;max-height:none}
+ #burnHeadline{font-size:clamp(20px,2.75vw,34px)}
+ #burnObservation,#burnGoal{font-size:clamp(14px,1.81vw,22px);line-height:1.52;min-height:0}
+ #burnEvents button b{display:inline}
+ #burnPlot{margin-block:6px}
+ #burnBar{padding-block:10px}
+}
 
 </style></head>
 <body>
