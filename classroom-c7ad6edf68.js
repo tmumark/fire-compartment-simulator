@@ -1449,21 +1449,21 @@ const defects=[
  ['fuelInner','特別安全梯堆放紙箱','特別安全梯已淨空'],['fuelOutdoor','戶外梯堆放紙箱','戶外梯已淨空']
 ];
 const cases=[
- ['一般梯與垂直煙流','lab',2,'main',34,'lab open','實作教室的煙直接進入一般樓梯','先看起火層，再看上方樓層。煙到達梯間與進入走廊，是兩個不同時刻。','shaft'],
- ['面積區劃與防火門','hall',2,'cut',21,'zone','區劃門連接中央走廊和東側教室','從中央走廊向右看，開關區劃門，觀察東側教室的積煙。','area'],
+ ['一般梯與垂直煙流','lab',2,'main',85,'lab open','實作教室的煙直接進入一般樓梯','先看起火層，再看上方樓層。煙到達梯間與進入走廊，是兩個不同時刻。','shaft'],
+ ['面積區劃與防火門','hall',2,'cut',105,'zone','區劃門連接中央走廊和東側教室','從中央走廊向右看，開關區劃門，觀察東側教室的積煙。','area'],
  ['層間區劃與外牆','office',2,'main',25,'edge','煙沿外牆與樓板的接縫上竄','切換外牆層間縫，觀察上方鄰戶的變化。','edge'],
- ['未到頂的分間牆','lab',2,'wall',13,'low','煙可從牆頂越過分間牆','分間牆只隔到天花板下方。留意天花板內相通的空間。一般分間牆與法定區劃牆須分開認定。','partition'],
- ['管道間與維修門','hall',1,'network',22,'pipe','小小的維修開口可連通多層','觀察煙從走廊進入管道間，再通過上層的維修門。','pipe'],
+ ['未到頂的分間牆','lab',2,'wall',44,'low','煙可從牆頂越過分間牆','分間牆只隔到天花板下方。留意天花板內相通的空間。一般分間牆與法定區劃牆須分開認定。','partition'],
+ ['管道間與維修門','hall',1,'network',88,'pipe','小小的維修開口可連通多層','觀察煙從走廊進入管道間，再通過上層的維修門。','pipe'],
  ['維修門與走廊','pipe',2,'network',31,'pipe','煙從管道間進入走廊','關閉維修門，觀察走廊的煙流變化。','pipe'],
- ['垂直井道','hall',1,'main',29,'pipe','維修門開口會影響垂直煙流','點選管道間的維修門，觀察上層是否受到煙流影響。','pipe'],
- ['室內安全梯','read',2,'stairs',29,'safe','樓梯間靠牆和門維持分隔','防火門被固定開啟時，閱覽區和梯間相通。改為門關妥，觀察進入梯間的煙流。','safe'],
- ['特別安全梯與排煙室','classroom',3,'specialview',28,'outer inner','教室、排煙室與梯間依序相連','先關內門，觀察煙進入排煙室後的位置。再關外門，對照第一道分隔的作用。','special'],
- ['戶外安全梯','office',3,'special',29,'outdoor','戶外梯每層都要保留對外開口','點對外開口，比較暢通和遭封堵時的煙流。','outdoor'],
- ['外牆、陽臺與防火窗','office',2,'balcony',11,'window edge','煙可能經外窗或樓板邊緣繞行','兩條路徑分別切換。陽臺和上下層窗距都可能影響延燒，不能只看有沒有陽臺。','edge'],
- ['多路徑綜合演練','lab',1,'main',36,'lab open low pipe zone outer inner','同一個起火點，煙可以從數條路徑傳遞','逐一關閉防護缺口。比較樓梯與管道間的垂直煙流。','shaft'],
+ ['垂直井道','hall',1,'main',86,'pipe','維修門開口會影響垂直煙流','點選管道間的維修門，觀察上層是否受到煙流影響。','pipe'],
+ ['室內安全梯','read',2,'stairs',90,'safe','樓梯間靠牆和門維持分隔','防火門被固定開啟時，閱覽區和梯間相通。改為門關妥，觀察進入梯間的煙流。','safe'],
+ ['特別安全梯與排煙室','classroom',3,'specialview',120,'outer inner','教室、排煙室與梯間依序相連','先關內門，觀察煙進入排煙室後的位置。再關外門，對照第一道分隔的作用。','special'],
+ ['戶外安全梯','office',3,'special',90,'outdoor','戶外梯每層都要保留對外開口','點對外開口，比較暢通和遭封堵時的煙流。','outdoor'],
+ ['外牆、陽臺與防火窗','office',2,'balcony',81,'window edge','煙可能經外窗或樓板邊緣繞行','兩條路徑分別切換。陽臺和上下層窗距都可能影響延燒，不能只看有沒有陽臺。','edge'],
+ ['多路徑綜合演練','lab',1,'main',109,'lab open low pipe zone outer inner','同一個起火點，煙可以從數條路徑傳遞','逐一關閉防護缺口。比較樓梯與管道間的垂直煙流。','shaft'],
  ['開口與設備構造特寫','lab',2,'demo',0,'lab window slab duct','同一道區劃牆上的門、窗、管線與風管','逐一切換門、窗、管線和風管。這是構造展示，切回建築剖面可播放煙流。','details'],
  ['直接觀察豎道上升','open',0,'shaft',8,'lab','相同秒數內，直通豎道讓煙跨越多層','在淨空的一般梯內放煙。關上梯間與走廊之間的門，只會限制煙外溢到樓層，不會封住梯間本身。','shaft'],
- ['指定樓層開口','lab',2,'main',40,'lab open','梯間煙流穿過中間樓層，只從開口進入走廊','只有起火層和指定層開口相通。點逐層到達時間，再對比各樓層的梯間與走廊。','shaft'],
+ ['指定樓層開口','lab',2,'main',93,'lab open','梯間煙流穿過中間樓層，只從開口進入走廊','只有起火層和指定層開口相通。點逐層到達時間，再對比各樓層的梯間與走廊。','shaft'],
  ['從起火到延燒','lab',2,'wall',28,'low','煙先越過分間牆，另一處火源由講師指定','預設在第 24 秒讓閱覽區也起火。這個時間是教學安排，沒有根據煙霧濃度推算引燃。','time']
 ];
 const detailLesson=cases.findIndex(c=>c[3]==='demo'),pairedLesson=14,spreadLesson=15;
@@ -1737,6 +1737,83 @@ function drawMarks(g,o,f){
  }}
  g.restore()
 }
+// Stratified smoke stops at the wall and follows the same layer-height
+// and soot samples in both views. The moving shaft jet is drawn separately.
+function towerLayers(g,f,G,o,t,m,tex,mist){
+ if(!G.flow?.sample)return;
+ const lo=m.opts.start??0,hi=m.opts.end??15;
+ for(const n of G.active){
+  if(n.t>t)break;
+  const a=n.bin;
+  if(n.i<lo||n.i>hi||a.jet||a.outside||o.cam==='specialview'&&(n.p[0]<5.72||n.p[0]>26.4))continue;
+  const layer=G.flow.sample(a,t),geo=a.geo,H=a.H;
+  if(layer.c<.001||layer.opacity<.002)continue;
+  const z=geo.z+H,depth=H*layer.c;
+  // Do not draw a stationary curtain over a moving plume. Storage becomes
+  // visible when smoke gathers under the roof, or the next flight is full.
+  if(a.shaft&&depth<.075)continue;
+  const seed=a.fire&&t>=a.fire.t?a.fire.p[0]:n.p[0],extent=.35+Math.max(0,t-n.t)*o.vh;
+  const l=Math.max(geo.l,seed-extent),r=Math.min(geo.r,seed+extent);
+  if(l>=r)continue;
+  const opacity=layer.opacity*(a.shaft?clamp((depth-.075)*4,0,.87):1);
+  if(mist){
+   mist.fill(geo,l,r,H,depth,opacity,{seed,shaft:a.shaft});continue
+  }
+  if(!f.line)continue;
+  const [x,y]=f.project([l,0,z]),[x1,y1]=f.project([r,0,z-depth]);
+  if(x1<0||x>f.w||y>f.h||y1<0)continue;
+  const d=y1-y,sc=f.sc;
+  g.save();g.beginPath();g.rect(x,y,x1-x,d);g.clip();
+  const tint=g.createLinearGradient(x,y,x,y1);
+  tint.addColorStop(0,'#1a232a');tint.addColorStop(.78,'#35424b');tint.addColorStop(1,'#8b9498');
+  g.fillStyle=tint;g.globalAlpha=opacity*.79;g.fillRect(x,y,x1-x,d);
+  // Billows turn outwards on either side of the source, without crossing
+  // the layer base. Use world coordinates so zoom never changes the flow.
+  const width=r-l,num=Math.max(4,Math.ceil(width/.51));
+  for(let i=0;i<num;i++){
+   const phase=t*.8+i*2.71+a.id,dx=(i+.5)/num*width;
+   const [u,v]=f.project([l+dx+.24*Math.sin(phase),0,z-depth*(.56+.22*Math.cos(phase))]);
+   const k=(i+a.id)%12,rx=sc*(1.17+.26*Math.sin(phase)),ry=Math.min(.89*d,sc*1.34);
+   g.globalAlpha=opacity*.45;
+   g.drawImage(tex,(k%4)*224,Math.floor(k/4)*224,224,224,u-rx,v-ry,rx*2,ry*2)
+  }
+  g.restore()
+ }
+}
+function towerPlume(s,t,o,puff){
+ const power=towerFirePower(s,t);
+ const intensity=s.smokeOnly?.63:Math.sqrt(power/(power+250));
+ const floor=s.f*DH,head=floor+3.35,base=s.p[2],rise=head-base;
+ const flight=rise/o.vv,count=14,phase=t*count/flight,index=Math.floor(phase);
+ for(let j=0;j<count;j++){
+  const u=(j+phase-index)/count;
+  if(u*flight>t-s.t)continue;
+  const id=index-j,seed=id*5.77+s.a.id*.31;
+  const x=s.p[0]+u*(.21*Math.sin(seed)+.12*Math.cos(seed*.28+u*3));
+  const y=s.p[1]+.12*Math.cos(seed*.42);
+  const r=(.28+u*.88)*(.44+.68*intensity);
+  puff([x,y,base+u*rise],r,intensity*(.24+.47*u),1.28,seed,1,0)
+ }
+ if(!s.a.bin.room)return;
+ // Roll outward below the ceiling. Motion continues even if the layer
+ // is already deep and little change of the stored fraction is visible.
+ const a=s.a.bin,age=t-s.t-flight;
+ for(const side of [-1,1]){
+  const reach=side>0?a.geo.r-s.p[0]:s.p[0]-a.geo.l;
+  const length=reach-.16;
+  if(length<=.1)continue;
+  const speed=o.vh,count=Math.ceil(length/.32),phase=age*speed*count/length;
+  for(let i=0;i<count;i++){
+   const d=(i+phase-Math.floor(phase))/count;
+   if(d*length>age*speed)continue;
+   const seed=(Math.floor(phase)-i)*4.93+side;
+   const x=s.p[0]+side*d*length;
+   puff([x,s.p[1]+.32*Math.cos(seed),head-.14-.08*Math.sin(t+d*2)],.79+.29*intensity,
+    intensity*(1-d**3)*.32,.22+.15*intensity,seed,1,.43)
+  }
+ }
+}
+
 function volume(o,G,t,m,draw){
  const factor=G.vent?.modulation?G.vent.modulation(t):null;let weight=1;
  let lo=m.opts.start||0,hi=m.opts.end??15;
@@ -1787,12 +1864,11 @@ function volume(o,G,t,m,draw){
  if(t<a.t)break;if(a.i<lo||a.i>hi)continue;
  if(factor)weight=factor(a);
  let motion=1;
- if(G.flow){
-  const load=cellLoad(a.bin,t);
-  weight=Math.sqrt(clamp(load,0,1));if(weight<.005)continue;
-  // Retained smoke stays visible, but it does not look like a fresh jet.
-  // Transport itself is animated by towerTraces, local fires by G.starts.
-  motion=clamp(Math.abs(load-cellLoad(a.bin,t-.8))*12,0,1)
+ if(G.flow?.sample){
+  // Rooms, corridors and landings use towerLayers instead. Do not paint
+  // the old, time-independent point clouds over the simulated smoke.
+  if(!a.bin.jet||a.k==='low')continue;
+  weight=Math.sqrt(clamp(cellLoad(a.bin,t),0,1));if(weight<.005)continue
  }
  let age=t-a.t,sz=a.rad,room=sz>1.78,ss=isV(a.k),n=room?14:ss?4:2;
  for(let k=0;k<n;k++){
@@ -1839,6 +1915,7 @@ function volume(o,G,t,m,draw){
   }
  }
  for(let a of G.starts){if(a.t>t||a.f<lo||a.f>hi)continue;
+ if(G.flow?.sample){towerPlume(a,t,o,puff);continue}
  let delta=t-a.t;for(let j=0;j<10;j++){
  let s=(t*1.536+j/10)%1;if(s*2.345>o.vv*delta)continue;
  puff([a.p[0]+Math.sin(j*.73+delta)*.262,a.p[1],a.p[2]+.19+s*2.019],.482+.946*s,.693,1.18,j+2.135,1)
@@ -1868,11 +1945,13 @@ function plume(g,f,G,o,t,tex,m){
  let {w,h,project,sc}=f;if(!tex||!tex.complete||!tex.naturalWidth)return;
  if(f.eye){
    const mist=smokePass(f,g,t,tex,towerCells(m));
+   towerLayers(g,f,G,o,t,m,tex,mist);
    volume(o,G,t,m,(p,r,a,id,angle,sy)=>mist.puff(p,r,a,id,sy,angle,id));
    mist.finish();return
  }
  // A section has no depth buffer. Crop each group of puffs to its actual
  // compartment, leaving only the outside landing continuous past the door.
+ towerLayers(g,f,G,o,t,m,tex,null);
  const zones=f.line?towerCells(m):null,groups=new Map();
  const exterior={l:stairAirOpening.x,r:stairAirOpening.x+10,z:0,h:DH*N+6};
  volume(o,G,t,m,(p,r,a,id,an,z,kind)=>{
@@ -1894,27 +1973,23 @@ function plume(g,f,G,o,t,tex,m){
  }
 }
 function towerFireScale(a,t,G){
- if(a.pile)return .43+.37*clamp((t-a.t)/12,0,1);
- const room=G.flow?.roomHeat?.rooms.find(r=>r.source===a);
- if(!room?.power?.length)return 1;
- const power=clamp(atSample(room.power,t-a.t)/5000,0,1);
- return a.spread ? .76+.31*Math.pow(power,.4):.52+.55*Math.pow(power,.4)
+ if(!G.flow?.sample)return 1;
+ const q=towerFirePower(a,t);
+ const cap=a.pile?.82:1.09;
+ return clamp(fireLength(q)/2.74,.14,cap)
 }
 function flame(g,f,a,time,scale=1){
  let {project,sc}=f;const base=[a.p[0],a.p[1]-.524,a.f*3.6+(a.pile?stairFlameZ:.118)];let [x,y]=project(base),age=time-a.t;if(age<0)return;
- let r=sc*scale*clamp(.5+age*.83,.48,1.001),tick=time*5.47;
- g.save();visibleFire(g,f,base,3.6);g.translate(x,y);g.scale(r,r);
- let glow=g.createRadialGradient(0,-.847,.033,0,-.847,2.18);
- glow.addColorStop(0,'rgba(255,209,51,.98)');glow.addColorStop(.26,'rgba(255,128,13,.67)');glow.addColorStop(.66,'rgba(251,71,6,.20)');glow.addColorStop(1,'rgba(241,81,0,0)');
- g.fillStyle=glow;g.fillRect(-2.228,-3.08,4.456,4.456);
- for(let j=0;j<17;j++){
- let u=j*4.1032,px=Math.cos(u)*.829,py=.009-.17*Math.abs(Math.sin(j*2.8)),w=.264+.144*Math.sin(u+tick),h=(2.668-.92*Math.abs(px))*(.51+.528*(.5+.5*Math.sin(tick*1.418+u)));
- if(j>=10){px*=.77;w*=.81;h*=.736}
- let a=.288*Math.sin(tick+u),b=.223*Math.cos(u*.47+tick*.787);
- let gr=g.createLinearGradient(px,py,px,py-h);
- gr.addColorStop(0,j<10?'#e54308':'#ffdc83');gr.addColorStop(.45,j<10?'#ff6112':'#ffb71c');gr.addColorStop(.811,j<10?'#ff8617':'#ff7918');gr.addColorStop(1,'rgba(255,161,44,.28)');
- g.beginPath();g.moveTo(px-w,py);g.bezierCurveTo(px-w*1.16,py-h*.42,px+a*.35-w*.12,py-h*.426,px+b,py-h);g.bezierCurveTo(px+a*.75,py-h*.61,px+w*1.619,py-h*.368,px+w,py);g.quadraticCurveTo(px,py+.19,px-w,py);g.fillStyle=gr;g.fill()}
- for(let j=0;j<11;j++){let k=(time*.69+j/11)%1;dotOn(g,Math.sin(j*5.355+.34*tick)*.912,-k*2.54,.052*(1-k*.611),'#ffe27c')}
+ // Match the plume and flashover textures. The cut is schematic, so
+ // retain a faint view of the source through a deep obscuring layer.
+ const bin=a.a?.bin;
+ g.save();
+ if(bin?.geo){
+  towerFlameClip(g,f,bin.geo);
+  const v=cellLoad(bin,time);
+  g.globalAlpha=1-.32*clamp((v-.5)*2,0,1);
+ }
+ insetFire(g,f,base,time,scale*clamp(.48+age, .48,1),1.15,a.f+1);
  g.restore()
 }
 function overlay(canvas,back,frame,m,o,G,t,tex,q={}){
@@ -2043,7 +2118,7 @@ function towerFlashDraw(g,f,m,o,G,t){
   if(o.cam==='specialview'&&source.s!=='classroom')continue;
   const state=room.thermalAt(t);
   const hot=state.flashed?1:clamp((state.upperC-420)/180,0,1);
-  const size=clamp((atSample(room.power,t-source.t)-400)/4600,0,1);
+  const size=clamp((atSample(room.power,t-source.t)-1500)/3500,0,1);
   if(!hot&&!size)continue;
   const age=t-flashAt,w=a.r-a.l,n=Math.ceil(w/1.2);
   const tx=source.p[0],z=a.z;
@@ -2053,7 +2128,7 @@ function towerFlashDraw(g,f,m,o,G,t){
   if(size>0&&!state.flashed)for(let dir of [-1,1])for(let j=1;j<=3;j++){
    const extent=clamp(3.6*size-j+.75,0,1);
    if(!extent)continue;
-   const x=tx+dir*j*.73;
+   const x=tx+dir*j*.49;
    if(x<=a.l+.4||x>=a.r-.4)continue;
    insetFire(g,pane,[x,-1.24,z+.18],t,extent*(1.06-.136*j)*(.91+.09*Math.sin(t*3+j)),1.16,6+dir*j)
   }
@@ -2637,7 +2712,10 @@ function towerStroke(canvas,back,f,m,o,G,t,tex,q){
   if(a.t>t||a.smokeOnly||cleared(a))continue;
   const pile=stairPiles[a.s],x=pile?pile[0]:a.p[0],z=a.f*3.6+(pile?stairFlameZ:.05);
   const scale=Math.min(1.1,.5+.36*(t-a.t))*towerFireScale(a,t,G);
-  insetFire(g,f,[x,0,z],t,pile?Math.min(.8,scale):scale,1.194)
+  g.save();
+  if(a.a?.bin?.geo)towerFlameClip(g,f,a.a.bin.geo);
+  insetFire(g,f,[x,0,z],t,pile?Math.min(.8,scale):scale,1.194);
+  g.restore()
  }
  towerFlashDraw(g,f,m,o,G,t);
  let v=G.at(t);
@@ -3008,7 +3086,7 @@ const floors=Array.from({length:16},(_,i)=>(i+1)+'F');
 for(let id of ['floor','floorB','targetFloor'])html(id,opts(floors));
 for(let id of ['source','sourceB'])html(id,opts(byId(sources)));
 const fieldIds=defects.map(d=>d[0]);
-const startSchool=()=>({...initial(8),src:"read",defects:{...initial(8).defects,read:true,safe:true},gateRows:{safe:8},line:false,cam:"main",time:28,rate:12}),newBoat=(i=0)=>({...initial(),variant:'ship',topic:i,cam:boats[i][1],dry:i===4,bits:boats[i][2],f:0,time:0});
+const startSchool=()=>({...initial(8),src:"read",defects:{...initial(8).defects,read:true,safe:true},gateRows:{safe:8},line:false,cam:"main",time:84,rate:2}),newBoat=(i=0)=>({...initial(),variant:'ship',topic:i,cam:boats[i][1],dry:i===4,bits:boats[i][2],f:0,time:0});
 function comparingLandings(){return duo&&!!opt.landingPair&&opt.variant==='school'&&opt.cam!=='studio'}
 function liningPair(o=opt){return o.cam==='studio'&&o.unit===14}
 const compareSettings=o=>{if(liningPair(o))return {...o,proof:'d',alt:undefined};if(fanPair()&&o===opt)return o.refFan?{...o,...o.refFan,refFan:undefined,fanCompare:false}:fanReference(o);if(duo&&o.alt&&!o.real)return pinRight(o);if(o.section)return {...o,mask:0,steps:undefined};if(o.cam==='studio')return {...opposite(o),steps:undefined};let clone={...o,steps:undefined};if(isBoat()){clone.valves=undefined;clone.bits=marineMask(o)?0:boats[o.topic][2]||15;clone.dry=false}
@@ -3120,12 +3198,15 @@ function paint(quick){
   for(let i=0;i<2;i++){
    const p=panes[i],k=nearbyLanding(p.o),f=p.o.f,mask=floorGates(p.o,f),has=!!mask[stairFuels[k]];
    const on=p.G.starts.filter(a=>a.pile&&a.s===k&&a.t<=opt.time).at(-1);
-   const smoke=cellLoad(p.G.node(k,f).bin,opt.time)>towerPileSmokeLimit;
    const open=mask[k]&&(k!=='inner'||mask.outer);
-   const status=on?(on.f+1)+'F 紙箱起火':!open&&smoke?'僅餘煙':has?'堆放紙箱':smoke?'淨空，只有煙':'平台淨空';
-   const el=$(i?'capB':'capA'),text=(f+1)+'F 梯門'+(open?'開啟':'關閉')+'　'+status;
+   const room=p.G.flow.roomHeat.rooms.find(r=>r.source.f===f&&r.source.s===p.o.src);
+   const sm=room?.layerAt(opt.time);
+   const height=sm&&sm.c>.001?(sm.h<.015?'室內煙層近地面':'室內煙層離地 '+sm.h.toFixed(2)+' m'):'尚未蓄煙';
+   const stair=p.G.node(k,f).bin,passed=opt.time>=stair.t;
+   const status=on?(on.f+1)+'F 紙箱起火':has?'堆放紙箱':passed&&p.G.flow.sample(stair,opt.time).vol>.001?'淨空，只有煙':'平台淨空';
+   const el=$(i?'capB':'capA'),text=(f+1)+'F 梯門'+(open?'開啟':'關閉')+'　'+(opt.closureLesson&&room?height:status);
    if(el.textContent!==text)el.textContent=text;
-   el.style.color=on?'#a63e0a':has?'#834f0c':'#006c69'
+   el.style.color=opt.closureLesson?(open?'#a63e0a':'#006c69'):on?'#a63e0a':has?'#834f0c':'#006c69'
   }
  }else showThermal('heatTower',stats,panes[0],true);
  const jump=nextIgnition(),readout=$('heatTower');
@@ -3260,7 +3341,7 @@ function rebuild(full,keepFlow=false){
  values();gateSync();demoUI();listActions();show('detailLink',false);sectionTitle();penTabs();layerPanel();
  const showRule=comparingLandings()||opt.cam==='stairs'||!inStudio()&&!isBoat()&&Object.values(stairFuels).some(k=>floorMask(opt,k));
  show('stairRule',showRule);
- if(showRule)put('stairRule','教學設定 · 紙箱連續受煙熱 '+towerPileSeconds+' 秒引燃');
+ if(showRule)put('stairRule','教學設定 · 煙量達門檻且紙箱受熱 '+towerPileSeconds+' 秒引燃');
  request()
 }
 function flip(){
@@ -3736,10 +3817,10 @@ function updateVent(){
  const live=a.on?'active':'idle';
  let info=$('ventRead');if(info.textContent!==state)info.textContent=state;
  info.className=live;let now=a.on?'現在停機':'現在啟動';if($('ventNow').textContent!==now)put('ventNow',now);
- const bar=$('ventLevel');bar.style.width=(a.c*100).toFixed(2)+'%';bar.title=inStudio()?'上層煙氣佔室內容積比':'相對積煙示意';
+ const bar=$('ventLevel');bar.style.width=(a.c*100).toFixed(2)+'%';bar.title='上層煙氣佔室內容積比';
  if(fanPair()){
   for(let j of [0,1]){
-   const b=panes[j].G.vent.at(t),k=j?'capB':'capA',text=(j?'乙圖':'甲圖')+'　'+(b.on?'進排風運轉':b.label==='待命'?'自動待命':'進排風停止')+(inStudio()?'　熱煙層 '+b.vol.toFixed(1)+' m³':'　積煙示意 '+Math.round(b.c*100)+'/100');
+   const b=panes[j].G.vent.at(t),k=j?'capB':'capA',text=(j?'乙圖':'甲圖')+'　'+(b.on?'進排風運轉':b.label==='待命'?'自動待命':'進排風停止')+'　熱煙層 '+b.vol.toFixed(1)+' m³';
    if($(k).textContent!==text)put(k,text)
   }
  }
@@ -3765,8 +3846,8 @@ function ventFeedback(){
 function ventGuide(){
  let f=panes[0].G.vent,a=f.at(opt.time),marks=(opt.ventLog||[]).slice(-10).map(([x,k])=>sl(x)+' 秒 '+(k?'啟動':'停機')).join('、');
  dialog('排煙室的進風與排煙','<h3>上方排煙，下方進風</h3><p>本例在特別安全梯的排煙室設機械進排風。'+(inStudio()?'點圖中的任一風口，或按「現在啟動／停機」。':'16 層剖面只示範第一起火層的排煙室。可切到排煙室特寫，或到主題剖面點選風口。')+'自動模式以煙前緣到達排煙室作為示範觸發點，實際探測器作動時間另受設備與環境影響。</p><p>手動啟停從目前秒數生效。倒帶後再操作，會改寫該秒以後的啟停紀錄。選「全程停用」或「自動連動」會重設紀錄。開關門時，兩側原有的煙量會保留，後續流入量依門況改變。</p>'+
- '<h3>本次設定</h3><p>排煙室見煙　'+(Number.isFinite(a.arrival)?sl(a.arrival)+' 秒':'未連通')+'<br>風機狀態　'+a.label+'，進、排風各 '+a.Q+' m³/s<br>'+(inStudio()?'熱煙層體積　'+a.vol.toFixed(2)+' m³　累計抽出上層氣體 '+a.removed.toFixed(2)+' m³':'相對積煙　'+Math.round(a.c*100)+'／100（示意）')+(marks?'<br>最近的操作　'+marks:'')+'</p>'+
- (inStudio()?'<h3>積煙如何變化</h3><p>排煙室總體積 '+f.volume.toFixed(1)+' m³。上方煙層厚度取決於流入、流出、冷卻與排煙量。風口同時可能吸入下層空氣，故每秒 4 m³ 的排氣量只代表總風量。長條顯示上層煙氣佔室內容積的比例。</p>':'<h3>全棟推演</h3><p>全棟採簡化路徑與相對存量模型，以排煙室上半部 '+f.volume.toFixed(1)+' m³ 作為混合空間。風機抽出示意煙量，與單室的雙層模型分開計算。</p>')+
+ '<h3>本次設定</h3><p>排煙室見煙　'+(Number.isFinite(a.arrival)?sl(a.arrival)+' 秒':'未連通')+'<br>風機狀態　'+a.label+'，進、排風各 '+a.Q+' m³/s<br>'+'熱煙層體積　'+a.vol.toFixed(2)+' m³　累計抽出上層氣體 '+a.removed.toFixed(2)+' m³'+(marks?'<br>最近的操作　'+marks:'')+'</p>'+
+ '<h3>積煙如何變化</h3><p>排煙室總體積 '+f.volume.toFixed(1)+' m³。上方煙層厚度取決於流入、流出、冷卻與排煙量。風口同時可能吸入下層空氣，故每秒 4 m³ 的排氣量只代表總風量。長條顯示上層煙氣佔室內容積的比例。</p>'+
  '<h3>設定依據</h3><p><a target="_blank" rel="noopener" href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0120029&amp;flno=189">《各類場所消防安全設備設置標準》第 189 條</a>規範排煙室可採的不同方式。本例選用非兼用排煙室的機械進排風，採每秒各 4 m³ 的規定下限。風口開啟時連動風機。此處僅供觀念比較。</p>')
 }
 tap('ventNow',fanToggle);tap('ventMatch',compareFan);tap('ventHelp',ventGuide);
@@ -4503,10 +4584,7 @@ tap('blankRun',()=>{
  gateSignature=gateFingerprint();panel(false);rebuild(true)
 });
 
-// Transport of a dimensionless smoke tracer. These are illustrative coefficients,
-// not calibrated fluid mechanics. Store every 0.1 s so scrubbing is reversible.
-// Mass leaves the giver once, waits in a travel queue, then reaches the receiver.
-// Closing an opening prevents new releases, including after a seek or a replay.
+// Store per-zone smoke, sensible heat and door flux at 0.1 s intervals.
 const smokeHz=10;
 // Classroom scenario parameters. Neither number predicts carton ignition
 // in a real stair. A smoke sample alone never qualifies as a heat source.
@@ -4519,6 +4597,29 @@ function atSample(a,t){
 }
 // Never interpolate a future first arrival back into a smoke-free room.
 function cellLoad(a,t){return t<a.t?0:atSample(a.col,t)}
+// Use the same upper gas properties and source, heat loss, and aperture
+// functions for the small sections and the linked building. SI units.
+// Lower air is an ambient reservoir. No pressure or oxygen balance is solved.
+const gasRho=1.204,gasCp=1.005,gasT=293.15,gasK=8700;
+const gasVolume=(m,E)=>(m+E/(gasCp*gasT))/gasRho;
+function coolGas(a,dt){
+ a.E*=Math.exp(-dt/65);
+ if(a.E<=0||a.m<=1e-9)return;
+ const rise=a.E/(a.m*gasCp),filled=Math.min(1,4*gasVolume(a.m,a.E)/a.V);
+ const excess4=rise*rise*(6*gasT*gasT+4*gasT*rise+rise*rise);
+ a.E=Math.max(0,a.E-dt*.40*5.670374419e-11*a.A*filled*excess4)
+}
+function firePlumeMass(Q,z,dT,L,D=.55){
+ const qc=.65*Q,z0=.08469*Math.pow(Q,.4)-1.02*D;
+ const entrain=(.07136*Math.cbrt(qc)*Math.pow(Math.max(0,Math.max(z,L)-z0),5/3)+.001929*qc)*Math.min(1,z/L);
+ return dT>0?Math.min(entrain,qc/(gasCp*dT)):entrain
+}
+function apertureFlow(W,reduced,top,base,h){
+ if(h>=top)return 0;
+ return .7*2/3*W*Math.sqrt(2*reduced)*(Math.pow(top-h,1.5)-Math.pow(Math.max(0,base-h),1.5))
+}
+const fireLength=Q=>Math.max(.05,.22383*Math.pow(Q,.4)-1.02*.55);
+
 // Upper-layer model for classroom sections. SI: s, kg, m, kJ, K.
 // Ambient pressure, cool lower layer at 293.15K. Track upper gas, excess
 // sensible enthalpy and soot independently, including in-transit parcels.
@@ -4528,7 +4629,7 @@ function upperLayers(o,network){
  const ops=o.ventLog||[],auto=o.ventBase!=='off',start=source.bin;
  const horizon=5*Math.ceil(Math.max(180,25/o.vh+18/o.vv,(frames.at(-1)?.[0]||0)+95,(ops.at(-1)?.[0]||0)+95,o.time||0)/5);
  const max=horizon*smokeHz+1,series=()=>new Float64Array(max),future=new Array(max);
- const rho=1.204,T0=293.15,cp=1.005,g=9.81,D=.55,K=8700,wall=1/65;
+ const T0=gasT,cp=gasCp,g=9.81,D=.55,K=gasK;
  const fireH=Math.max(0,source.p[2]-start.geo.z);
  // The material pair shares one bounded burner, an equivalent open doorway
  // and an instantaneous thermal indicator. The boards have no measured
@@ -4541,7 +4642,7 @@ function upperLayers(o,network){
  const ultra=o.hrr==='ultra'||(unitID==='tower'&&o.hrr==='tower5');
  const cap=pairRoom?300:ultra?(o.hrr==='tower5'?5000:3000):1055;
  const growth=ultra?75:o.hrr==='fast'?150:o.hrr==='medium'?300:0;
- const volume=(m,E)=>(m+E/(cp*T0))/rho;
+ const volume=gasVolume;
  const heat=series(),flame=series(),power=series(),created=series(),extracted=series(),outside=series(),travelling=series(),fanVol=series(),stored=series();
  let made=0,removed=0,lost=0,flying=0,pumped=0,j=0,w=0,manual=null;
  const activate=(a,t,p,via,blast=0)=>{
@@ -4598,7 +4699,7 @@ function upperLayers(o,network){
      // An upward jet can intercept an open landing before filling a storey.
      return .68*W*Math.min(.65,head)*Math.sqrt(2*reduced*1.6)
    }
-   return .7*2/3*W*Math.sqrt(2*reduced)*(Math.pow(Math.max(0,top-a.h),1.5)-Math.pow(Math.max(0,base-a.h),1.5))
+   return apertureFlow(W,reduced,top,base,a.h)
  }
  function withdraw(a,v,byTop=false){
    const f=Math.max(0,Math.min(1,v/Math.max(1e-15,volume(a.m,a.E))));
@@ -4712,18 +4813,10 @@ function upperLayers(o,network){
      // loss over one plan area, with 0.40 effective coupling at depth H/4.
      // Remove the linear term already covered by the ambient loss model.
      // Re-evaluate after transport, and never remove more heat than remains.
-     a.E*=Math.exp(-dt*wall);
-     if(a.E>0&&a.m>1e-9){
-       const rise=a.E/(a.m*cp),filled=Math.min(1,4*volume(a.m,a.E)/a.V);
-       const excess4=rise*rise*(6*T0*T0+4*T0*rise+rise*rise);
-       const rad=.40*5.670374419e-11*a.A*filled*excess4;
-       a.E=Math.max(0,a.E-dt*rad)
-     }
+     coolGas(a,dt)
    }
    if(start.t<=t&&Q>0){
-     const z=Math.max(.03,start.h-fireH),qc=.65*Q,z0=.08469*Math.pow(Q,.4)-1.02*D;
-     let entrain=(.07136*Math.cbrt(qc)*Math.pow(Math.max(0,Math.max(z,L)-z0),5/3)+.001929*qc)*Math.min(1,z/L);
-     if(start.dT>0)entrain=Math.min(entrain,qc/(cp*start.dT));
+     const z=Math.max(.03,start.h-fireH),qc=.65*Q,entrain=firePlumeMass(Q,z,start.dT,L,D);
      // Prescribed source terms, not a product classification. Use the same
      // effective heat equivalent to separate HRR and optical effects.
      const fuel=Q/35200,S=pairRoom?(baseQ*.004+extraPower[i]*.0377)*dt/35200:fuel*.0377*dt;
@@ -4761,190 +4854,248 @@ function upperLayers(o,network){
  return {cells:bins,links,bins,horizon,heat,flame,fan,balance,power,sample,layerModel:true,
    thermalAt,flashAt,canFlash,holdSeconds,thresholdC,fillNeeded,extraPower,riseAt}
 }
+// Coupled building calculation. A room has an ambient lower layer and one
+// upper gas inventory. A vertical flight carries parcels between landings.
+// In transit they have left the upstream mass, heat and soot ledgers. A
+// later change of door state must not recall, duplicate or age them twice.
+const furnishedKeys=['read','lab','classroom','office'];
+const stairShaft=k=>k==='open'||k==='safe'||k==='inner'||k==='outdoor'||k==='pipe';
+function towerBin(a){
+ const {k,i}=a,shaft=stairShaft(k),room=furnishedKeys.includes(k);
+ // Room and landing dimensions match the full and cutaway meshes.
+ // The three aisle bays share the strip in front of the service shaft.
+ const ranges={
+  safe:[-36,-30],read:[-30,-22],lab:[-22,-11],open:[-11,-5],
+  pipe:[-5,-2,-2.04,4.53],h0:[-5,-2,-4.58,-2.04],h1:[-2,1],h2:[1,5.72],
+  classroom:[5.72,15.9],outer:[15.9,20.4],inner:[20.4,26.4],
+  office:[26.4,34.8,-4.492,4.53],outdoor:[34.8,40.9,-4.492,4.53],
+  // Exterior and above-partition paths represent local passing jets only.
+  low:[-22.1,-21.9,-2.44,4.53],window:[31.82,33.81,-6.77,-4.492],edge:[27.01,28.71,-4.97,-4.49]
+ };
+ const [l,r,y0=-4.58,y1=4.53]=ranges[k],H=shaft?DH:DH-.23;
+ const geo={l,r,y0,y1,d:(y1-y0)/2,cy:(y1+y0)/2,z:i*DH,h:H,fuels:room};
+ const A=(r-l)*(y1-y0);
+ return {id:a.id,k,level:i,geo,H,A,V:H*A,room,shaft,jet:['window','edge','low'].includes(k),
+   flowArea:k==='pipe'?1.1:shaft?4.1:.75,
+   outside:['window','edge','outdoor'].includes(k),stairBit:k==='outdoor'?1<<i:0}
+}
 function transit(o,network){
  if(network.unit)return upperLayers(o,network);
- const {bins,links,starts,vent,frames,unit}=network,dt=1/smokeHz;
- // Open 2 m² landings are local sinks, independent of the door, window
- // and vertical passage. The illustrative tracer decay rate is not a
- // measured ventilation rate. Only stock already here is available to vent.
- const stairFraction=-Math.expm1(-3*dt);
- function outdoorAt(t,floor){
-  const a=network.node('outdoor',floor)?.bin;
-  if(!a)return {blocked:false,load:0,outflow:0};
-  const blocked=!!(lastAt(frames,t)?.[3]&a.stairBit),load=cellLoad(a,t);
-  return {blocked,load,outflow:blocked?0:load*a.V*stairFraction/dt}
+ const {bins,links,origins,vent,frames,node}=network,dt=1/smokeHz,ops=o.ventLog||[],auto=o.ventBase!=='off';
+ const lastChange=Math.max(frames.at(-1)[0],ops.at(-1)?.[0]||0,o.secondary?.time||0);
+ const tail=Math.max(125,Math.ceil(72/o.vh+56/o.vv));
+ // Reserve time for delayed arrival via an exhausted lobby and for
+ // successive landing fires. A late change can start a new chain.
+ const chain=towerPileTail(frames),windowSeconds=chain?Math.max(390,tail)+chain:tail;
+ const horizon=5*Math.ceil(Math.max(450,(o.secondary?.time||0)+210,lastChange+windowSeconds,o.time||0)/5);
+ const max=smokeHz*horizon+1,series=()=>new Float32Array(max),accurate=()=>new Float64Array(max);
+ const cells=[],inbound=new Array(max),madeLog=accurate(),heldLog=accurate(),movingLog=accurate(),
+  outsideLog=accurate(),ventLog=accurate(),ventVolume=accurate(),overflowLog=accurate();
+ let made=0,held=0,moving=0,outside=0,removed=0,pumped=0,overflow=0,fi=0,vi=0,manual=null;
+ const outdoorFraction=-Math.expm1(-3*dt);
+ const available=links.filter(e=>frames.some(row=>row[1][e.id]));
+ for(const a of bins)Object.assign(a,{t:Infinity,c:0,m:0,E:0,S:0,inFlight:0,col:null,entry:null,paths:[],fire:null});
+ for(const e of available){
+  Object.assign(e,{t:Infinity,firstPlus:Infinity,firstMinus:Infinity,firstExit:Infinity,
+   aReady:Infinity,bReady:Infinity,q:null,open:false,reverse:false});
+  e.left.paths.push(e);if(e.both)e.right.paths.push(e);
+  const {port,kind,a,b}=e.raw;
+  e.up=kind==='v';
+  e.gap=a.k==='low'||b.k==='low';
+  e.facade=kind==='outside';
+  e.aisle=!e.up&&!e.gap&&!e.facade&&!port;
+  e.door=port?.key==='window'?{w:1.99,head:2.45,sill:.96}:port?.w?port:null;
+  e.trips=[e.delay,e.backDelay].map(d=>Math.max(1,Math.ceil(d*smokeHz-1e-7)))
  }
- const steps=o.ventLog||[],auto=o.ventBase!=='off';
- const lastChange=Math.max(frames.at(-1)[0],steps.at(-1)?.[0]||0,o.secondary?.time||0);
- const tail=unit?Math.max(105,Math.ceil(25/o.vh+18/o.vv)):Math.max(125,Math.ceil(72/o.vh+56/o.vv));
- const carry=network.origins?towerPileTail(frames):0;
- const horizon=Math.ceil(Math.max(unit?120:450,tail,(o.secondary?.time||0)+210,lastChange+(unit?55:Math.max(60,tail-50)+carry),o.time||0)/5)*5;
- const max=smokeHz*horizon+1,series=()=>new Float32Array(max);
- const fanRemoval=series(),lostSeries=series(),madeSeries=series(),movingSeries=series(),heat=series(),flame=series();
- let fi=0,vi=0,userFan=null,fanRemoved=0,loss=0,made=0,moving=0;
- let fire=.207,cover=0;
- const cells=[],reachable=[],seen=new Set();
- for(const a of bins){
-  a.t=Infinity;a.c=0;a.m=0;a.inFlight=0;a.col=null;a.entry=null;a.paths=[];a.pulses=[];
+ function activate(a,t,p,via){
+  if(a.t!==Infinity)return;
+  a.t=t;a.entry=p;a.via=via;a.col=series();a.soot=series();a.thermal=series();cells.push(a);
+  for(const e of a.paths)if(e.left===a)e.aReady=t+e.lead;else e.bReady=t+e.backLead
  }
- // Edges not enabled at any time in this run never allocate a transport queue.
- for(const e of links){
-  e.t=Infinity;e.firstPlus=Infinity;e.firstMinus=Infinity;e.firstExit=Infinity;
-  e.opened=-Infinity;e.open=false;e.q=null;e.burst=0;e.reverse=false;e.releases=[];
-  if(!frames.some(row=>row[1][e.id]))continue;
-  e.left.paths.push(e);if(e.both)e.right.paths.push(e)
- }
- const visit=a=>{if(!seen.has(a)){seen.add(a);cells.push(a)}};
- for(let s of starts)visit(s.bin);
- for(let a of cells)for(let e of a.paths){
-  if(!e.available){e.available=true;reachable.push(e)}
-  visit(e.left);visit(e.right)
- }
- // Reachability includes openings scheduled for later. Their discovery order
- // must never change the order of earlier transfers on a shared branch.
- reachable.sort((a,b)=>a.id-b.id);
- const roomHeat=network.origins?towerRoomHeat(o,network.origins,links,frames,horizon,network.node):null;
- // Every new fire feeds the same tracer ledger as the original source.
- function addSource(s){
-  // An earlier fire at the same site supersedes a scripted ignition.
-  const duplicate=network.origins.findIndex(a=>a.a===s.a&&!a.smokeOnly);
-  if(duplicate>=0){network.origins.splice(duplicate,1);starts.splice(duplicate,1)}
-  network.origins.push(s);
-  starts.push({...s,bin:s.a.bin})
- }
- for(const s of roomHeat?.spread||[])addSource(s);
- const advancePiles=roomHeat&&towerPileStepper(o,network,roomHeat,addSource);
- const activate=(a,i,p,via=null,blast=0)=>{
-  const t=i/smokeHz;if(t>=a.t)return;
-  a.t=t;a.entry=p;a.via=via;a.blast=blast;
-  // This ceiling front continues to move even after its inlet closes.
-  for(let e of a.paths){
-   let back=a===e.right,d=back?e.end:e.start;
-   let lead=unit?Math.hypot(d[0]-p[0],d[1]-p[1]):0;
-   let reach=(back?e.backLead:e.lead)??0;
-   if(unit&&network.pipe&&(a.id===1||a.id===3)){
-    const vertical=Math.max(0,d[2]-p[2]);
-    reach+=Math.max(vertical/o.vv,Math.abs(d[0]-p[0])/Math.max(1.65,o.vh));
-   }else if(unit){
-    let speed=o.vh;
-    let travel=lead/speed;
-    if(blast>0)for(let n=0;n<6;n++){
-      const h=travel/1.1;
-      let grad=speed+blast/1.1*Math.exp(-h);
-      travel=Math.max(0,travel-(speed*travel+blast*(1-Math.exp(-h))-lead)/grad)
-    }
-    reach+=travel
-   }
-   if(back)e.bReady=t+reach;else e.aReady=t+reach
+ // Fire origin and flashover are tracked separately for each furnished room.
+ // A room already affected by smoke keeps that inventory when it ignites.
+ const heat={rooms:[],piles:[],spread:[],flashAt:Infinity,at:heatAt},radiation=[];
+ const burning=new Set(),fires=[],pending=origins.slice().sort((a,b)=>a.t-b.t);
+ function startFire(s){
+  const a=s.a.bin;
+  if(burning.has(s.a)&&!a.fire?.smokeOnly)return;
+  if(!origins.includes(s)){
+   const later=origins.findIndex(x=>x.a===s.a&&x.t>=s.t&&!x.smokeOnly);
+   if(later>=0)origins.splice(later,1);
+   origins.push(s)
   }
- };
- for(let a of cells){a.pending=0;a.arrivals=null;a.aDelay=0}
- for(let e of reachable){e.aReady=e.bReady=Infinity;e.isOpen=false}
- // Keep only one series per reached control volume. Sparse arrival queues are
- // time-indexed, so an early closure cannot recall an already released parcel.
- const inbound=new Array(max);
+  a.fire=s;fires.push(s);burning.add(s.a);
+  if(!a.room)return;
+  s.time=s.t+(a.H-(s.p[2]-a.geo.z))/o.vv;
+  const win=a.paths.find(e=>e.raw.port?.key==='window'),windowHistory=[];
+  if(win)for(const [t,flags] of frames){
+   const open=!!flags[win.id];
+   if(windowHistory.at(-1)?.[1]!==open)windowHistory.push([t,open])
+  }
+  const room={source:s,speed:o.vv,geo:a.geo,flashAt:Infinity,hotSince:Infinity,hot:series(),power:series(),
+   layerAt:t=>sample(a,t),
+   windowAge(t){
+    const w=lastAt(windowHistory,t);
+    return w?.[1]?Math.max(0,t-Math.max(w[0],this.flashAt)):0
+   },
+   thermalAt(t){
+    const flashed=t>=this.flashAt;
+    return {upperC:flashed?null:20+sample(a,t).dT,hotFor:flashed?3:atSample(this.hot,t),
+     flashed,flashAt:this.flashAt,flashEligible:t>=s.t,flashLimit:3,thresholdC:600,fireFloor:s.f+1}
+   }};
+  a.roomFire=room;heat.rooms.push(room);
+  towerExposure(room,node,frames,radiation,burning)
+ }
+ const checkPiles=towerPileStepper(o,network,heat,startFire);
+ function heatAt(t){
+  const r=heat.rooms.find(r=>r.flashAt<=t)||heat.rooms.find(r=>r.source.t<=t);
+  const state=r?r.thermalAt(t):{upperC:null,hotFor:0,flashed:false,flashEligible:false,flashAt:Infinity,flashLimit:3,thresholdC:600};
+  let latest;for(const s of heat.spread){if(s.t>t)break;latest=s}
+  return latest?{...state,latestSpread:latest}:state
+ }
+ function snapshot(a,i){
+  a.vol=gasVolume(a.m,a.E);a.col[i]=a.c=Math.min(1,Math.max(0,a.vol/a.V));a.h=a.H*(1-a.c);
+  a.thermal[i]=a.dT=a.m>1e-9?a.E/(a.m*gasCp):0;a.soot[i]=a.S;
+  // An ascending stream occupies a portion of the flight, not a horizontal
+  // layer spanning the entire stair. Use its soot inventory for presence.
+  a.smoky=a.dT>0&&a.S*gasK>towerPileSmokeLimit*a.flowArea*a.H;
+  if(a.roomFire&&i/smokeHz>=a.roomFire.source.t){
+   const r=a.roomFire;
+   if(a.dT>=580){
+    if(!Number.isFinite(r.hotSince))r.hotSince=i;
+    r.hot[i]=(i-r.hotSince)/smokeHz;
+    if(r.hot[i]>=3&&!Number.isFinite(r.flashAt)){
+     r.flashAt=i/smokeHz;heat.flashAt=Math.min(heat.flashAt,r.flashAt)
+    }
+   }else r.hotSince=Infinity
+  }
+ }
+ function sample(a,t){
+  const ok=t>=a.t,c=ok?cellLoad(a,t):0,soot=ok?atSample(a.soot,t):0,vol=c*a.V;
+  return {c,vol,h:a.H*(1-c),soot,dT:ok?atSample(a.thermal,t):0,
+   opacity:vol>1e-7?-Math.expm1(-gasK*soot/vol):0}
+ }
+ // All sinks and transfers withdraw the same fraction of each inventory.
+ function take(a,v){
+  const frac=Math.min(1,Math.max(0,v/Math.max(1e-14,gasVolume(a.m,a.E))));
+  const m=a.m*frac,E=a.E*frac,S=a.S*frac;
+  a.m-=m;a.E-=E;a.S-=S;
+  return [m,E,S]
+ }
+ function drive(a,e){
+  if(a.vol<1e-8||a.S<1e-15)return 0;
+  if(e.up){
+   // At the configured vertical speed, gas traverses each flight in a
+   // delay queue, plus a short mixing interval on the landing. Downstream
+   // inventory limits capacity but equal soot fractions cannot stop ascent.
+   const transfer=-Math.expm1(-dt*o.vv/.82);
+   return Math.min(a.vol*transfer/dt,o.vv*a.flowArea)
+  }
+  const g=9.81*Math.max(0,a.dT/gasT);
+  if(a.jet||a.shaft){
+   const port=e.door;
+   const fraction=a.jet?.31:a.k==='outdoor'?.06:.045;
+   const rate=a.vol*fraction/dt;
+   return Math.min(rate,port?port.w*(port.head-port.sill)*Math.max(.15,Math.sqrt(g)):4.5)
+  }
+  if(e.gap)return apertureFlow(6.97,g,a.H,2.30,a.h);
+  if(e.door)return apertureFlow(e.door.w,g,e.door.head,e.door.sill,a.h);
+  if(e.facade)return apertureFlow(.19,g,a.H,a.H-.27,a.h);
+  return o.vh*2.54*(a.H-a.h)
+ }
+ function send(e,i,t){
+  if(!e.open)return;
+  const left=t+1e-9>=e.aReady?drive(e.left,e):0;
+  const right=e.both&&t+1e-9>=e.bReady?drive(e.right,e):0;
+  const rate=left-right;if(Math.abs(rate)<1e-9)return;
+  const back=rate<0,a=back?e.right:e.left,b=back?e.left:e.right;
+  const v=Math.min(Math.abs(rate)*dt,gasVolume(a.m,a.E)*.85,b.V-gasVolume(b.m,b.E)-b.inFlight);
+  if(v<=1e-10)return;
+  const [m,E,S]=take(a,v),due=i+e.trips[+back];
+  if(due<max)(inbound[due]??=[]).push(b,m,E,S,e);
+  moving+=S;b.inFlight+=v;
+  if(!e.q){e.t=t;e.firstExit=due/smokeHz;e.reverse=back;e.q=series()}
+  if(back)e.firstMinus=Math.min(e.firstMinus,t);else e.firstPlus=Math.min(e.firstPlus,t);
+  e.q[i]=(back?-1:1)*v/dt
+ }
+ function emit(s,t,i){
+  const a=s.a.bin;
+  if(s!==a.fire)return;
+  const Q=towerFirePower(s,t);
+  if(a.roomFire)a.roomFire.power[Math.max(0,i-Math.round(s.t*smokeHz))]=Q;
+  if(t+1e-9<s.time)return;
+  const z=Math.max(.03,a.h-(s.p[2]-a.geo.z));
+  const mass=s.smokeOnly?gasRho*1.4:firePlumeMass(Q,z,a.dT,fireLength(Q))+Q/35200;
+  const soot=dt*(s.smokeOnly?.0003:Q*.0377/35200);
+  a.m+=mass*dt;a.E+=.65*Q*dt;a.S+=soot;made+=soot;
+  // The constant-pressure closure accounts separately for expansion beyond
+  // the available volume. It cannot create a flow through a closed door.
+  const excess=gasVolume(a.m,a.E)+a.inFlight-a.V;
+  if(excess>0)overflow+=take(a,excess)[2]
+ }
  for(let i=0;i<max;i++){
   const t=i/smokeHz;
-  let shift=!i;
-  while(fi+1<frames.length&&frames[fi+1][0]<=t+1e-9){fi++;shift=true}
-  if(shift)for(const e of reachable){
-   const flag=frames[fi][1][e.id];
-   if(flag!==e.open){
-    e.open=flag;e.opened=flag&&i?t:-Infinity;
-    e.burst=flag&&i?Math.min(1,Math.abs(e.left.c-e.right.c)*1.58):0
-   }
-  }
-  while(vi<steps.length&&steps[vi][0]<=t+1e-9)userFan=steps[vi++][1];
-  if(inbound[i]){
-   let r=inbound[i];
-   for(let k=0;k<r.length;k+=4){
-    let a=r[k],mass=r[k+1],e=r[k+2],blast=r[k+3];
-    a.m+=mass;a.inFlight-=mass;moving-=mass;
-    if(a.t===Infinity)activate(a,i,a===e.left?e.start:e.end,e,blast)
+  let changed=!i;
+  while(fi+1<frames.length&&frames[fi+1][0]<=t+1e-9){fi++;changed=true}
+  if(changed)for(const e of available)e.open=frames[fi][1][e.id];
+  while(vi<ops.length&&ops[vi][0]<=t+1e-9)manual=ops[vi++][1];
+  for(const s of pending)if(s.t<=t+1e-9&&!burning.has(s.a))startFire(s);
+  const arrivals=inbound[i];
+  if(arrivals){
+   for(let j=0;j<arrivals.length;j+=5){
+    const a=arrivals[j],m=arrivals[j+1],E=arrivals[j+2],S=arrivals[j+3],e=arrivals[j+4];
+    a.m+=m;a.E+=E;a.S+=S;moving-=S;
+    a.inFlight=Math.max(0,a.inFlight-gasVolume(m,E));
+    activate(a,t,e.left===a?e.start:e.end,e)
    }
    inbound[i]=null
   }
-  for(const s of starts)if(t+1e-9>=s.time&&s.bin.t===Infinity)activate(s.bin,i,s.p);
-  for(let a of cells)if(a.t<=t+1e-8){
-   if(!a.col)a.col=series();
-   a.c=Math.max(0,a.m/a.V);a.col[i]=a.c
-  }
-  // Test this instant's measured tracer, before releasing new smoke.
-  if(advancePiles)advancePiles(i,frames[fi]);
-  const fanOn=userFan??(auto&&vent&&vent.t<=t+1e-8);
-  fanRemoval[i]=fanRemoved;madeSeries[i]=made;lostSeries[i]=loss;movingSeries[i]=Math.max(0,moving);
-  heat[i]=fire;flame[i]=cover;
+  for(const s of fires)if(t+1e-9>=s.time)activate(s.a.bin,t,s.a.p,null);
+  held=0;
+  for(const a of cells){snapshot(a,i);held+=a.S}
+  if(checkPiles)checkPiles(i,frames[fi]);
+  madeLog[i]=made;heldLog[i]=held;movingLog[i]=Math.max(0,moving);
+  outsideLog[i]=outside;overflowLog[i]=overflow;ventLog[i]=removed;ventVolume[i]=pumped;
   if(i===max-1)break;
-  const grow=frames[fi][2]!==false;
-  fire+=clamp((grow?.891:.29)-fire,-dt*.255,dt*.062);
-  cover+=clamp((grow&&t>=16?1:0)-cover,-dt*.34,dt/13);
-  for(let s of starts){
-   const a=s.bin;if(t+1e-9<s.time)continue;
-   const rate=unit?1.85+5.43*fire:s.pile?8.2*towerPilePower(s,t)/1000:8.2;
-   const add=Math.max(0,Math.min(a.V-a.m-a.inFlight,rate*dt*(1-a.c)));
-   a.m+=add;made+=add
+  const fanOn=manual??(auto&&vent&&t>=vent.t);
+  if(fanOn&&vent?.m>0){
+   const v=Math.min(vent.vol,4*dt*Math.min(1,(vent.H-vent.h)/.60));
+   removed+=take(vent,v)[2];pumped+=v
   }
-  if(fanOn&&vent&&vent.m>0){
-   const removed=vent.m*(-Math.expm1(-4*dt/vent.V));
-   vent.m-=removed;fanRemoved+=removed
+  for(const a of cells)if(a.outside&&a.m>0&&!(a.stairBit&frames[fi][3])){
+   outside+=take(a,a.vol*(a.stairBit?outdoorFraction:.065*dt))[2]
   }
-  for(const a of cells)if(a.outside&&a.m>0){
-   if(a.stairBit&frames[fi][3])continue;
-   const r=a.stairBit?a.c*a.V*stairFraction:a.m*.065*dt;
-   a.m-=r;loss+=r
-  }
-  for(const e of reachable){
-   if(!e.open)continue;
-   const diff=e.left.c-e.right.c,rev=diff<0;
-   if(Math.abs(diff)<1e-12||rev&&!e.both||t+1e-9<(rev?e.bReady:e.aReady))continue;
-   const a=rev?e.right:e.left,b=rev?e.left:e.right;
-   const pulse=e.burst&&t-e.opened<9?e.burst*Math.exp(-(t-e.opened)/1.38):0;
-   let rate=e.rate*Math.abs(diff)*(1+pulse*2.55);
-   // A two-way exchange stops at equal concentrations, counting parcels
-   // already committed to the receiver. Otherwise a long dead end can
-   // repeatedly overfill and reverse with no change at the source.
-   // Rising one-way plumes retain the original downstream volume limit.
-   const cap=e.both?(a.m*b.V-(b.m+b.inFlight)*a.V)/(a.V+b.V):b.V-b.m-b.inFlight;
-   const mass=Math.min(rate*dt,a.m*.62,cap);
-   if(mass<1e-13)continue;
-   const delay=rev?e.backDelay:e.delay;
-   const j=i+Math.max(1,Math.ceil(delay*smokeHz-1e-7));
-   const boost=unit?Math.min(2.6,pulse*2.17+Math.abs(diff)*.55):0;
-   if(j<max)(inbound[j]??=[]).push(b,mass,e,boost);
-   a.m-=mass;b.inFlight+=mass;moving+=mass;
-   if(e.t===Infinity){e.t=t;e.reverse=rev;e.firstExit=j/smokeHz;e.q=series()}
-   if(rev)e.firstMinus=Math.min(e.firstMinus,t);else e.firstPlus=Math.min(e.firstPlus,t);
-   if(unit&&(!i||!e.q[i-1]||e.q[i-1]*(rev?-1:1)<0))e.releases.push({t,rev,boost,exit:j/smokeHz});
-   e.q[i]=(rev?-1:1)*mass/dt
+  for(const e of available)send(e,i,t);
+  for(const a of cells)coolGas(a,dt);
+  for(const s of fires)emit(s,t,i);
+  for(const r of radiation){
+   if(burning.has(r.target))continue;
+   const fire=r.advance(t,frames[fi][1]);
+   if(fire&&fire.t<=horizon){heat.spread.push(fire);startFire(fire)}
   }
  }
- if(roomHeat){
-  // Furnished-room spread is computed before the tracer pass. Interleave
-  // its events with the landing fires generated during that pass.
-  network.origins.sort((a,b)=>a.t-b.t);
-  roomHeat.spread.sort((a,b)=>a.t-b.t);
-  roomHeat.piles.sort((a,b)=>a.source.t-b.source.t)
- }
+ origins.sort((a,b)=>a.t-b.t);
+ heat.spread.sort((a,b)=>a.t-b.t);
+ heat.piles.sort((a,b)=>a.source.t-b.source.t);
  function balance(t){
-  let stored=0,travel=atSample(movingSeries,t);
-  for(const a of cells){
-   const m=atSample(a.col,t)*a.V;
-   if(t<a.t)travel+=m;else stored+=m
-  }
-  const sent=atSample(madeSeries,t),removed=atSample(fanRemoval,t),outside=atSample(lostSeries,t);
-  return {stored,travel,sent,removed,outside,error:sent-travel-removed-stored-outside}
+  const sent=atSample(madeLog,t),stored=atSample(heldLog,t),travel=atSample(movingLog,t),removed=atSample(ventLog,t),
+   outside=atSample(outsideLog,t),overflow=atSample(overflowLog,t);
+  return {sent,stored,travel,removed,outside,overflow,error:sent-stored-travel-removed-outside-overflow}
  }
- let fan=null;
- if(vent){
-  fan={at(t){
-   let last=lastAt(steps,t),on=last?last[1]:!!(auto&&vent.t<=t+1e-8);
-   let c=cellLoad(vent,t);
-   return {on,last:last?.[0]??null,arrival:vent.t,elapsed:Math.max(0,t-vent.t),c,removed:atSample(fanRemoval,t),Q:on?4:0,
-    label:on?'運轉中':last?'已停機':auto?'待命':'停用'}
-  },arrival:vent.t,volume:vent.V,fan:4}
+ function outdoorAt(t,floor){
+  const a=node('outdoor',floor)?.bin;
+  if(!a)return {blocked:false,load:0,outflow:0};
+  const blocked=!!(lastAt(frames,t)?.[3]&a.stairBit),load=cellLoad(a,t);
+  return {blocked,load,outflow:blocked?0:load*a.V*outdoorFraction/dt}
  }
- return {cells,links:reachable,bins,horizon,heat,flame,fan,balance,roomHeat,outdoorAt}
+ const fan=vent&&{arrival:vent.t,volume:vent.V,fan:4,at(t){
+  const last=lastAt(ops,t),on=last?last[1]:!!(auto&&t>=vent.t);
+  return {...sample(vent,t),on,last:last?.[0]??null,arrival:vent.t,elapsed:Math.max(0,t-vent.t),removed:atSample(ventVolume,t),Q:on?4:0,
+   label:on?'運轉中':last?'已停機':auto?'待命':'停用'}
+ }};
+ return {cells,links:available,bins,horizon,fan,balance,roomHeat:heat,outdoorAt,sample}
 }
+
 // For each end of a path, wait for the front to reach the opening before
 // releasing a parcel. Long ducts have a travel time on each side of the damper.
 function studioTransit(o,G){
@@ -5003,9 +5154,7 @@ function towerTransit(o){
  const {ns,edges,node,starts}=compute(allOpen,true);
  const bins=ns.map(a=>{
   a.t=Infinity;a.prev=null;
-  const room=['lab','office','read','classroom'].includes(a.k);
-  const V=a.k==='outer'?(20.4-15.9)*(4.53+2.04)*1.8:room?16:/^h\d/.test(a.k)?1.48:1.25;
-  return a.bin={V,id:a.id,outside:['window','edge','outdoor'].includes(a.k),stairBit:a.k==='outdoor'?1<<a.i:0}
+  return a.bin=towerBin(a)
  });
  const flags=Object.fromEntries(gateKeys.map((k,i)=>[k,i]));
  const links=edges.map((e,id)=>{
@@ -5025,10 +5174,7 @@ function towerTransit(o){
   // front has already reached the leaf, only the remaining distance is due.
   const fraction=!gated?0:e.port?e.fraction:up?.46:hall?.5:A==='lab'&&B==='low'?.79:A==='low'?.08:.68;
   const lead=sec*fraction,backLead=gated?sec*(1-fraction):0;
-  // Scale tracer exchange by the clear area relative to a full-size door.
-  const areaFactor=e.port?.service?e.port.w*(e.port.head-e.port.sill)/(1.66*2.31):1;
-  const rate=up?3.15:ex?1.9:A==='outer'||B==='outer'?5.4:3.63*areaFactor;
-  return e.stream={id,left:bins[a.id],right:bins[b.id],both:e.both,start:a.p,end:b.p,raw:e,rate,
+  return e.stream={id,left:bins[a.id],right:bins[b.id],both:e.both,start:a.p,end:b.p,raw:e,
    lead,backLead,delay:Math.max(.1,sec-lead),backDelay:Math.max(.1,sec-backLead),key:gated?flags[gate]:-1,mask:(1<<f)|extra}
  });
  // Keep the actual per-floor fuel masks with each action. The all-open
@@ -5043,7 +5189,7 @@ function towerTransit(o){
   if(towerHasPile(source.a,lastAt(frames,source.t)))lightTowerPile(o,source);
   else source.smokeOnly=true
  }
- const flow=transit(o,{unit:false,bins,links,frames,node,origins:starts,starts:starts.map(s=>({...s,bin:s.a.bin,p:s.a.p})),vent:hasVent(o)?node('outer',o.f).bin:null});
+ const flow=transit(o,{unit:false,bins,links,frames,node,origins:starts,vent:hasVent(o)?node('outer',o.f).bin:null});
  const roomHeat=flow.roomHeat;
  flow.flashAt=roomHeat.flashAt;
  for(const a of ns){a.t=a.bin.t;let via=a.bin.via?.raw;if(via)a.prev=via.a===a?via.b:via.a}
@@ -5083,6 +5229,10 @@ function lightTowerPile(o,source){
 }
 // Illustrative local carton fire in kW. Its growth and smoke contribution
 // continue after the door closes. It cannot flash over an entire stair.
+function towerFirePower(s,t){
+ if(t<s.t)return 0;
+ return s.pile?towerPilePower(s,t):s.smokeOnly?0:Math.min(5000,1055*((t-s.t)/75)**2)
+}
 function towerPilePower(source,t){
  return t<source.t?0:60+540*Math.min(1,(t-source.t)/45)**2
 }
@@ -5104,7 +5254,6 @@ function towerPileTail(frames){
 // calculation. Build only sites where cartons exist at some point in time.
 function towerPileStepper(o,network,heat,addSource){
  const {node,frames,origins}=network,sites=[];
- const rooms=new Map(heat.rooms.map(r=>[r.source.a,r.source]));
  const adjacent={safe:'read',open:'lab',inner:'classroom',outdoor:'office'};
  for(const [k,fuel] of Object.entries(stairFuels)){
   const fuelKey=gateKeys.indexOf(fuel),door=gateKeys.indexOf(k);
@@ -5114,7 +5263,7 @@ function towerPileStepper(o,network,heat,addSource){
   for(let f=0;f<N;f++){
    const bit=1<<f;
    if(!(mask&bit)){below=null;continue}
-   const a=node(k,f),room=rooms.get(node(adjacent[k],f));
+   const a=node(k,f),room=node(adjacent[k],f).bin;
    const manual=origins.find(s=>s.pile&&s.a===a);
    const site={a,room,manual,bit,below,door,outer,fuelKey,first:-1,fire:null};
    sites.push(site);
@@ -5129,11 +5278,11 @@ function towerPileStepper(o,network,heat,addSource){
    const {a,manual,room,bit,below,door,outer,fuelKey}=site;
    let source=manual;
    if(!manual||t+1e-9<manual.t){
-    const sameFloor=room&&room.t<=t+1e-9&&(c[door]&bit)&&(outer<0||(c[outer]&bit));
+    const sameFloor=room.fire&&!room.fire.smokeOnly&&room.fire.t<=t+1e-9&&(c[door]&bit)&&(outer<0||(c[outer]&bit));
     // Only the directly adjoining lower landing can transfer heat upward.
     // The next floor starts its own full interval when this one ignites.
-    const from=sameFloor?room:below?.fire;
-    if(!from||!(c[fuelKey]&bit)||a.bin.c<=towerPileSmokeLimit){
+    const from=sameFloor?room.fire:below?.fire;
+    if(!from||!(c[fuelKey]&bit)||!a.bin.smoky){
      site.first=-1;
      continue
     }
@@ -5153,36 +5302,31 @@ function towerPileStepper(o,network,heat,addSource){
 // Effective radiation factors, cooling and ignition dose are teaching
 // assumptions, NOT measured material or door ratings. Only the exposed fuel
 // can ignite. Stair smoke or the stair structure alone is never a fuel.
-function towerExposure(o,room,node,frames,horizon,pending,burning){
+function towerExposure(room,node,frames,radiation,burning){
  const {source}=room,{s,f,t:ignition}=source;
  const through=(from,to)=>from?.adj.find(([n])=>n===to)?.[2].stream.id;
  function expose(target,paths,x,y){
   if(!target||burning.has(target))return;
   const routes=paths.filter(p=>p.ids.every(id=>id!=null)&&frames.some(([,v])=>p.ids.every(i=>v[i])));
   if(!routes.length)return;
-  const history=frames.map(([t,v])=>[t,routes.filter(p=>p.ids.every(i=>v[i])).sort((a,b)=>b.factor-a.factor)[0]]);
-  const dt=1/smokeHz,decay=Math.exp(-dt/55),ambient=293.15;
-  let stored=0,j=0;
-  const until=Math.min(horizon,pending.get(target)?.t??Infinity);
-  for(let i=Math.round(ignition*smokeHz);i<until*smokeHz;i++){
-   const t=i/smokeHz;
-   while(j+1<history.length&&history[j+1][0]<=t+1e-9)j++;
-   const route=history[j][1];
-   // One effective exposure per target, never add parallel views of a
-   // single flame. Closing the opening stops input; cooling continues.
+  const dt=1/smokeHz,decay=Math.exp(-dt/55),ambient=gasT;
+  let stored=0,hot=0;
+  radiation.push({target,advance(t,flags){
    stored*=decay;
-   if(!route)continue;
-   const kelvin=ambient+Math.min(580,room.exposureHeat(t));
-   const incident=route.factor*5.67e-11*(kelvin**4-ambient**4);
+   if(t<ignition||source.a.bin.t>t)return;
+   const a=source.a.bin;
+   if(t<=room.flashAt)hot=Math.min(580,a.dT*Math.min(1,a.vol/a.A/.38));
+   let factor=0,name;
+   for(const route of routes)if(route.factor>factor&&route.ids.every(i=>flags[i])){
+    factor=route.factor;name=route.name
+   }
+   if(!factor)return;
+   const incident=factor*5.67e-11*((ambient+hot)**4-ambient**4);
    stored+=Math.max(0,incident-10)*dt;
-   if(stored<125)continue;
-   const when=(i+1)/smokeHz,z=target.i*DH;
-   if(when>=until)break;
-   const p=[x,y,z+.515];
-   pending.set(target,{a:target,s:target.k,f:target.i,p,t:when,
-    time:when+(target.p[2]-p[2])/o.vv,spread:route.name,from:source.a.id});
-   break
-  }
+   if(stored<125)return;
+   const when=(Math.round(t*smokeHz)+1)/smokeHz,p=[x,y,target.i*DH+.515];
+   return {a:target,s:target.k,f:target.i,p,t:when,time:when+(target.p[2]-p[2])/room.speed,spread:name,from:source.a.id}
+  }})
  }
  const a=source.a;
  if(s==='lab'||s==='read'){
@@ -5199,79 +5343,6 @@ function towerExposure(o,room,node,frames,horizon,pending,burning){
   return {ids:[through(a,below),through(below,above),through(above,b)],factor,name}
  }
  expose(b,[vertical('window',.47,'上下層外窗'),vertical('edge',.43,'外牆層間縫')],31.2,-2.93)
-}
-
-
-// The tower tracer is dimensionless. Do not convert it to degrees or ignite
-// smoke-filled shafts. Only a burning furnished room gets a separate upper-
-// layer energy balance. Adjacent compartments are simplified as a pressure
-// sink for the heat calculation only; tower transport still uses the graph.
-function towerRoomHeat(o,starts,links,frames,horizon,node){
- const spans={read:[-30,-22],lab:[-22,-11],classroom:[5.72,15.9],office:[26.4,34.8]};
- const rooms=[],piles=[],spread=[],pending=new Map(),burning=new Set();
- for(const source of starts)if(spans[source.s]&&!pending.has(source.a))pending.set(source.a,source);
- // A new ignition may beat a later scripted one. Resolve candidates in time
- // order so a door action in the future cannot change an earlier frame.
- while(pending.size){
-  const source=[...pending.values()].sort((a,b)=>a.t-b.t)[0];
-  pending.delete(source.a);burning.add(source.a);
-  if(source.spread)spread.push(source);
-  const range=spans[source.s];
-  const [l,r]=range,z=source.f*3.6,h=3.37;
-  const geo={l,r,z,h,d:4.58,fuels:true},start={geo,id:0};
-  const sink={id:1,outside:true,geo:{l:r,r:r+40,z,h,d:8}};
-  const openings=[];
-  for(const e of links){
-   const {a,b,port}=e.raw;
-   if(a!==source.a&&b!==source.a)continue;
-   const other=a===source.a?b:a;
-   const kind=other.k==='window'?'jet':port?'door':other.k==='low'?'gap':'hole';
-   const raw=kind==='jet'?{kind,width:2.17,sill:.92,head:2.53}:kind==='door'?{kind,width:port.w,head:port.head??2.31,sill:port.sill??0}:{kind};
-   const p=port?[port.x,port.y,z+raw.head]:[other.p[0],other.p[1],z+3.19];
-   openings.push({id:openings.length,key:e.id,left:start,right:sink,both:false,start:p,end:p,raw,delay:.1,backDelay:.1,lead:0,backLead:0})
-  }
-  // Shift every operation to elapsed time from this particular ignition.
-  const localFrames=[];
-  for(const [t,flags] of frames){
-   if(t<=source.t)localFrames.length=0;
-   localFrames.push([Math.max(0,t-source.t),openings.map(e=>!!flags[e.key]),true])
-  }
-  const opts={vh:o.vh,vv:o.vv,time:Math.max(0,horizon-source.t),hrr:'tower5',ventBase:'off'};
-  const result=upperLayers(opts,{unitID:'tower',bins:[start,sink],links:openings,frames:localFrames,
-   starts:[{bin:start,p:source.p,time:(h-.515)/o.vv}],vent:null});
-  const when=source.t+result.flashAt,flashAt=when<=horizon?when:Infinity;
-  const windowHistory=[],win=openings.find(e=>e.raw.kind==='jet');
-  if(win)for(const [t,flags] of frames){
-   const open=!!flags[win.key];
-   if(windowHistory.at(-1)?.[1]!==open)windowHistory.push([t,open])
-  }
-  // Display a pre-flash estimate only. At full involvement the two-zone
-  // assumption ceases to be useful. Never extrapolate the temperature then.
-  rooms.push({source,geo,flashAt,power:result.power,
-   exposureHeat(t){
-    if(t<source.t)return 0;
-    // Keep the final pre-flash thermal driving term for exposed fuels.
-    // No extrapolation of room temperatures into a fully involved fire.
-    const age=Math.min(t,flashAt)-source.t;
-    return atSample(start.thermal,age)*Math.min(1,atSample(start.col,age)*h/.38)
-   },windowAge(t){
-   const action=lastAt(windowHistory,t);
-   return action?.[1]?Math.max(0,t-Math.max(action[0],flashAt)):0
-  },thermalAt(t){
-   const age=Math.max(0,t-source.t),s=result.thermalAt(age);
-   return {upperC:t>=flashAt?null:s.upperC,hotFor:t>=flashAt?result.holdSeconds:s.hotFor,
-    flashed:t>=flashAt,flashAt,flashEligible:t>=source.t,flashLimit:result.holdSeconds,thresholdC:result.thresholdC,fireFloor:source.f+1}
-  }})
-  towerExposure(o,rooms.at(-1),node,frames,horizon,pending,burning)
- }
- const flashAt=Math.min(Infinity,...rooms.map(r=>r.flashAt));
- const unavailable={upperC:null,hotFor:0,flashed:false,flashEligible:false,flashAt:Infinity,flashLimit:3,thresholdC:600};
- return {rooms,piles,flashAt,spread,at(t){
-  const r=rooms.find(r=>r.flashAt<=t)||rooms.find(r=>r.source.t<=t);
-  let latest;for(const s of spread){if(s.t>t)break;latest=s}
-  const thermal=r?r.thermalAt(t):unavailable;
-  return latest?{...thermal,latestSpread:latest}:thermal
- }}
 }
 
 // Draw the parcel that actually crossed at its own departure time. After a
@@ -5395,24 +5466,52 @@ function towerTraces(G,t,m,puff){
   const {a,b,stream:s}=e;
   if(s.t>t||Math.max(a.i,b.i)<lo||Math.min(a.i,b.i)>hi)continue;
   const up=e.kind==='v',pipe=up&&a.k==='pipe';
+  if(up&&(pipe||a.k==='safe'||a.k==='open'||a.k==='inner')){
+   // One travelling lattice per shaft. The packet number follows the
+   // particle into the next storey, so neither its shape nor its lateral
+   // position restarts at a landing. Use the solver's rounded travel time.
+   const travel=s.firstExit-s.t;
+   const delay=Number.isFinite(travel)&&travel>0?Math.round(travel*smokeHz)/smokeHz:s.delay;
+   const count=pipe?24:16,phase=t*count/delay,last=Math.floor(phase);
+   const x=a.p[0],y=a.p[1]-(pipe?.45:.69);
+   for(let j=0;j<count;j++){
+    const u=(phase-last+j)/count,z=a.p[2]+(b.p[2]-a.p[2])*u;
+    if(z<lo*DH||z>=(hi+1)*DH)continue;
+    // Only sample what actually left this landing. An earlier door
+    // closure cuts off the feed but cannot remove the in-flight tail.
+    const rate=streamAt(s,(last-j)*delay/count);
+    if(rate<1e-8)continue;
+    const packet=last-j-a.i*count,seed=packet*3.179+x*2.87;
+    const density=Math.sqrt(rate/(rate+(pipe?.14:1.08)));
+    const wave=packet*7.83/count+x*.71+z*.42;
+    const drift=.54*Math.sin(wave)+.28*Math.cos(wave*1.67)+.18*Math.sin(seed);
+    const r=(pipe?.63:1.31)*(.56+.44*density)*(1+.16*Math.cos(wave*1.52)+.09*Math.sin(seed*2));
+    const opacity=density*(.74+.15*Math.sin(wave*1.24)+.08*Math.cos(seed));
+    puff([x+(pipe?.24:.71)*drift,y+.26*Math.cos(wave+seed),z],r,opacity,1.19,seed,0,0)
+   }
+   continue
+  }
   const hatch=e.port?.service;
   // The entry and exit legs are on opposite sides of the leaf. Read the
   // historical mask, never the solver's final state after running ahead.
-  const gated=!!e.port&&s.key>=0,closed=gated&&!s.openAt(t);
-  const n=Math.max(3,Math.ceil(e.dist/(pipe?.284:hatch?.31:up?.45:.79)));
+  const gated=s.key>=0&&!!s.openAt,closed=gated&&!s.openAt(t);
+  const n=Math.max(3,Math.ceil(e.dist/(hatch?.31:up?.45:.79)));
   for(let rev of [false,true]){
    if(t<(rev?s.firstMinus:s.firstPlus))continue;
    const A=rev?b:a,B=rev?a:b,delay=rev?s.backDelay:s.delay,lead=rev?s.backLead:s.lead;
    const crossing=gated?streamAt(s,t,rev):0;
-   for(let j=0;j<=n;j++){
-    const u=j/n,lag=u*(delay+lead)-lead;
+   // Move the sample positions with the gas, so a short release does
+   // not disappear in a succession of stationary patches.
+   const duration=lead+delay,phase=up?0:t*n/duration,step=Math.floor(phase);
+   for(let j=0;j<(up?n+1:n);j++){
+    const u=(j+phase-step)/n,lag=u*duration-lead;
     // Stop the approach at the instant of closure. On the receiving
     // side draw only parcels released before it, moving away from the leaf.
     if(closed&&lag<=0)continue;
     let q=lag>=0?streamAt(s,t-lag,rev):atSample(A.bin.col,t-lag-lead)*1.66;
     if(gated&&lag<0)q=Math.min(q,crossing*2);
     if(q<1e-8)continue;
-    const alpha=tracerWeight(q*.51),k=a.id*3.187+b.id*.32+j*3.179;
+    const alpha=tracerWeight(q*.51),k=a.id*3.187+b.id*.32+(j-step)*3.179;
     let p=A.p.map((x,i)=>x+(B.p[i]-x)*u);
     if(e.aperture){
      const v=rev?1-u:u,m=e.fraction,H=e.aperture;
@@ -5421,11 +5520,11 @@ function towerTraces(G,t,m,puff){
     if(p[2]<lo*3.6-.069||p[2]>(hi+1)*3.6)continue;
     if(up){p[0]+=.105*Math.sin(4.2*t-u*8);p[1]-=.42}
     if(!up&&!hatch)p[2]-=.19*alpha;
-    const radius=pipe?.596:up?1.32:hatch?Math.min(.79,e.port.w*.36+Math.abs(p[0]-e.port.x)*.38):1.037;
+    const radius=up?1.32:hatch?Math.min(.79,e.port.w*.36+Math.abs(p[0]-e.port.x)*.38):1.037;
     // The tail may still reach the landing centre. Leave a clear seam
     // at the shut leaf even while that smoke is moving downstream.
     let extent=radius*(.56+.44*alpha);
-    if(closed){
+    if(closed&&e.aperture&&e.port){
      const axis=e.port.key==='window'?1:0;
      const clearance=Math.abs(p[axis]-e.aperture[axis])-.13;
      if(clearance<.05)continue;
@@ -5921,7 +6020,7 @@ const lessons=[
  ['riser','管道間的三段煙路',7,[[15,'下層牆孔已連通'],[45,'樓板孔連通'],[114,'上層維修門開啟'],[148,'維修門關閉'],[159,'觀察上層餘煙']]],
  ['ring','塑膠管熔損與膨脹封堵',70,[[0,'管外已填塞'],[3,'管身仍完整'],[7,'管材軟化，膨脹材向內擠壓'],[14,'對照兩個管孔']]],
  ['duct','冷氣風管的感溫閘板',60,[[0,'先看關閉溫度與感溫元件'],[3,'兩側閘板尚未達溫'],[6,'兩側防火閘板都已關閉'],[14,'接管脫落，從管外留縫處觀察漏煙']]],
- ['tower','16 層的梯間與走廊',-1,[[0,'實作教室起火'],[10,'觀察起火層'],[22,'觀察煙前緣'],[29,'先看頂層梯間'],[36,'再看頂層走廊']]]
+ ['tower','16 層的梯間與走廊',-1,[[0,'實作教室起火'],[55,'觀察起火層的煙層下降'],[78,'觀察樓梯內的煙前緣'],[86,'先看頂層梯間'],[97,'再看頂層走廊']]]
 ];
 function lessonMenu(){
  const rows=lessons.filter(a=>a[2]!==-1&&(!onlyPenetrations||[7,70,60].includes(a[2])));
@@ -5959,7 +6058,7 @@ function startDemo(key){
  play(false);picking=false;panel(false);detailBack=null;cs=emptyCamera();
  opt=i===-1?initial(0):i>14?sectionLesson(i):newTheme(i);
  duo=['pair','ring','duct','lining'].includes(key);
- if(i===-1){opt.cam='main';opt.rate=2}
+ if(i===-1){opt.cam='main';opt.rate=4}
  opt.line=true;opt.time=stops[0][0];opt.labels=true;
  if(i===0||i===7){
   opt.rate=i===7?4:2;
@@ -5992,7 +6091,7 @@ const notes='<p>以 16 層、每層 3.6 公尺的假想剖面比較開口。低�
 function laws(){if(opt.section){modelHelp();return}let key=inStudio()?chapters[opt.unit][8]:opt.cam==='demo'?'details':isBoat()?boats[ix()][5]:opt.cam==='balcony'||opt.src==='outdoor'?'outdoor':cases[ix()][8];
  dialog('防火區劃原理與條文',notes+'<p>本模擬器以面積區劃、層間區劃與豎道區劃示範分隔效果。以下是建築設計施工編教學摘要，個案仍須核對核准圖說、適用版本與例外。</p>'+[key,...Object.keys(texts).filter(k=>k!==key)].map(k=>'<details '+(k===key?'open':'')+'><summary>'+texts[k][0]+'</summary><p><b>'+texts[k][1]+'</b></p>'+texts[k].slice(2).map(t=>'<p>'+t+'</p>').join('')+'</details>').join('')+refs())}
 tap('law',laws);tap('sectionLaw',laws);
-const method='<h3>秒數的讀法</h3><p>基隆市消防局防火宣導所舉的水平擴散約每秒 0.5 至 1 公尺，受熱煙氣垂直上升約每秒 3 至 5 公尺。本教材選用水平 0.8、垂直 3.6 公尺／秒，方便示範。兩者均可調整。這些是示意速度，個案並無固定值。</p><p>以起火時刻為 0，火源從該層地面上方約 0.52 公尺開始。模型每 0.1 秒更新分區存量及通道內移送量。煙前緣必須先到達開口，且開口連通時才開始移送。開口兩側的積煙差異越大，開門初期的湧煙示意越明顯。煙前緣高度以一樓地面為基準，顯示最先到達的最高豎向路徑。畫面部分牆體剖除，煙以可視化紋理表現，紋理深淺不代表實測濃度。</p><p>開口預設套用各層，亦可只開起火層或加選另一層。外牆層間縫開關維持全棟設定。切換分隔會記在當前秒數。已通過開口的煙仍會移動。關閉代表完全切斷這條路徑的理想情境。真實防火門未必完全阻煙，另有遮煙、縫隙及漏煙要求。</p><p>排煙室另以簡化混合模型呈現進排風效果，限第一起火層。點「排煙室」可查看假設。起火居室另外以簡化雙層模型估溫，跨層煙流採相對煙量移送。未求解完整的壓力場、實際排煙效率、風向、開門角度、玻璃破裂、灑水抑制及毒氣。門只有開、關兩種狀態，沒有模擬門扇變形或受熱失效。起火居室的上層煙氣估溫達 600°C 並持續 3 秒才示範閃燃。3 秒為教學假設。沒有預測起燃、火焰傳播、人員逃生、ASET 或 RSET。第二起火點由講師指定。未連通只表示模型內沒有這條通路。不能據此判定安全、設計、簽證或決定真實火場逃生時間。</p>';
+const method='<h3>秒數的讀法</h3><p>基隆市消防局防火宣導所舉的水平擴散約每秒 0.5 至 1 公尺，受熱煙氣垂直上升約每秒 3 至 5 公尺。本教材選用水平 0.8、垂直 3.6 公尺／秒，方便示範。兩者均可調整。這些是示意速度，個案並無固定值。</p><p>每 0.1 秒計算各區存留的熱煙和通道內移動的煙。起火室的煙先沿天花板擴散，煙層降到門楣後才會從開啟的門流出。門關上時，示範假設該門完全阻煙。仍在燃燒的房間繼續蓄煙，已穿過門的煙繼續上升，可在梯間頂部累積。</p><p>高度從一樓地面起算，標示煙前緣曾到達的最高位置。畫面剖除部分牆體，煙霧深淺是視覺示意。開口可逐層切換，操作記在當下秒數。16 層模型只在第一起火層示範機械排煙。</p><p>模型在供氧充足的假設下計算煙氣、顯熱與碳煙。沒有求解壓力場、外風、門縫漏煙、門扇受熱失效、灑水或毒性。示範結果不能用來判斷實際避難時間、設計或簽證。</p>';
 function showGuide(){if(inStudio()){explain();return}
  dialog('教學與操作', '<h3>從水密艙到校舍</h3><p>先選船舶分艙，切換「乾艙與拆層」和「三種區劃一起看」。用相同破口比較進水前水密門的開關狀態。每次從乾艙重新計算，藍色顯示可進水的範圍。船上水往下流，校舍的熱煙常沿豎道向上。</p><p>接回芝加哥天使聖母學校的後方樓梯。一樓走廊有防火門保護，二樓梯口敞開，煙流向二樓走廊。切回建築煙流，使用「指定樓層開口」比較各層走廊，再用一般梯情境，再與室內安全梯、特別安全梯比較。</p><h3>點圖切換</h3><p>點元件或它的標字切換，再點一次切回。點一扇門只改一層，點梯段可切換整座梯間的開口。點樓層號放大，按「回到全棟」復位。船舶的進水處、水密門、甲板開口也能分別點選。</p><h3>現場演示</h3><p>選情境後會停在關鍵畫面。按「從頭播」或「重播操作」從第 0 秒開始，會依時間重現已記錄的開關動作。「播放」從目前秒數接續。拖動時間軸可倒回。播放倍率調整觀看速度，煙流設定則改變示範到達時間。</p><p>拖曳預設平移。切到「旋轉」或按住中鍵拖曳，模型會繞視野中央轉動。滾輪以指標為中心縮放，雙指可同時平移縮放。按「正視」回正角度，按「復位」或連按兩下空白處還原。拖動後標示會暫時隱藏。全棟顯示垂直高度，近景只顯示目前切片。切到「開口構造特寫」可只講門窗及管線。</p><p>分隔對照可在兩圖分別切換。排煙對照會同步門況，風機可以分別啟停。移除缺口並不能熄滅火源，若直接在豎道內起火，煙仍能沿豎道上升。</p><p>「備課與匯出」可儲存教學情境、下載目前圖像、匯出 GLB 幾何檔。模型離線可用，只有連至下方原始資料時需要網路。</p><h3>快捷鍵</h3><p>空白鍵播放或暫停，R 從頭播，方向鍵或簡報筆前後換情境，方括號前後一秒。P 投影，C 對照，L 標示，B 切換船舶與建築，Home 復位。</p>'+notes+method+refs())
 }
@@ -6146,9 +6245,9 @@ function smokePass(f,g,t,tex,zones=[]){
  function box(x,y,X,Y){xlo=Math.min(xlo,x);xhi=Math.max(xhi,X);ylo=Math.min(ylo,y);yhi=Math.max(yhi,Y)}
  // A ray intersects the local smoke volume over [entry,exit]. Depth grows
  // toward the observer. A wall shortens the interval, or rejects it entirely.
- function fill(a,lo,hi,top,dep,opacity){
+ function fill(a,lo,hi,top,dep,opacity,live=null){
    if(dep<.001||opacity<.003)return;
-   const cap=Math.min(top,a.h<=3.6?Math.max(0,a.h-.215):top);
+   const cap=live?top:Math.min(top,a.h<=3.6?Math.max(0,a.h-.215):top);
    const L=[Math.max(lo,a.l+.141),(a.cy||0)-a.d+.042,a.z+cap*(1-dep/top)];
    const H=[Math.min(hi,a.r-.141),(a.cy||0)+a.d-.117,a.z+cap];
    if(L[0]>=H[0])return;
@@ -6163,16 +6262,18 @@ function smokePass(f,g,t,tex,zones=[]){
    const front=L.map((v,j)=>((inv[j]>0?H[j]:v)-O[j])*inv[j]+u*slope[j]);
    const thick=L.map((v,j)=>Math.abs((H[j]-v)*inv[j]));
    const tx=44/sc,ax=slope[0],ay=slope[1],az=slope[2],lx=thick[0],ly=thick[1],lz=thick[2];
-   const ext=-Math.log(Math.max(.002,1-opacity))*.63;
+   const ext=live?(.08+.38*opacity)*opacity:-Math.log(Math.max(.002,1-opacity))*.63;
+   const seed=live?project([live.seed,a.cy||0,a.z+cap])[0]:0;
    for(let y=v;y<b;y++){
      let xF=front[0]+y*row[0],yF=front[1]+y*row[1],zF=front[2]+y*row[2];
      for(let x=u,k=y*w+u;x<r;x++,k++,xF+=ax,yF+=ay,zF+=az){
        const near=Math.min(xF,yF,zF),far=Math.max(xF-lx,yF-ly,zF-lz,Z[k]+.013);
        const len=near-far;if(len<=.001)continue;
-       const X=(x+phase)*tx,Y=(y-phase*.41)*tx;
+       const X=live?(Math.abs(x-seed)/sc-.61*t)*44:(x+phase)*tx;
+       const Y=live?(y/sc+(live.shaft?.89:.21)*t)*44:(y-phase*.41)*tx;
        const n=.57*turbulent(X*.031,Y*.029)+.28*turbulent(X*.098,Y*.103)+.15*turbulent(X*.259,Y*.26);
-       const shade=(31+51*n+14/(.65+len))|0;
-       const fog=(1-Math.exp(-len*ext*(.68+.65*n)))*.94;
+       const shade=live?(19+51*n+49*(1-opacity)+19/(.72+len))|0:(31+51*n+14/(.65+len))|0;
+       const fog=(1-Math.exp(-len*ext*(.68+.65*n)))*(live?.93:.94);
        const a0=(px[k]>>>24);
        px[k]=(Math.round(a0+(255-a0)*fog)<<24)|((shade+11)<<16)|((shade+7)<<8)|shade
      }
@@ -6252,12 +6353,12 @@ function showThermal(id,st,p,tower=false){
 function heatNotes(){
  return '<h3>閃燃的示範條件</h3><p>起火居室累積熱量後，高溫煙層與受熱表面向室內輻射熱，使多處可燃物接近同時起火。單憑煙的多少，無法判斷是否閃燃。</p>'+
  '<p>全棟及一般主題剖面借用上層煙氣約 600°C 作為指標，連續 3 秒才切換成閃燃畫面。3 秒是本教材為濾掉短暫高溫所設的條件。時間軸上的秒數來自本次設定，不能據此判斷可用避難時間。僅有煙通過的梯間、井道與戶外平台不觸發。</p>'+
- '<h3>16 層全棟</h3><p>起火居室採快速增長的示範火源，75 秒達 1,055 kW，繼續成長至 5,000 kW。居室按簡化雙層模型估溫，考慮開口散熱並假設供氧足夠。跨樓層的煙流用獨立的相對煙量模型，煙越深不表示當地溫度越高。未模擬門扇燒損。</p>'+
- '<h3>樓梯平台的紙箱</h3><p>點平台可堆放或移除紙箱。淨空的梯間只傳煙。平台有紙箱時，須同時有煙及持續熱源滿 '+towerPileSeconds+' 秒，才示範紙箱起火。熱源來自同層起火居室開啟的梯門（特別安全梯須兩道門同時開啟），或正下方同一座樓梯已起火的紙箱。每層獨立計時，任一條件中斷便重新計時。</p>'+
+ '<h3>16 層全棟</h3><p>起火居室採快速增長的示範火源，75 秒達 1,055 kW，繼續成長至 5,000 kW。各空間按尺寸計算上層煙氣、顯熱及碳煙，煙通過開口時一併帶走熱量。樓梯按設定速度向上傳煙，最上層可蓄煙。假設供氧充足，未計門扇燒損。</p>'+
+ '<h3>樓梯平台的紙箱</h3><p>點平台可堆放或移除紙箱。淨空的梯間只傳煙。平台有紙箱時，須煙量達門檻且有持續熱源滿 '+towerPileSeconds+' 秒，才示範紙箱起火。熱源來自同層起火居室開啟的梯門（特別安全梯須兩道門同時開啟），或正下方同一座樓梯已起火的紙箱。每層獨立計時，任一條件中斷便重新計時。</p>'+
  '<p>在此模型中，關門即停止新煙穿門。已越過門口的煙仍可在梯間移動，已點燃的紙箱仍會產煙。點「重設並淨空」會保留目前門況，從零秒重新示範。紙箱火源假設在 45 秒內由 60 kW 增至 600 kW，未計燃料耗盡。煙量門檻、時間和功率皆屬教學設定，不能據此推算真實引燃時間。</p>'+
  '<h3>跨房與跨層延燒</h3><p>下列居室延燒另採受熱量計算，假設開口旁有可燃物。閱覽區與實作教室可經連通門或牆頂空隙互相受熱。陽臺側鄰戶可經上下層開啟的外窗或外牆層間縫傳熱。關閉通道後，未起火的可燃物逐漸冷卻，已引燃的火源會自行發展。其他通道只示範煙流。</p>'+
  '<p>教學假設採熱煙層的等效輻射熱通量，估算溫度最高取 600°C。連通門、牆頂空隙、上下層外窗及外牆縫的傳熱係數分別設為 0.58、0.44、0.47、0.43，取同一處最強的傳熱路徑。超過 10 kW/m² 的部分累積受熱量，按 55 秒時間常數衰減，達 125 kJ/m² 示範引燃。這些是情境設定，沒有對應特定材料的實測引燃條件，不能用來預測火災時間。</p>'+
- '<h3>戶外安全梯的自然散煙</h3><p>對外開口常時暢通，封板只用於模擬缺失。本例以相對煙量示意每層向外散煙的效果。開口暢通時，該層以每秒 3 的指數衰減係數移除煙量，封堵後只停止該處的散煙。未依開口面積推算實際流量，也未計算風向或風壓。</p>'+
+ '<h3>戶外安全梯的自然散煙</h3><p>對外開口常時暢通，封板只用於模擬缺失。開口暢通時，該層以每秒 3 的指數衰減係數移除煙量，封堵後只停止該處的散煙。未依開口面積推算實際流量，也未計算風向或風壓。</p>'+
  '<h3>木牆延燒會增加多少熱和煙</h3><p>兩間房的火源位置、功率與通風條件相同。共同火源上限 300 kW，各有一個寬 0.80 m、高 2.15 m 的等效開口。左圖在火源超過 100 kW 後，假設木牆開始延燒，額外熱釋放率按時間平方增加，47 秒後達上限 1,800 kW。右圖石膏板不提供額外燃料。室內若另有大量可燃物，仍可能閃燃。</p>'+
  '<p>熱釋放率（kW）是每秒放出的熱量。室內碳煙量（g）是產生的碳煙扣掉已排出部分的存量。假設共同火源與木牆的碳煙產率分別為 0.004 和 0.0377 kg/kg，等效燃燒熱均取 35.2 MJ/kg。PVC 天花板僅呈現配置，未另計熔滴、熱釋放及產煙。</p>'+
  '<p>本對照以上層煙氣估溫達 600°C 作為閃燃示意的切換點。觸發後只呈現火勢，不再顯示該室的估算值。以上為教學設定，未使用特定板材組合的實測數據。</p>'+
@@ -6268,7 +6369,7 @@ function layerNotes(){
  '<p>固定 100 或 300 kW 代表從觀察起點即有此功率。成長火源採 Q = 1055 × (t / tᵍ)² kW，超快速、快速與中速分別取 75、150 及 300 秒。除內裝對照外，主題剖面超快速火源上限 3,000 kW，快速及中速上限 1,055 kW。熱釋放率為指定輸入，未模擬燃料耗盡或缺氧。切換火源會從零重算。</p>'+
  '<h3>門楣與開口</h3><p>煙前緣抵達一般門洞，且上層煙氣低於門楣，才按溫差與開口高度估算流出。開門時保留兩側既有存量，關門時保留已過門的煙。一般門寬假設 1.28 m，圖示門高約 2.29 m。以煙層底作近似中性面，兩側溢流量相減。主題剖面假設室內安全梯、特別安全梯及上層管道間繼續向上連通。煙前緣從通過梯門或樓板孔起算，上升距離為設定的垂直速度乘以經過時間，顯示至 54 公尺（相當於 15 個 3.6 公尺樓高）。圖外不另模擬頂部、停滯或其他出口。關門後已進入的煙仍往上移動。封閉樓板下方、室內及排煙室仍計入蓄煙。特別安全梯前室進排風各 4 m³/s，假設上層厚度低於 0.6 m 時，排出的氣體混入部分下層空氣。</p>'+
  '<h3>選用參數與限制</h3><p>常溫 20 °C，火源等效直徑 0.55 m，對流熱分率 0.65，顯熱衰減時間常數 65 秒，另以地板面積及最高 0.40 的有效耦合係數近似輻射熱損失。內裝對照的碳煙產率見上方說明。其他剖面物性參考 NIST 垃圾桶試體，採有效燃燒熱 35.2 MJ/kg、碳煙產率 0.0377 kg/kg，搭配 8700 m²/kg 消光係數估算 1 m 光程的不透明度，再以紋理示意。此組合未重現該試驗的熱釋放率歷程，也不代表所有學校用品。</p>'+
- '<p>下層視為常溫，熱氣層滿室後按體積上限處理，超量計為逸散，結果只適合觀察初期趨勢。未解房間壓力、漏縫、外風、機械系統曲線與毒性。16 層全棟沿用路徑與相對煙量示意，與主題剖面的雙層估算分開。兩者都不能作為實際避難時間、排煙設計或合規判定。</p>'+
+ '<p>下層視為常溫，熱氣層滿室後按體積上限處理，超量計為逸散，結果只適合觀察初期趨勢。未解房間壓力、漏縫、外風、機械系統曲線與毒性。全棟與主題剖面都不能作為實際避難時間、排煙設計或合規判定。</p>'+
  '<p><a href="https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.1889v1.pdf" target="_blank" rel="noopener">NIST CFAST 技術參考手冊，第 3、4、6 章</a>　<a href="https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir6509.pdf#page=14" target="_blank" rel="noopener">NISTIR 6509 成長火源公式</a>　<a href="https://www.nist.gov/el/fcd/transient-combustion-calorimetry-tcc/test069trashcanfullr2" target="_blank" rel="noopener">NIST 垃圾桶試驗 069</a>　<a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0120029&amp;flno=189" target="_blank" rel="noopener">臺灣消防設備設置標準第 189 條</a></p>'
 }
 const regularPowerOptions=$('powerSet').innerHTML;
@@ -6414,22 +6515,22 @@ function openEntry(key){
  if(room)switchTopic(room[0]);
  else if(boat)loadScenario(newBoat(boat[0]));
  else if(key==='clutter'||key==='clear'||key==='compare'||key==='closure'){
-  const s={...initial(7),f:3,cam:'stairs',line:false,scope:'fire',rate:4,time:55};
+  const s={...initial(7),f:3,cam:'stairs',line:false,scope:'fire',rate:key==='closure'?1:2,time:key==='closure'?90:108};
   const first=1<<s.f;
   setFloorMask(s,'safe',first);setFloorMask(s,'fuelSafe',key==='clear'?0:first|(first<<1)|(first<<2));
   if(key==='compare'||key==='closure'){
    const other={...s};
    if(key==='closure'){
-    // Same fuel on both sides. Only the right door closes at 20 s.
+    // Same fuel on both sides. Only the right door closes while the smoke jet is crossing the doorway.
     setFloorMask(other,'safe',0);
-    other.steps=[[0,portalCode(s),'初始分隔'],[20,portalCode(other),'4F 室內安全梯門　關閉']];
+    other.steps=[[0,portalCode(s),'初始分隔'],[90,portalCode(other),'4F 室內安全梯門　關閉']];
     s.closureLesson=true
    }else setFloorMask(other,'fuelSafe',0);
    s.alt=copyParts(other);s.landingPair=true
   }
   loadScenario(s)
  }
- else if(key==='shaft')loadScenario({...initial(6),f:3,cam:'main',line:false,scope:'pair',targetFloor:4,time:45,rate:4});
+ else if(key==='shaft')loadScenario({...initial(6),f:3,cam:'main',line:false,scope:'pair',targetFloor:4,time:86,rate:2});
  else if(key==='outlet'||key==='blocked'){
   const demo={...initial(9),src:'outdoor',cam:'balcony',line:false,time:12,rate:1,scope:'fire',defects:{fuelOutdoor:true},gateRows:{fuelOutdoor:8}};
   if(key==='blocked')demo.defects.stairBlock=true;
