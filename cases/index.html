@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>火災案例｜防火區劃模擬器</title>
+<title>經典案例｜防火區劃模擬器</title>
 <meta name="description" content="從整座啤酒廠到校舍樓梯，觀察區劃牆、防火門、逃生動線和火勢發展。"><meta name="theme-color" content="#ffffff">
 <style>
 *{box-sizing:border-box}html,body{margin:0;color:#133447;background:white;font:16px/1.45 "PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;--sea:#006d65;--rust:#a83914;--muted:#4e6673;--edge:#d6e2e5}
@@ -55,16 +55,34 @@ body.big header,body.big #lead{display:none}body.big #stage{margin:7px auto;widt
 @media(max-width:460px){nav{gap:8px}nav button{font-size:13px}nav button span{display:none}#extras{font-size:12px}#summary strong{display:block;margin-bottom:3px}#ticks button{font-size:11.5px}#kicker{letter-spacing:0}}
 @media(max-height:520px) and (orientation:landscape){
 header{min-height:37px;padding:0 12px}nav button{font-size:14px}#lead{flex-direction:row;gap:8px;align-items:center;padding:4px 12px}#kicker{display:none}#lead h1{font-size:18px}#extras{font-size:12px;gap:6px}#summary{font-size:13px;text-align:center;margin:0 8px 4px}footer{padding:4px 12px;font-size:13px;flex-wrap:nowrap}#steps{order:0;flex:1}#ticks button{font-size:11px}#play{padding:.5em .65em;min-width:5em}#lead .switch button,#wall{padding:.35em .65em}}
+/* Keep the same main navigation on every model. */
+#mast{display:flex;align-items:center;min-height:clamp(48px,6.45vh,65px);padding:0 clamp(12px,1.65vw,34px);gap:0;color:#102f44;font:clamp(14px,1.06vw,18px)/1.5 "PingFang TC","Microsoft JhengHei",sans-serif}
+#mast .return{color:inherit;font-size:1.2em;letter-spacing:.02em;gap:.44em;font-weight:800;padding:0;min-width:clamp(146px,13.1vw,230px)}
+#mast .return svg{width:1.55em;height:1.55em}
+#mast nav{display:flex;align-self:stretch;align-items:stretch;gap:clamp(18px,2.45vw,48px);height:auto;flex:0 1 auto;justify-content:flex-start}
+#mast nav a{display:flex;align-items:center;border-bottom:3px solid transparent;color:#456272;font-size:1.045em;padding:.2em .12em 0}
+#mast nav a[aria-current=page],#mast nav a:hover{color:var(--sea);border-color:var(--sea)}
+#mast #sources{font-size:1em}
+#cases{display:flex;justify-content:center;height:clamp(42px,5.5vh,57px);flex:none;gap:clamp(15px,3vw,72px);background:#f1f6f6;border-bottom:1px solid var(--edge);padding:0 12px}
+#cases button{font-weight:650;color:#435c69;font-size:clamp(14px,1.11vw,20px)}
+#cases button[aria-current=true]{color:var(--sea);font-weight:800}
+body.big #cases{display:none}
+@media(max-width:1020px){#mast .return{min-width:0;margin-right:2.1vw}#mast nav{gap:clamp(7px,1.7vw,15px)}#cases{justify-content:space-evenly;gap:10px}}
+@media(max-width:699px){#mast{padding-inline:10px;min-height:45px}#mast .return{display:none}#mast nav{flex:1;justify-content:space-between;gap:clamp(5px,1.65vw,10px)}#mast nav a{font-size:clamp(11px,3.13vw,15px)}#mast #sources{margin-left:1.5vw}#cases{height:40px;gap:6px;padding:0 6px}#cases button{font-size:clamp(12px,3.08vw,14px)}}
+@media(max-width:490px){#cases button span{display:none}}
+@media(max-height:520px) and (orientation:landscape){#mast{min-height:34px}#cases{height:32px}#cases button{font-size:13px}}
+@media(max-width:350px){#mast{padding-inline:5px}#mast nav a{padding:0}#cases{justify-content:space-between}}
 </style></head><body>
-<header>
-<a class="return" href="../" title="返回模擬器" aria-label="返回模擬器"><svg viewBox="0 0 24 24"><path d="M9 5L2 12l7 7M2 12h19"/></svg><span>防火區劃</span></a>
-<nav aria-label="火災案例">
+<header id="mast"><a class="return" href="../" title="返回模擬器" aria-label="返回模擬器"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 21V3h13v5M3 9h9M3 15h6M1 21h8" stroke-width="2"/><path d="M16 22c-4 0-6-2-6-5 0-2 1-4 2-5 0 2 1 3 2 3 2-2 2-5 2-7 4 3 6 6 6 9 0 3-2 5-6 5Z" fill="#de642f" stroke="none"/></svg><span>防火區劃</span></a>
+<nav aria-label="模型"><a href="../?demo=unit">主題剖面</a><a href="../">16 層全棟</a><a href="../?demo=ship0">船舶分艙</a><a href="../?demo=fire">火災歷程</a><a href="?case=wei" aria-current="page">經典案例</a></nav>
+<button id="sources" title="史料與示意範圍" aria-label="史料與示意範圍"><svg viewBox="0 0 24 24"><path d="M12 21C9 18 5 18 2 18V4c4 0 7 0 10 3 3-3 6-3 10-3v14c-4 0-7 0-10 3ZM12 7v14"/></svg><span>案例資料</span></button></header>
+<nav id="cases" aria-label="經典案例">
 <button data-key="wei">衛爾康</button>
 <button data-key="chi">芝加哥<span>學校</span></button>
 <button data-key="plant"><span>英國</span>啤酒廠</button>
 <button data-key="glasgow">格拉斯哥<span>倉庫</span></button>
 <button data-key="india">印度<span>學校</span></button></nav>
-<button id="sources" title="史料與示意範圍" aria-label="史料與示意範圍"><svg viewBox="0 0 24 24"><path d="M12 21C9 18 5 18 2 18V4c4 0 7 0 10 3 3-3 6-3 10-3v14c-4 0-7 0-10 3ZM12 7v14"/></svg><span>案例資料</span></button></header>
+
 <main>
 <div id="lead"><div><p id="kicker"></p><h1 id="title"></h1></div>
 <div id="extras">
@@ -79,5 +97,5 @@ header{min-height:37px;padding:0 12px}nav button{font-size:14px}#lead{flex-direc
 <div class="tools"><button title="調整播放速度" id="rate">1×</button><button title="放大投影" id="focus" aria-label="放大投影"><svg viewBox="0 0 24 24"><path d="M3 9V4h5M16 4h5v5M21 15v5h-5M8 20H3v-5"/></svg></button></div>
 </footer>
 <dialog id="facts"><div class="row" style="justify-content:space-between"><h2 id="refTitle"></h2><button id="close" aria-label="關閉" title="關閉"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><div id="context"></div></dialog>
-<script src="./motion.js"></script><script src="./walk.js"></script><script src="./player.js"></script>
+<script src="./motion.js"></script><script src="./walk.js"></script><script src="./player.js?v=classic1"></script>
 </body></html>

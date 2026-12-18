@@ -96,10 +96,10 @@ function seek(x){fraction=Math.max(0,Math.min(1,x));running=false;hold=0;draw();
 function toggle(){running=!running;if(running&&fraction>=1){fraction=0;hold=0}kick()}
 function reset(){fraction=0;hold=0;running=true;draw();kick()}
 async function loadScene(id,keep=false,push=false){
- key=Object.hasOwn(data,id)?id:'plant';if(!keep){fraction=0;detail=false;wall=true;walls=[false,true];running=true;hold=0}
+ key=Object.hasOwn(data,id)?id:'wei';if(!keep){fraction=0;detail=false;wall=true;walls=[false,true];running=true;hold=0}
  const epoch=++order,ks=scene();ready=false;model.style.visibility='hidden';$('status').hidden=false;$('status').textContent='載入模型中…';$('message').textContent='';refresh();fit();
  if(push&&location.protocol!=='file:'){const u=new URL(location.href);u.searchParams.set('case',key);history.replaceState(null,'',u)}
- document.title=data[key].tag+'｜火災案例';
+ document.title=data[key].tag+'｜經典案例';
  const ids={plant:['plant','ruin','open','over','lost'],bass:['bs','bg'],glasgow:['gs','gg'],chi:['chi'],wei:['wei'],india:['india','walk']}[ks]
  try{await Promise.all([...ids,'fire','fog'].map(asset))}catch(e){if(epoch===order){$('status').textContent='模型未載入，請點此重試';$('status').onclick=()=>loadScene(key,true)}return}
  if(epoch!==order)return;ready=true;$('status').hidden=true;model.style.visibility='';fit();kick()
@@ -136,5 +136,5 @@ document.addEventListener('keydown',e=>{
  else if(e.key.toLowerCase()==='r')reset()
 })
 new ResizeObserver(fit).observe($('stage'));window.addEventListener('resize',fit);
-loadScene(params.get('case')||'plant')
+loadScene(params.get('case')||'wei')
 
