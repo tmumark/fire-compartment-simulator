@@ -1,0 +1,83 @@
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>火災案例｜防火區劃模擬器</title>
+<meta name="description" content="從整座啤酒廠到校舍樓梯，觀察區劃牆、防火門、逃生動線和火勢發展。"><meta name="theme-color" content="#ffffff">
+<style>
+*{box-sizing:border-box}html,body{margin:0;color:#133447;background:white;font:16px/1.45 "PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;--sea:#006d65;--rust:#a83914;--muted:#4e6673;--edge:#d6e2e5}
+:root{--pad:clamp(14px,2.3vw,52px)}
+body{height:100vh;height:100dvh;display:flex;flex-direction:column}
+nav,header,main,section,footer,button,a,div{min-width:0}header,nav,.row,button,.return,.tools,footer,#stage{display:flex;align-items:center}
+button,a{font:inherit;font-weight:650;cursor:pointer;text-decoration:none;white-space:nowrap;touch-action:manipulation}button{background:none;border:none;border-radius:7px;padding:.46em .72em;color:inherit;justify-content:center;gap:.4em;line-height:1.35}
+button:hover,.return:hover{background:#eef6f5;color:#005f5a}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #e7793c;outline-offset:2px}
+button:active{filter:brightness(.9)}[hidden]{display:none!important}
+header{min-height:clamp(54px,7.1vh,72px);padding:0 var(--pad);border-bottom:1px solid var(--edge);gap:clamp(12px,3vw,60px);flex-shrink:0}
+.return{gap:6px;font-weight:800;color:#163747;font-size:1.04rem;border-radius:6px;padding:.35em .25em}
+nav{gap:clamp(8px,2vw,44px);height:100%;overflow-x:auto;scrollbar-width:none}
+nav button{border-bottom:3px solid transparent;height:100%;padding:.25em .12em 0;font-size:clamp(15px,1.19vw,21px);border-radius:0}
+nav button[aria-current=true]{color:var(--sea);border-color:var(--sea)}
+svg{width:1.25em;height:1.25em;display:block;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+#sources{margin-left:auto;font-size:.95rem;color:var(--muted)}
+main{display:flex;flex:1;min-height:0;flex-direction:column}
+#lead{padding:clamp(8px,1.5vh,18px) var(--pad) 5px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex:none}
+#kicker{font-weight:700;font-size:clamp(13px,1.09vw,19px);color:var(--rust);margin:0 0 .2em;letter-spacing:.025em}
+h1{font-size:clamp(22px,min(2.4vw,4.1vh),46px);line-height:1.26;margin:0;font-weight:800;letter-spacing:.015em;text-wrap:balance}
+#extras{display:flex;align-items:center;flex-wrap:wrap;gap:10px;justify-content:flex-end;font-size:clamp(13px,1.1vw,19px);flex-shrink:0}
+.switch{display:flex;gap:0;background:#ecf2f3;border-radius:8px;padding:3px}
+.switch button{border-radius:6px;color:#475e6c;padding:.43em .8em}
+.switch button[aria-pressed=true]{color:#005e57;background:#fff;box-shadow:0 1px 4px #142f421b}
+#wall,#pairReset{border:1px solid #9bbdb8;color:var(--sea);padding:.51em .8em;min-width:7.5em}
+#wall[aria-pressed=false]{color:var(--rust);border-color:#dca287;background:#fff5ed}
+#stage{position:relative;flex:1;min-height:0;margin:4px var(--pad);justify-content:center;isolation:isolate}
+canvas{display:block;touch-action:manipulation;min-width:0;min-height:0}
+#status{color:#52707a;position:absolute;background:#ffffffee;padding:1em;max-width:90%;text-align:center;font-weight:700}
+#summary{text-align:center;margin:3px var(--pad) clamp(6px,1.3vh,16px);font-size:clamp(16px,1.45vw,26px);font-weight:670;line-height:1.34}
+#summary strong{color:var(--sea);font-size:.91em;margin-right:.8em}
+footer{flex-shrink:0;gap:clamp(9px,1.6vw,28px);padding:clamp(8px,1.55vh,18px) var(--pad) calc(clamp(8px,1.55vh,18px) + env(safe-area-inset-bottom));border-top:1px solid var(--edge);font-size:clamp(14px,1.12vw,20px)}
+#play{background:var(--sea);color:white;min-width:6em;padding:.7em .95em}
+#steps{flex:1;display:flex;flex-direction:column;gap:0}
+#range{margin:0;width:100%;padding:0;height:1.25em;cursor:ew-resize;appearance:none;background:transparent;accent-color:var(--sea);--fill:0%}
+#range::-webkit-slider-runnable-track{border-radius:3px;height:6px;background:linear-gradient(to right,#087a70 var(--fill),#dbe6e7 var(--fill))}
+#range::-webkit-slider-thumb{appearance:none;border:2px solid white;border-radius:50%;width:17px;height:17px;margin-top:-5px;background:#087169;box-shadow:0 0 0 1px #06665b44}
+#range::-moz-range-track{height:6px;background:#dbe6e7;border-radius:3px}
+#range::-moz-range-progress{background:var(--sea);height:6px}
+#ticks{display:flex;justify-content:space-between;align-items:center;gap:4px}
+#ticks button{font-size:.88em;padding:0;font-weight:550;color:var(--muted)}
+#ticks button.active{color:var(--sea);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.tools{gap:.2em}.tools button{padding:.6em}.tools #rate{min-width:3.3em}#again{padding:.7em .3em}
+dialog{border:1px solid var(--edge);color:#15394b;max-width:min(600px,92vw);max-height:82dvh;box-shadow:0 20px 80px #102f4433;border-radius:14px;padding:26px 30px}
+dialog::backdrop{background:#132d3c73}
+dialog h2{font-size:1.27rem;margin:0}dialog p{line-height:1.75;margin:.94em 0}
+dialog a{color:var(--sea);text-decoration:underline;white-space:normal;display:inline-block;padding:.25em 0}
+dialog small{display:block;color:var(--muted);margin-top:1em}
+body.big header,body.big #lead{display:none}body.big #stage{margin:7px auto;width:99.5%}
+@media(max-width:1020px){#lead{align-items:flex-start;gap:5px;flex-direction:column}#extras{align-self:flex-start}#extras:empty{display:none}#kicker{font-size:.86rem}#lead h1{font-size:clamp(21px,3.1vw,31px)}nav{flex:1;justify-content:space-between}header{gap:14px}.return span,#sources span{display:none}#extras button{padding:.44em .7em}}
+@media(max-width:680px){header{min-height:46px;padding:0 10px;gap:8px}nav{gap:15px}nav button{font-size:14px}#stage{margin:2px 5px}#sources,.return{padding:4px}#lead{padding-top:12px}#lead h1{font-size:clamp(20px,5vw,26px)}#kicker{font-size:12px}#summary{text-align:left;margin-top:8px;margin-bottom:15px;font-size:16px}footer{flex-wrap:wrap;justify-content:space-between;gap:11px}#steps{order:-1;flex:1 0 100%}#ticks button{font-size:12px}.tools{margin-left:auto}#extras{gap:8px;font-size:13px}.tools button{padding:.7em}#range{height:1.7em}}
+@media(max-width:460px){nav{gap:8px}nav button{font-size:13px}nav button span{display:none}#extras{font-size:12px}#summary strong{display:block;margin-bottom:3px}#ticks button{font-size:11.5px}#kicker{letter-spacing:0}}
+@media(max-height:520px) and (orientation:landscape){
+header{min-height:37px;padding:0 12px}nav button{font-size:14px}#lead{flex-direction:row;gap:8px;align-items:center;padding:4px 12px}#kicker{display:none}#lead h1{font-size:18px}#extras{font-size:12px;gap:6px}#summary{font-size:13px;text-align:center;margin:0 8px 4px}footer{padding:4px 12px;font-size:13px;flex-wrap:nowrap}#steps{order:0;flex:1}#ticks button{font-size:11px}#play{padding:.5em .65em;min-width:5em}#lead .switch button,#wall{padding:.35em .65em}}
+</style></head><body>
+<header>
+<a class="return" href="../" title="返回模擬器" aria-label="返回模擬器"><svg viewBox="0 0 24 24"><path d="M9 5L2 12l7 7M2 12h19"/></svg><span>防火區劃</span></a>
+<nav aria-label="火災案例">
+<button data-key="wei">衛爾康</button>
+<button data-key="chi">芝加哥<span>學校</span></button>
+<button data-key="plant"><span>英國</span>啤酒廠</button>
+<button data-key="glasgow">格拉斯哥<span>倉庫</span></button>
+<button data-key="india">印度<span>學校</span></button></nav>
+<button id="sources" title="史料與示意範圍" aria-label="史料與示意範圍"><svg viewBox="0 0 24 24"><path d="M12 21C9 18 5 18 2 18V4c4 0 7 0 10 3 3-3 6-3 10-3v14c-4 0-7 0-10 3ZM12 7v14"/></svg><span>案例資料</span></button></header>
+<main>
+<div id="lead"><div><p id="kicker"></p><h1 id="title"></h1></div>
+<div id="extras">
+<div class="switch" hidden id="zoom"><button id="aerial">全廠鳥瞰</button><button id="detail">局部剖面</button></div>
+<button id="wall" hidden aria-pressed="true"></button><button id="pairReset" hidden>還原對照</button>
+</div></div>
+<div id="stage"><canvas id="model" role="img"></canvas><div id="status">載入模型中…</div></div>
+<div id="summary" aria-live="polite"><strong id="mode"></strong><span id="message"></span></div>
+</main>
+<footer><button id="play"></button><button id="again" title="從頭播放" aria-label="從頭播放"><svg viewBox="0 0 24 24"><path d="M3.5 11a8.6 8.6 0 1 1 2 7M3.5 4.7v6.6h6.55"/></svg></button>
+<div id="steps"><input id="range" aria-label="動畫進度" type="range" min="0" max="1" step=".001" value="0"><div id="ticks"></div></div>
+<div class="tools"><button title="調整播放速度" id="rate">1×</button><button title="放大投影" id="focus" aria-label="放大投影"><svg viewBox="0 0 24 24"><path d="M3 9V4h5M16 4h5v5M21 15v5h-5M8 20H3v-5"/></svg></button></div>
+</footer>
+<dialog id="facts"><div class="row" style="justify-content:space-between"><h2 id="refTitle"></h2><button id="close" aria-label="關閉" title="關閉"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><div id="context"></div></dialog>
+<script src="./motion.js"></script><script src="./walk.js"></script><script src="./player.js"></script>
+</body></html>

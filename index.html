@@ -544,10 +544,17 @@ body.projector #burnLab{margin:0;border-radius:0;border:0}
  #burnBar{padding-block:10px}
 }
 
+
+#mast #caseTab{display:flex;align-items:center;align-self:stretch;padding:.2em .12em 0;color:var(--teal);font-size:1.045em;font-weight:750;text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}
+#mast #caseTab:hover,#mast #caseTab:focus-visible{border-bottom-color:var(--teal)}
+@media(max-width:960px){#mast nav{gap:clamp(7px,1.7vw,15px)}#mast #caseTab span{display:none}}
+@media(max-width:699px){#mast #caseTab{font-size:clamp(12px,3.34vw,15px)}}
+@media(max-width:455px){#mast nav{gap:clamp(6px,2.25vw,11px)}#mast nav button,#mast #caseTab{font-size:clamp(11px,3.1vw,14px)}}
+@media(max-width:370px){#mast nav{gap:4px}#mast nav button,#mast #caseTab{font-size:11px}}
 </style></head>
 <body>
 <header id="mast"><div id="brand"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 21V3h13v5M3 9h9M3 15h6M1 21h8" stroke-width="2"/><path d="M16 22c-4 0-6-2-6-5 0-2 1-4 2-5 0 2 1 3 2 3 2-2 2-5 2-7 4 3 6 6 6 9 0 3-2 5-6 5Z" fill="#de642f" stroke="none"/></svg><span>防火區劃</span></div>
-<nav aria-label="模型"><button id="unitTab" class="active">主題剖面</button><button id="schoolTab">16 層全棟</button><button id="boatTab">船舶分艙</button><button id="burnTab" aria-pressed="false">火災歷程</button></nav>
+<nav aria-label="模型"><button id="unitTab" class="active">主題剖面</button><button id="schoolTab">16 層全棟</button><button id="boatTab">船舶分艙</button><button id="burnTab" aria-pressed="false">火災歷程</button><a href="cases/?case=plant" id="caseTab" aria-label="火災案例動畫">案例<span>動畫</span></a></nav>
 <div id="utility"><button type="button" id="openPanel" title="模擬設定" aria-label="模擬設定" aria-controls="side" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 7h5m4 0h7M4 17h9m4 0h3M9 4v6h4V4ZM13 14v6h4v-6Z"/></svg><span>設定</span></button><button id="project" title="投影模式">投影</button></div></header>
 <main id="burnLab" aria-label="火災歷程與防火目標" hidden>
  <nav id="burnSteps" aria-label="火災歷程與防火目標">
