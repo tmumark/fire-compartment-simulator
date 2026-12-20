@@ -27,11 +27,11 @@ glasgow:{
  links:[['蘇格蘭消防史博物館','https://museumofscottishfireheritage.org/cheapside-street-fire-28-march-1960/'],['蘇格蘭消防救援局','https://www.firescotland.gov.uk/news/66-years-after-the-tragedy-on-cheapside-street/']]},
 wei:{
  tag:'臺中　衛爾康西餐廳　1995.02.15',
- title:'火煙沿主樓梯上升，二樓顧客的下樓路線受阻',
- labels:['吧檯起火','煙沿樓梯上升','下樓受阻','罹難分布'],at:[0,.29,.57,1],
- caption:['一樓吧檯靠近主樓梯，後方鐵捲門關閉。','火煙往上走，二樓的人卻得往下走。','通往一樓的唯一主樓梯受到火煙威脅。','64 人罹難，其中 57 人在二樓。'],
- story:['火災發生後，火煙沿主樓梯向上蔓延。臨街面的固定玻璃及後方鐵捲門使逃生與救援更加困難。','數字依建築研究所報告第 33 頁收錄的消防隊現場圖標記，表示各區罹難人數。門位、煙流和家具陳設為示意。'],
- links:[['內政部建築研究所 MOIS 881006，第 33 頁','https://ws.moi.gov.tw/Download.ashx?n=Y29tcGxldGUucGRm&u=LzAwMS9VcGxvYWQvT2xkRmlsZV9BYnJpX0dvdi9yZXNlYXJjaC8xMDgvMTQ0NzkyOTc2ODEucGRm#page=43']]},
+ title:'木作裝修加速延燒，火煙封住二樓唯一的下樓路線',
+ labels:['吧檯起火','木作延燒','樓梯受阻','消防到場','罹難分布'],at:[0,.23,.42,.73,1],
+ caption:['一樓吧檯附近瓦斯外洩遇火源，旁邊就是通往二樓的主樓梯。','天花板、牆面和地板都用了木材，桌椅、沙發也成為燃料。','火煙沿主樓梯往上竄，臨街面又以固定玻璃封閉，二樓人員避難受阻。','消防隊到場時火勢已相當猛烈，後方鐵捲門也阻礙救援。','64 人罹難，其中 57 人在二樓。圖中數字為消防隊現場圖的分區人數。'],
+ story:['一樓吧檯附近的火引燃室內裝修，同時向一樓其他區域及二樓蔓延。建研所記載天花板、牆面和地板均有木作，桌椅及沙發也會助燃。','報案後約 2 分鐘消防隊到場。參與救援的消防人員回憶，現場火勢猛烈，且後方鐵捲門需破壞才能進入。報案時間與起火時間不同，無法據此推算閃燃時刻。','動畫以大面積燃燒呈現火勢。場景按教學節奏壓縮，材料細部、門位、家具和各處著火順序為示意。分區人數依建研所報告第 33 頁收錄的消防隊現場圖。'],
+ links:[['建研所 MOIS 881006，案情與裝修材料（第 10–11 頁）','https://ws.moi.gov.tw/Download.ashx?n=Y29tcGxldGUucGRm&u=LzAwMS9VcGxvYWQvT2xkRmlsZV9BYnJpX0dvdi9yZXNlYXJjaC8xMDgvMTQ0NzkyOTc2ODEucGRm#page=20'],['內政部《火災災害防救業務計畫》搶救概述','https://cdprc.ey.gov.tw/File/6EEC632A5B48834A#page=60'],['消防署《衛爾康大火 多年後仍心有餘悸》專訪','https://www.nfa.gov.tw/upload/pro/attachment/5dea002af6d6169a16e102eddf92e438.pdf#page=19'],['臺中市警察局消防隊現場圖（建研所第 33 頁）','https://ws.moi.gov.tw/Download.ashx?n=Y29tcGxldGUucGRm&u=LzAwMS9VcGxvYWQvT2xkRmlsZV9BYnJpX0dvdi9yZXNlYXJjaC8xMDgvMTQ0NzkyOTc2ODEucGRm#page=43']]},
 chi:{
  tag:'美國芝加哥　天使聖母學校　1958.12.01',
  title:'一樓有防火門，二樓的煙卻直接進了走廊',
@@ -48,7 +48,7 @@ india:{
  links:[['印度內政部國會說明','https://www.pib.gov.in/newsite/erelcontent.aspx?lang=2&reg=48&relid=2599'],['印度最高法院判決','https://api.sci.gov.in/jonew/bosir/orderpdfold/847970.pdf#page=1']]}}
 const model=$('model'),ctx=model.getContext('2d',{alpha:false}),range=$('range'),A=window.FireMotion,params=new URLSearchParams(location.search),cache={},loaded={};
 let key='plant',detail=false,wall=true,walls=[false,true],fraction=0,speed=1,running=true,ready=false,order=0,last=0,paintAt=0,hold=0,loopID=0,prevMsg='',hiddenPause=false;
-const scene=()=>key==='plant'&&detail?'bass':key, duration=()=>scene()==='xizhi'?20:scene()==='plant'?15:12;
+const scene=()=>key==='plant'&&detail?'bass':key, duration=()=>scene()==='wei'?16:scene()==='xizhi'?20:scene()==='plant'?15:12;
 function asset(id){return cache[id]??=new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>{loaded[id]=i;resolve(i)};i.onerror=()=>{delete cache[id];reject(new Error(id))};i.src=window.plates?.[id]||id+'.webp'})}
 const walkers=document.createElement('canvas'),wc=walkers.getContext('2d',{alpha:false});walkers.width=1152;walkers.height=704;let lastWalk=-1;
 function walk(n){if(n!==lastWalk){wc.drawImage(loaded.india,0,0);if(n){let [off,...f]=walkTiles[n];for(let i=0;i<f.length;i++){let v=off+i,a=f[i];wc.drawImage(loaded.walk,(v%96)*32,(v/96|0)*32,32,32,(a%36)*32,(a/36|0)*32,32,32)}}lastWalk=n}return walkers}
@@ -66,7 +66,7 @@ function refresh(){
  $('wall').textContent=wall?'移除區劃牆':'恢復區劃牆';if(local)$('wall').textContent=wall?'牆頂留縫':'封閉牆頂';
  $('wall').setAttribute('aria-pressed',String(wall));$('wall').title=wall?'切換至假設情境':'回到完整分隔';
  $('aerial').setAttribute('aria-pressed',String(!local));$('detail').setAttribute('aria-pressed',String(local));
- $('mode').textContent=pair?'假設對照':brewer?(!wall?'假設情境':local?'局部示意':'全廠示意'):k==='xizhi'?'時間壓縮':'歷程示意';
+ $('mode').textContent=pair?'假設對照':brewer?(!wall?'假設情境':local?'局部示意':'全廠示意'):(k==='xizhi'||k==='wei')?'時間壓縮':'歷程示意';
  $('ticks').replaceChildren();
  let captions=brewer?(local?['廠房分隔','屋頂延燒',wall?'擋住火勢':'煙穿過牆頂',wall?'裝瓶區保留':'鄰區受火']:wall?d.labels:['假設無牆','屋頂延燒','火勢跨區','火災後']):pair&&walls[0]&&walls[1]?['倉間起火','煙層形成','牆頂阻隔','火勢受限']:d.labels;
  captions.forEach((m,i)=>{let b=document.createElement('button');b.textContent=m;b.onclick=()=>seek(d.at[i]);$('ticks').append(b)})
@@ -75,6 +75,7 @@ function refresh(){
 }
 function fit(){
  let [w,h]=A.SZ[scene()],b=$('stage').getBoundingClientRect();
+ if(scene()==='wei'&&b.width<1.16*b.height){w=825;h=1128}
  if(scene()==='xizhi'&&b.width<1.24*b.height){w=762;h=1190}
  let s=Math.max(.001,Math.min(b.width/w,b.height/h)),r=Math.min(Math.max(1,window.devicePixelRatio||1),2.1,2260/(w*s));
  model.style.width=(s*w)+'px';model.style.height=(s*h)+'px';let ww=Math.max(2,Math.round(s*w*r)),hh=Math.max(2,Math.round(s*h*r));
@@ -84,9 +85,20 @@ function fit(){
 function draw(){
  if(!ready)return;let k=scene(),t=fraction*duration(),d=data[key],I=loaded;
  if(k==='india')I={...loaded,india:walk(A.indiaIndex(t))};
- A.draw(ctx,I,k,t,{wall,walls});range.value=fraction;range.style.setProperty('--fill',fraction*100+'%');
+ A.draw(ctx,I,k,t,{wall,walls,view:caseView});
+ const brand=$('brandImage');
+ if(k==='xizhi'||k==='wei'||k==='glasgow'){
+   // Each side can also be used as a separate crop during a presentation.
+   const narrow=model.width<model.height;
+   const regions=narrow?(k==='wei'?[[.5,.393,1,.55],[.5,.887,.76,.45]]:[[.5,.367,.75,.5],[.5,.861,.94,.5]]):
+     k==='xizhi'?[[.203,.735,.397,1],[.702,.744,.603,1]]:
+     k==='wei'?[[.321,.781,.641,1],[.829,.624,.35,1]]:[[.25,.743,.5,1],[.75,.743,.5,1]];
+   for(let [x,y,w,h] of regions)lessonMark(model,brand,{x,y,w,h})
+ }else lessonMark(model,brand);
+ range.value=fraction;range.style.setProperty('--fill',fraction*100+'%');
  let major=({xizhi:.54,plant:.458,bass:.474,glasgow:.405,wei:.445,chi:.441,india:.418})[k];
  let phase=fraction>=(k==='xizhi'?.932:k==='india'?.88:.91)?3:fraction>=major?2:fraction>=.18?1:0;
+ if(k==='wei')phase=fraction>=.9?4:fraction>=.57?3:fraction>=.34?2:fraction>=.15?1:0;
  let msg=(key==='plant'&&!wall?d.compare:k==='bass'?d.detail:d.caption)[phase]
  if(k==='bass'&&!wall)msg=['牆頂和上方構造間留有空隙。','上升的熱煙接近牆頂。','熱煙可能越過牆頂。','火勢也可能進入裝瓶區。'][phase]
  if(k==='glasgow'&&walls[0]===walls[1])msg=walls[0]?'兩道牆都已封至頂部。點選任一側可改變牆頂。':'兩道牆頂都有缺口。點選任一側可封閉牆頂。'
@@ -145,6 +157,20 @@ document.addEventListener('keydown',e=>{
  else if(e.code==='Space'&&!['BUTTON','A'].includes(e.target.tagName)){e.preventDefault();toggle()}
  else if(e.key.toLowerCase()==='r')reset()
 })
+let caseView=FireLens.valid(params.get('view'))?params.get('view'):'smoke';
+const syncCaseView=FireLens.init($,(id,fn)=>{$(id).onclick=fn},v=>{
+ if(caseView===v)return;
+ caseView=v;updateCaseLens();fit();
+ if(location.protocol!=='file:'){
+  const u=new URL(location.href);FireLens.route(u,v);history.replaceState(null,'',u)
+ }
+});
+function updateCaseLens(){
+ syncCaseView(caseView);$('caseScale').hidden=caseView!=='heat';
+ $('model').title=caseView==='heat'?'顏色僅表示相對熱度，未採用逐點量測資料。':'';
+}
+updateCaseLens();
+$('brandImage').addEventListener?.('load',draw);
 new ResizeObserver(fit).observe($('stage'));window.addEventListener('resize',fit);
 loadScene(params.get('case')||'wei')
 

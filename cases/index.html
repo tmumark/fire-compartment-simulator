@@ -98,8 +98,19 @@ body:is(.big,.projector) .zaStrip a:not(:first-child){display:none}
 @media(max-width:720px){.zaStrip a:first-child::before{display:block}}
 body:is(.big,.projector) .zaStrip a:first-child::before{display:block}
 @media(max-width:1090px){#mast .return,#mast #brand{min-width:0;width:auto;margin-right:1.8vw}}
+#caseViews{display:flex;align-items:center;gap:5px;flex-wrap:wrap;flex-shrink:0;margin-left:auto}#caseViews button{white-space:nowrap}
+#caseScale{display:flex;align-items:center;font-size:13px;font-weight:620;color:#274c5b}#caseScale[hidden]{display:none}
+#caseScale i{width:73px;height:7px;margin:0 5px;border-radius:3px;background:linear-gradient(90deg,#142363,#00cbd9,#ffe029,#ff4a11,#8a1030)}
+#lead{flex-wrap:wrap;gap:4px 14px;padding-block:5px}#lead>div:first-child{flex:1;min-width:330px}
+#lead h1{font-size:clamp(17px,1.54vw,28px);line-height:1.22}
+#mast{min-height:38px}#cases{height:35px}#summary{margin-block:2px 4px;font-size:clamp(14px,1.25vw,23px)}
+footer{padding-block:5px}#ticks button{min-height:19px}
+body.big #lead{display:flex;padding:2px var(--pad);justify-content:center}body.big #lead>div:first-child{display:none}body.big #caseViews{margin:0}
+@media(max-width:1100px){#caseScale{font-size:11px}#caseScale i{width:44px}#caseViews{margin:0}#lead{flex-direction:row;align-items:center}#caseViews button{padding:4px 8px}}
+@media(max-width:675px){#lead>div:first-child{min-width:100%}#caseViews button{font-size:13px}#lead h1{font-size:16px}#ticks button{font-size:12px;white-space:nowrap}#ticks{gap:1px}}
+@media(max-width:440px){#ticks button{font-size:11px}#caseViews{gap:3px}#lead{padding-inline:7px}}
 </style></head><body>
-<header id="mast"><a class="return" href="../" title="返回模擬器" aria-label="返回模擬器"><span class="zaLogo"><img src="./tw119.png" alt="正安"></span><span>防火區劃</span></a>
+<header id="mast"><a class="return" href="../" title="返回模擬器" aria-label="返回模擬器"><span class="zaLogo"><img id="brandImage" src="./tw119.png" alt="正安"></span><span>防火區劃</span></a>
 <nav aria-label="模型"><a href="../?demo=unit">主題剖面</a><a href="../">16 層全棟</a><a href="../?demo=ship0">船舶分艙</a><a href="../?demo=fire">火災歷程</a><a href="?case=wei" aria-current="page">經典案例</a></nav>
 <button id="sources" title="史料與示意範圍" aria-label="史料與示意範圍"><svg viewBox="0 0 24 24"><path d="M12 21C9 18 5 18 2 18V4c4 0 7 0 10 3 3-3 6-3 10-3v14c-4 0-7 0-10 3ZM12 7v14"/></svg><span>案例資料</span></button></header>
 <nav id="cases" aria-label="經典案例">
@@ -112,6 +123,7 @@ body:is(.big,.projector) .zaStrip a:first-child::before{display:block}
 
 <main>
 <div id="lead"><div><p id="kicker"></p><h1 id="title"></h1></div>
+<div id="caseViews"><div class="switch" role="group" aria-label="火災觀察方式"><button id="viewSmoke">濃煙</button><button id="viewFlow">對流</button><button id="viewHeat">溫度圖</button></div><span id="caseScale" hidden>相對溫度示意　低<i></i>高</span></div>
 <div id="extras">
 <div class="switch" hidden id="zoom"><button id="aerial">全廠鳥瞰</button><button id="detail">局部剖面</button></div>
 <button id="wall" hidden aria-pressed="true"></button><button id="pairReset" hidden>還原對照</button>
@@ -125,5 +137,5 @@ body:is(.big,.projector) .zaStrip a:first-child::before{display:block}
 </footer>
 <dialog id="facts"><div class="row" style="justify-content:space-between"><h2 id="refTitle"></h2><button id="close" aria-label="關閉" title="關閉"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><div id="context"></div></dialog>
 <div class="zaStrip" role="contentinfo"><a href="https://www.tw119.com.tw/" target="_blank" rel="noopener noreferrer" title="正安公共安全檢查股份有限公司"><span class="fullBrand">© 2026 正安公共安全檢查股份有限公司　TW119</span><span class="smallBrand">© 2026 正安 TW119</span></a><a href="https://www.tw119.com.tw/news.php?act=view&amp;id=110" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2h12l4 4v16H4zM7 8v2h9V8zm0 5v2h9v-2z" fill-rule="evenodd"/></svg>集合住宅懶人包</a><a href="https://page.line.me/119tw?openQrModal=true" target="_blank" rel="noopener noreferrer" aria-label="正安 LINE 官方帳號"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6 2 1 6 1 11c0 4.5 4.1 8 9.3 8.6l-.4 3c5-1.7 13.1-6.1 13.1-11.6C23 6 18 2 12 2Z"/></svg>LINE</a></div>
-<script src="./xizhi.js?v=za01"></script><script src="./motion.js?v=za01"></script><script src="./walk.js"></script><script src="./player.js?v=za01"></script>
+<script src="./views.js?v=za04"></script><script src="./watermark.js?v=za02"></script><script src="./xizhi.js?v=za01"></script><script src="./motion.js?v=za02"></script><script src="./walk.js"></script><script src="./player.js?v=za02"></script>
 </body></html>

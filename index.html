@@ -578,8 +578,14 @@ body:is(.big,.projector) .zaStrip a:not(:first-child){display:none}
 #flowKey,.scaleTemps{display:flex;align-items:center;gap:.55em;font-size:.94em;font-weight:620}
 #flowKey b{color:#ac3611}#flowKey b+b{color:#6d3694;margin-left:.5em}
 #heatLegend{display:flex;align-items:center;gap:9px;font-size:.91em;font-weight:600}
-.scaleTemps{width:clamp(160px,22vw,390px);justify-content:space-between;position:relative;padding-top:10px}
-.scaleTemps::before{content:"";position:absolute;top:0;left:0;right:0;height:8px;border-radius:4px;background:linear-gradient(to right,#25459b,#009ee7 13%,#00c6be 22%,#67d562 37%,#f9e13b 48%,#ff9c0c 63%,#f34216 78%,#ab0924)}
+.scaleTemps{width:clamp(200px,22vw,390px);margin:0 1.25em 0 .65em;justify-content:space-between;position:relative;padding-top:11px;font-variant-numeric:tabular-nums}.scaleTemps span{display:flex;justify-content:center;width:0}
+.scaleTemps::before{content:"";position:absolute;top:0;left:0;right:0;height:8px;border-radius:4px;background:linear-gradient(to right,#142363,#1164e6 16.667%,#00ccd6 33.333%,#58db64 41.667%,#ffe129 50%,#ff950a 58.333%,#ff4a11 66.667%,#de092a 83.333%,#79032c)}
+#allDoors,#ductViews{margin-left:auto}#lessonOptions #allDoors+#ductViews{margin-left:0}
+#lessonOptions .scaleTemps.relative span:nth-child(even){display:none}
+#lessonOptions .scaleTemps.relative{width:clamp(110px,14vw,215px)}
+#lessonOptions .scaleTemps.relative span{white-space:nowrap}
+@media(max-width:1040px){#flowKey,#ductKey{display:none}#lessonOptions{column-gap:10px}#lessonOptions button{padding-inline:.52em}#doorCount{display:none}}
+@media(max-width:620px){#lessonOptions{column-gap:6px}#lessonOptions button{font-size:12px;padding-inline:.43em}#heatLegend{width:100%;max-width:440px}#lessonOptions #allDoors,#lessonOptions #ductViews{margin-left:0}}
 #doorCount{margin-right:.7em;color:#476171;font-weight:650}
 @media(max-width:780px){#lessonOptions{padding:4px 8px;gap:4px 10px;font-size:13px}#lessonOptions button{padding:.34em .6em}#flowKey,#ductKey{display:none}#heatLegend{order:4;flex:1;min-width:210px}#heatLegend .scaleTemps{flex:1;width:auto}#doorCount{margin-right:.2em}}
 @media(max-height:520px){#lessonOptions{font-size:12px;padding-block:2px}#lessonOptions button{min-height:26px;padding-block:1px}}
@@ -589,9 +595,87 @@ body:is(.big,.projector) .zaStrip a:not(:first-child){display:none}
 @media(max-width:720px){.zaStrip a:first-child::before{display:block}}
 body:is(.big,.projector) .zaStrip a:first-child::before{display:block}
 @media(max-width:1090px){#mast .return,#mast #brand{min-width:0;width:auto;margin-right:1.8vw}}
+/* Keep the drawing stationary on play and pause. Camera tools and lesson
+   controls share a row when there is space for both, with their own
+   compact row when space runs out. Touch targets stay usable on tablets. */
+#actionRow{flex-shrink:0}
+#heatViews button{border-radius:5px}
+#heatViews{background:#eaf1f2;padding:2px;border-radius:6px}
+#lessonOptions #heatViews button:not([aria-pressed=true]){background:transparent;border-color:transparent}
+#lessonOptions #heatViews button:hover{border-color:#3f807f}
+#stairDiscount{color:#155e5d;margin:4px 0}
+#stairSeconds{min-width:6.5em}
+@media(min-width:760px){
+ #mast{height:clamp(38px,4.7vh,49px);min-height:0;font-size:clamp(13px,1.02vw,17px)}
+ #work{padding-bottom:2px}#work #topicDock{gap:2px;padding-top:4px}
+ #work #topicDock button{font-size:clamp(13px,1.05vw,17px);padding-block:.53em;min-height:34px}
+ #actionRow{display:flex;flex-wrap:wrap;align-items:center;padding:3px 10px;gap:3px 12px;background:#f8fbfb;color:#375560;border-bottom:1px solid #e1eaea;font-size:clamp(13px,.98vw,17px)}
+ body:not(.projector) #actionRow #visualHead,#actionRow #lessonOptions:not([hidden]){display:contents}
+ #viewRail,#tools,#number,#heatViews,#allDoors,#ductViews{flex:none}
+ #actionRow #number{font-size:1em;margin-right:auto;white-space:nowrap}
+ #actionRow #tools{margin-right:auto}
+ #actionRow #orbitBar .modeStrip button,#actionRow #orbitBar .zoomStrip button{min-height:25px;padding-block:2px}
+ #actionRow #tools button,#actionRow #tools select,#actionRow #gateActions button,#lessonOptions button{min-height:28px;padding:.22em .58em}
+ #actionRow #heatViews button{min-height:25px;padding:.17em .74em}
+ #actionRow #viewRail button,#actionRow #tools select{font-size:1em}
+ #actionRow .zoomStrip{margin-inline:.14em;padding-inline:.22em}
+ #actionRow #ductViews,#actionRow #allDoors{margin-left:0}
+ #actionRow #flowKey{font-size:.95em;white-space:nowrap}
+ #actionRow #heatLegend{font-size:.93em}
+ #actionRow #heatLegend .scaleTemps{width:clamp(212px,18vw,356px)}
+ #actionRow #heatLegend .relative{width:130px}
+ #actionRow #thermalInfo{margin-left:0}
+ #actionRow #doorCount{display:none}
+ #work[data-mode=school] #tools select{max-width:10em}
+ #stage{padding:.09em .43em}#stage #area figcaption{font-size:clamp(14px,1.15vw,20px);padding-block:2px;line-height:1.22}
+ #work #workspace :is(#readBar,#pairRead){min-height:30px;padding-block:3px;gap:3px 12px;line-height:1.38;font-size:clamp(13px,1vw,19px)}
+ #work #workspace #pairRead{column-gap:0}
+ #work #workspace #pairRead>div{white-space:normal}
+ #work #readBar :is(button,.thermo){min-height:0;padding-block:3px;line-height:1.25}
+ #work #readBar :is(#doorSet,#resultStrip,#buildingRead,#doorLegend){gap:.45em}
+ #work #timebar{padding:4px 12px;gap:.55em;font-size:clamp(14px,1.08vw,20px)}
+ #work #timebar :is(#zero,#play,#rate),#burnBar :is(button,select){min-height:30px;padding-block:3px}
+ #work #clockRow{gap:8px}#work #seekBox{margin-block:0}
+ #work #timebar #seek{height:1.8em}
+ body .zaStrip{min-height:23px;padding-block:1px;font-size:12px}
+ body .zaStrip a,body .zaStrip a:not(:first-child){min-height:21px;padding-block:0}
+ #burnLab{margin-bottom:2px}#burnLab #burnSteps button{padding-block:6px}
+ #burnLab #burnBar{padding-block:4px}#burnLab #lessonOptions{padding-block:3px;font-size:14px}
+ #burnLab #burnBody{min-height:365px}
+ body.projector #mast{height:30px}body.projector #mast:before{font-size:clamp(14px,1.19vw,21px)}
+ body.projector #actionRow{justify-content:center}
+ body.projector #actionRow:has(#lessonOptions[hidden]){display:none}
+ body.projector #work #workspace #readBar{font-size:clamp(13px,1.04vw,22px)}
+ body.projector #work #stage{padding:0}
+}
+@media(min-width:760px) and (max-width:1510px){
+ #work[data-mode=school] #actionRow #flowKey,#work[data-mode=school] #actionRow #number{display:none}
+ #work #actionRow{gap:3px 9px;padding-inline:7px}
+ #work #actionRow #ductKey{display:none}
+}
+@media(min-width:760px) and (max-width:1119px){
+ #work #topicDock{padding-block:1px 3px}
+ #work #topicDock button{padding-block:.25em;min-height:29px}
+ #work #actionRow #flowKey,#work #actionRow #doorCount{display:none}
+}
+@media(pointer:coarse) and (min-width:760px){
+ #actionRow #tools button,#actionRow #heatViews button,#actionRow #orbitBar .modeStrip button,#lessonOptions button{min-height:33px}
+}
+@media(max-width:759px){
+ #actionRow #visualHead{padding-block:2px}
+ #actionRow #lessonOptions{padding-block:2px;gap:2px 6px}
+ #work #readBar,#work #pairRead,#work #timebar{min-height:0;padding-block:3px}
+ #actionRow #allDoors{gap:2px}
+ #actionRow #heatViews button,#actionRow #allDoors button{min-height:29px;padding-inline:.44em}
+ #actionRow #allDoors{margin-left:auto}
+ #actionRow #heatLegend{min-width:253px}
+ #actionRow #heatLegend .scaleTemps{font-size:11px}
+ #actionRow #doorCount{display:none}
+}
+
 </style></head>
 <body>
-<header id="mast"><div id="brand"><span class="zaLogo"><img src="./cases/tw119.png" alt="正安"></span><span>防火區劃</span></div>
+<header id="mast"><div id="brand"><span class="zaLogo"><img id="brandImage" src="./cases/tw119.png" alt="正安"></span><span>防火區劃</span></div>
 <nav aria-label="模型"><button id="unitTab" class="active">主題剖面</button><button id="schoolTab">16 層全棟</button><button id="boatTab">船舶分艙</button><button id="burnTab" aria-pressed="false">火災歷程</button><a href="cases/?case=wei" id="caseTab" aria-label="經典案例">經典案例</a></nav>
 <div id="utility"><button type="button" id="openPanel" title="模擬設定" aria-label="模擬設定" aria-controls="side" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 7h5m4 0h7M4 17h9m4 0h3M9 4v6h4V4ZM13 14v6h4v-6Z"/></svg><span>設定</span></button><button id="project" title="投影模式">投影</button></div></header>
 <main id="burnLab" aria-label="火災歷程與防火目標" hidden>
@@ -636,22 +720,22 @@ body:is(.big,.projector) .zaStrip a:first-child::before{display:block}
 </main>
 
 <div id="work"><nav id="topicDock" aria-label="切換主題" hidden></nav><main id="workspace">
-<div id="visualHead"><div id="routeBar"><div id="chapterChoice"><div class="split navScroll"><button id="unitPrev" aria-label="上一個主題">‹</button><select id="units" aria-label="主題剖面"></select><button id="unitNext" aria-label="下一個主題">›</button></div>
+<div id="actionRow"><div id="visualHead"><div id="routeBar"><div id="chapterChoice"><div class="split navScroll"><button id="unitPrev" aria-label="上一個主題">‹</button><select id="units" aria-label="主題剖面"></select><button id="unitNext" aria-label="下一個主題">›</button></div>
 </div><div id="lessonChoice" hidden><div id="chooser"><button id="prev" aria-label="上一個情境">‹</button><select id="lesson" aria-label="教學情境"></select><button id="next" aria-label="下一個情境">›</button></div>
 </div></div><div id="viewRail"><div id="orbitBar" role="group" aria-label="鏡頭控制"><div class="modeStrip"><button type="button" id="orbitPan" title="平移" aria-label="平移" aria-pressed="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3"/></svg><span>平移</span></button><button type="button" id="orbitRotate" title="旋轉" aria-label="旋轉" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 8c-2 1-3 2-3 4 0 3 5 5 10 5h2m4-1c3-1 4-2 4-4 0-3-5-5-10-5H8m3-3L8 7l3 3m0 4 3 3-3 3"/></svg><span>旋轉</span></button></div>
 <div class="zoomStrip"><button type="button" id="orbitMinus" aria-label="縮小">−</button><span id="orbitScale">100%</span><button type="button" id="orbitPlus" aria-label="放大">＋</button></div><button type="button" id="orbitFront" title="正視" aria-label="正視" ><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16v14H4zM9 5v14M9 10h11"/></svg></button><button type="button" id="orbitHome" title="復位" aria-label="復位" ><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5M9 9h6v6H9z"/></svg></button><span id="orbitAngles" hidden></span><span id="orbitHint" hidden></span></div><div id="gateActions"><button id="leaveDemo" class="link" hidden>返回</button>
 <button class="link" id="returnFloor" hidden>回到全棟</button><button id="gateUndo" title="復原上一次圖上操作（⌘ / Ctrl + Z）" disabled aria-label="復原操作"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5 3 11l6 6M4 11h10c4 0 7 2 7 7"/></svg></button>
 </div></div><div id="number">起火位置</div><div id="tools"><button id="detailLink" hidden>放大看膨脹封堵</button><button id="setPoint" title="選起火點（I）">選起火點</button><button id="inkTab" title="切換單線圖（V）">單線圖</button><button id="solidTab" title="切換立體圖（V）">立體圖</button><select id="camera" aria-label="觀察角度"></select><select id="pairKind" aria-label="單圖或情境對照"></select></div></div>
 <div id="lessonOptions" hidden>
-<div id="heatViews" role="group" aria-label="裝修觀察方式" hidden><button id="viewSmoke">濃煙</button><button id="viewFlow">對流</button><button id="viewHeat">溫度圖</button></div>
+<div id="heatViews" role="group" aria-label="火災觀察方式" hidden><button id="viewSmoke">濃煙</button><button id="viewFlow">對流</button><button id="viewHeat">溫度圖</button></div>
 <div id="flowKey" hidden><b>↑ 熱氣上升、沿頂擴散</b><b>↓ 熱層加厚</b></div>
-<div id="heatLegend" hidden><span>估溫示意 °C</span><div class="scaleTemps"><span>20</span><span>150</span><span>300</span><span>450</span><span>≥600</span></div></div>
+<div id="heatLegend" hidden><span id="scaleLabel">估溫示意 °C</span><div class="scaleTemps" id="scaleTicks"><span>20</span><span>50</span><span>100</span><span>200</span><span>400</span><span>600</span><span>≥800</span></div></div>
 <button id="thermalInfo" hidden title="查看熱移動與裝修法規">1.2 m 標線說明</button>
 <div id="ductViews" role="group" aria-label="風管用途" hidden><button id="ductAC">空調風管</button><button id="ductFire">消防排煙風管</button></div>
 <span id="ductKey" hidden></span>
 <div id="allDoors" role="group" aria-label="全棟所有門扇，含管道間維修門" hidden><span id="doorCount"></span><button id="openEveryDoor">全部開門</button><button id="closeEveryDoor">全部關門</button></div>
 </div>
-<div id="gateBar" hidden><p id="gateInfo" role="status" aria-live="polite"></p></div>
+</div><div id="gateBar" hidden><p id="gateInfo" role="status" aria-live="polite"></p></div>
 <div id="stage"><div id="area"><figure><figcaption><span hidden id="capA">目前設定</span><span id="heatA" class="thermo" hidden></span><span class="smokeNow" id="smokeNowA" hidden></span></figcaption><div class="box" id="box"><canvas id="cv" aria-label="預設拖曳平移，選旋轉後拖曳轉動模型。可用滾輪或雙指縮放。點選圖中元件或標示切換狀態。"></canvas><div hidden aria-hidden="true" id="gateFocus" class="selectionBox"></div></div></figure>
 <figure id="ref" hidden><figcaption><span id="capB">對照情境</span><span id="heatB" class="thermo" hidden></span><span class="smokeNow" id="smokeNowB" hidden></span></figcaption><div class="box"><canvas id="cvB" aria-label="同步對照模型，可直接點選部位"></canvas><div hidden aria-hidden="true" id="gateFocusB" class="selectionBox"></div></div></figure></div>
 <div id="pickNotice" hidden>點選起火位置</div></div>
@@ -668,7 +752,7 @@ body:is(.big,.projector) .zaStrip a:first-child::before{display:block}
  
  
 </div>
-<button type="button" id="stairRule" title="調整濃煙引燃門檻" hidden></button><div id="resultStrip"><button type="button" id="heatTower" class="thermo" hidden></button><span id="heatRoom" class="thermo" hidden></span><div id="ventBar" hidden>
+<button type="button" id="stairRule" title="調整平台受煙時間與濃煙門檻" hidden></button><div id="resultStrip"><button type="button" id="heatTower" class="thermo" hidden></button><span id="heatRoom" class="thermo" hidden></span><div id="ventBar" hidden>
 <button id="ventHelp" class="link" title="進排風原理、操作紀錄與教學假設">排煙室</button>
 <span id="ventRead"></span>
 <span class="ventMeter" title="點排煙室查看計算假設">積煙<span id="ventLoad"><span id="ventLevel"></span></span></span>
@@ -687,8 +771,10 @@ body:is(.big,.projector) .zaStrip a:first-child::before{display:block}
 <div class="split"><label for="smokeLimit">濃煙引燃門檻</label><output for="smokeLimit" id="roomThreshold"></output></div>
 <input id="smokeLimit" type="range" min="0" max="100" step="1" value="80" aria-label="濃煙引燃門檻" aria-describedby="limitExplain">
 <div class="split"><span id="pileReduction">堆放雜物時降低 60%</span><output for="smokeLimit" id="pileThreshold"></output></div>
+<div class="split"><label for="stairSeconds">平台累計受煙</label><select id="stairSeconds" aria-describedby="limitExplain"><option value="0">關閉計時</option><option value="15">15 秒</option><option value="30" selected>30 秒</option><option value="45">45 秒</option><option value="60">60 秒</option><option value="90">90 秒</option><option value="120">120 秒</option></select></div>
+<p id="stairDiscount"></p>
 <p id="limitMeter" hidden></p>
-<p id="limitExplain">教學用相對指數，達標即引燃。調整從當下生效，滑到最左側可關閉。淨空樓梯只傳煙。</p>
+<p id="limitExplain">教學假設有其他可燃物與引火條件。煙散時暫停計時。有紙箱時，計時或濃煙指數先達標就起火。秒數僅供示範。</p>
 </section>
 <details id="notes"><summary>說明與計算依據</summary>
 <h1 id="title">防火區劃</h1><p id="feedback"></p><p id="teachNote"></p><p id="lessonLine"></p><div class="extraMeasure"><div class="measure"><b id="sourceArea"></b><span id="boxSize"></span></div>
@@ -745,4 +831,4 @@ body:is(.big,.projector) .zaStrip a:first-child::before{display:block}
 <dialog id="modal"><div class="split closeRow"><h2 id="dialogTitle"></h2><button id="close">關閉</button></div><div id="dialogBody"></div></dialog><input type="file" id="reader" accept=".json,application/json" hidden>
 <noscript>這份教材需要用支援 JavaScript 的瀏覽器開啟。</noscript>
 <div class="zaStrip" role="contentinfo"><a href="https://www.tw119.com.tw/" target="_blank" rel="noopener noreferrer" title="正安公共安全檢查股份有限公司"><span class="fullBrand">© 2026 正安公共安全檢查股份有限公司　TW119</span><span class="smallBrand">© 2026 正安 TW119</span></a><a href="https://www.tw119.com.tw/news.php?act=view&amp;id=110" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2h12l4 4v16H4zM7 8v2h9V8zm0 5v2h9v-2z" fill-rule="evenodd"/></svg>集合住宅懶人包</a><a href="https://page.line.me/119tw?openQrModal=true" target="_blank" rel="noopener noreferrer" aria-label="正安 LINE 官方帳號"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6 2 1 6 1 11c0 4.5 4.1 8 9.3 8.6l-.4 3c5-1.7 13.1-6.1 13.1-11.6C23 6 18 2 12 2Z"/></svg>LINE</a></div>
-<script src="classroom-a7ed7b8083.js"></script></body></html>
+<script src="classroom-43e943e906.js"></script></body></html>
