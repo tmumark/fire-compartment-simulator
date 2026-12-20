@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="zh-Hant-TW"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="操作防火門與排煙設備，觀察火災時煙層蓄積、跨室及垂直流動。"><meta name="theme-color" content="#123949"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23113644%22%2F%3E%3Cpath%20d%3D%22M14%2051V12h27v39M8%2051h48M14%2025h27M14%2038h27%22%20stroke%3D%22%23e4faf6%22%20stroke-width%3D%224%22%20fill%3D%22none%22%2F%3E%3Cpath%20fill%3D%22%23ff8634%22%20d%3D%22M37%2049c-8-5-4-14%200-18%200%205%204%205%204%205%205-5%205-11%204-14%2014%2012%2015%2028%201%2029Z%22%2F%3E%3C%2Fsvg%3E"><title>防火區劃與煙流模擬器</title>
+<meta name="description" content="操作防火門與排煙設備，觀察火災時煙層蓄積、跨室及垂直流動。"><meta name="theme-color" content="#123949"><meta name="apple-mobile-web-app-capable" content="yes"><title>正安 TW119｜防火區劃互動模擬器</title><meta name="application-name" content="正安 TW119"><meta name="copyright" content="© 2026 正安公共安全檢查股份有限公司"><link rel="icon" type="image/png" href="./cases/tw119-icon.png"><link rel="apple-touch-icon" href="./cases/tw119-icon.png"><meta property="og:title" content="正安 TW119｜防火區劃互動模擬器"><meta property="og:site_name" content="正安 TW119"><meta property="og:description" content="從火場案例到室內對流，操作防火門、風管與排煙設備，觀察煙與熱的移動。"><meta property="og:image" content="https://tmumark.github.io/fire-compartment-simulator/cases/tw119.png">
 <style>
 :root{--ink:#102f44;--sub:#456272;--pale:#edf3f3;--teal:#006d67;--hot:#b43b14;--line:#d5e1e4;--dull:#708992;--pad:clamp(12px,1.65vw,34px)}
 *{box-sizing:border-box}body{margin:0;background:white;color:var(--ink);font:clamp(14px,1.06vw,18px)/1.5 "PingFang TC","Microsoft JhengHei",system-ui,sans-serif;height:100vh;height:100dvh;display:flex;flex-direction:column;font-variant-numeric:tabular-nums}
@@ -551,9 +551,47 @@ body.projector #burnLab{margin:0;border-radius:0;border:0}
 @media(max-width:699px){#mast #caseTab{font-size:clamp(12px,3.34vw,15px)}}
 @media(max-width:455px){#mast nav{gap:clamp(4px,1.65vw,9px)}#mast nav button,#mast #caseTab{font-size:clamp(11px,3.04vw,14px)}}
 @media(max-width:370px){#mast nav{gap:4px}#mast nav button,#mast #caseTab{font-size:11px}}
+.zaLogo{display:inline-block;position:relative;width:63px;height:34px;flex:0 0 63px;overflow:hidden;vertical-align:middle}
+.zaLogo img{position:absolute;left:-15px;top:-17px;width:94px!important;height:auto!important;max-width:none}
+#brand,.return{white-space:nowrap}
+.zaStrip{flex:none;display:flex;align-items:center;justify-content:flex-end;column-gap:8px;font-family:"PingFang TC","Microsoft JhengHei",sans-serif;background:#f6f9fa;color:#506b77;min-height:34px;padding:3px max(12px,1.5vw);font-size:clamp(12px,.86vw,15px);border-top:1px solid #e1eaeb}
+.zaStrip a{text-decoration:none;color:inherit;display:inline-flex;align-items:center;gap:5px;min-height:26px;white-space:nowrap}
+.zaStrip a:first-child{margin-right:auto;font-weight:600;letter-spacing:.015em}
+.zaStrip a:not(:first-child){padding:0 9px;border:1px solid #d2e0e3;background:#fff;border-radius:6px;font-weight:700;color:#175e68}
+.zaStrip a:last-child{color:#00763d}
+.zaStrip a svg{width:15px;height:15px;flex:none;fill:currentColor}
+.zaStrip a:hover{text-decoration:underline;text-underline-offset:3px}
+.zaStrip .smallBrand{display:none}
+body.big .zaStrip,body.projector .zaStrip{background:white;min-height:20px;padding-block:0;font-size:12px;border:0;opacity:.7}
+body:is(.big,.projector) .zaStrip a:first-child{min-height:20px}
+body:is(.big,.projector) .zaStrip a:not(:first-child){display:none}
+@media(max-width:1090px){#brand>span:not(.zaLogo),#mast .return>span:not(.zaLogo){display:none}}
+@media(max-width:700px){.zaStrip{gap:4px;padding:3px 7px;font-size:11px}.zaStrip a:not(:first-child){padding:0 6px;min-height:29px}.zaStrip .fullBrand{display:none}.zaStrip .smallBrand{display:inline}}
+@media(max-height:520px){.zaStrip{min-height:21px;padding-block:0;font-size:11px}.zaStrip a,.zaStrip a:not(:first-child){min-height:20px;border:0;background:transparent}}
+#lessonOptions{display:flex;align-items:center;flex-wrap:wrap;flex:none;gap:6px 16px;padding:5px var(--pad);background:#f5f9f9;border-bottom:1px solid #e2ebea;line-height:1.3;color:#3f5d69;font-size:.96em}
+#lessonOptions [role=group]{display:flex;align-items:center;gap:3px}
+#lessonOptions button{padding:.35em .9em;border:1px solid #cfdddf;border-radius:6px;color:#164252;background:white;min-height:32px;font-weight:650;white-space:nowrap;font-size:1em}
+#lessonOptions button:hover{border-color:#197578}
+#lessonOptions button[aria-pressed=true]{background:#006b68;color:white;border-color:#006b68;opacity:1}
+#lessonOptions #openEveryDoor[aria-pressed=true]{background:#b74814;border-color:#b74814}
+#lessonOptions #thermalInfo{margin-left:auto;padding-inline:8px;background:transparent;color:#05635f;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+#flowKey,.scaleTemps{display:flex;align-items:center;gap:.55em;font-size:.94em;font-weight:620}
+#flowKey b{color:#ac3611}#flowKey b+b{color:#6d3694;margin-left:.5em}
+#heatLegend{display:flex;align-items:center;gap:9px;font-size:.91em;font-weight:600}
+.scaleTemps{width:clamp(160px,22vw,390px);justify-content:space-between;position:relative;padding-top:10px}
+.scaleTemps::before{content:"";position:absolute;top:0;left:0;right:0;height:8px;border-radius:4px;background:linear-gradient(to right,#25459b,#009ee7 13%,#00c6be 22%,#67d562 37%,#f9e13b 48%,#ff9c0c 63%,#f34216 78%,#ab0924)}
+#doorCount{margin-right:.7em;color:#476171;font-weight:650}
+@media(max-width:780px){#lessonOptions{padding:4px 8px;gap:4px 10px;font-size:13px}#lessonOptions button{padding:.34em .6em}#flowKey,#ductKey{display:none}#heatLegend{order:4;flex:1;min-width:210px}#heatLegend .scaleTemps{flex:1;width:auto}#doorCount{margin-right:.2em}}
+@media(max-height:520px){#lessonOptions{font-size:12px;padding-block:2px}#lessonOptions button{min-height:26px;padding-block:1px}}
+#lessonOptions[hidden],#lessonOptions [hidden]{display:none!important}
+#brand .zaLogo{display:inline-block}#brand{flex-shrink:0}
+.zaStrip a:first-child::before{content:"";background:url("./cases/tw119-icon.png") no-repeat center/contain;display:none;width:16px;height:20px}
+@media(max-width:720px){.zaStrip a:first-child::before{display:block}}
+body:is(.big,.projector) .zaStrip a:first-child::before{display:block}
+@media(max-width:1090px){#mast .return,#mast #brand{min-width:0;width:auto;margin-right:1.8vw}}
 </style></head>
 <body>
-<header id="mast"><div id="brand"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 21V3h13v5M3 9h9M3 15h6M1 21h8" stroke-width="2"/><path d="M16 22c-4 0-6-2-6-5 0-2 1-4 2-5 0 2 1 3 2 3 2-2 2-5 2-7 4 3 6 6 6 9 0 3-2 5-6 5Z" fill="#de642f" stroke="none"/></svg><span>防火區劃</span></div>
+<header id="mast"><div id="brand"><span class="zaLogo"><img src="./cases/tw119.png" alt="正安"></span><span>防火區劃</span></div>
 <nav aria-label="模型"><button id="unitTab" class="active">主題剖面</button><button id="schoolTab">16 層全棟</button><button id="boatTab">船舶分艙</button><button id="burnTab" aria-pressed="false">火災歷程</button><a href="cases/?case=wei" id="caseTab" aria-label="經典案例">經典案例</a></nav>
 <div id="utility"><button type="button" id="openPanel" title="模擬設定" aria-label="模擬設定" aria-controls="side" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 7h5m4 0h7M4 17h9m4 0h3M9 4v6h4V4ZM13 14v6h4v-6Z"/></svg><span>設定</span></button><button id="project" title="投影模式">投影</button></div></header>
 <main id="burnLab" aria-label="火災歷程與防火目標" hidden>
@@ -604,6 +642,15 @@ body.projector #burnLab{margin:0;border-radius:0;border:0}
 <div class="zoomStrip"><button type="button" id="orbitMinus" aria-label="縮小">−</button><span id="orbitScale">100%</span><button type="button" id="orbitPlus" aria-label="放大">＋</button></div><button type="button" id="orbitFront" title="正視" aria-label="正視" ><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16v14H4zM9 5v14M9 10h11"/></svg></button><button type="button" id="orbitHome" title="復位" aria-label="復位" ><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5M9 9h6v6H9z"/></svg></button><span id="orbitAngles" hidden></span><span id="orbitHint" hidden></span></div><div id="gateActions"><button id="leaveDemo" class="link" hidden>返回</button>
 <button class="link" id="returnFloor" hidden>回到全棟</button><button id="gateUndo" title="復原上一次圖上操作（⌘ / Ctrl + Z）" disabled aria-label="復原操作"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5 3 11l6 6M4 11h10c4 0 7 2 7 7"/></svg></button>
 </div></div><div id="number">起火位置</div><div id="tools"><button id="detailLink" hidden>放大看膨脹封堵</button><button id="setPoint" title="選起火點（I）">選起火點</button><button id="inkTab" title="切換單線圖（V）">單線圖</button><button id="solidTab" title="切換立體圖（V）">立體圖</button><select id="camera" aria-label="觀察角度"></select><select id="pairKind" aria-label="單圖或情境對照"></select></div></div>
+<div id="lessonOptions" hidden>
+<div id="heatViews" role="group" aria-label="裝修觀察方式" hidden><button id="viewSmoke">濃煙</button><button id="viewFlow">對流</button><button id="viewHeat">溫度圖</button></div>
+<div id="flowKey" hidden><b>↑ 熱氣上升、沿頂擴散</b><b>↓ 熱層加厚</b></div>
+<div id="heatLegend" hidden><span>估溫示意 °C</span><div class="scaleTemps"><span>20</span><span>150</span><span>300</span><span>450</span><span>≥600</span></div></div>
+<button id="thermalInfo" hidden title="查看熱移動與裝修法規">1.2 m 標線說明</button>
+<div id="ductViews" role="group" aria-label="風管用途" hidden><button id="ductAC">空調風管</button><button id="ductFire">消防排煙風管</button></div>
+<span id="ductKey" hidden></span>
+<div id="allDoors" role="group" aria-label="全棟所有門扇，含管道間維修門" hidden><span id="doorCount"></span><button id="openEveryDoor">全部開門</button><button id="closeEveryDoor">全部關門</button></div>
+</div>
 <div id="gateBar" hidden><p id="gateInfo" role="status" aria-live="polite"></p></div>
 <div id="stage"><div id="area"><figure><figcaption><span hidden id="capA">目前設定</span><span id="heatA" class="thermo" hidden></span><span class="smokeNow" id="smokeNowA" hidden></span></figcaption><div class="box" id="box"><canvas id="cv" aria-label="預設拖曳平移，選旋轉後拖曳轉動模型。可用滾輪或雙指縮放。點選圖中元件或標示切換狀態。"></canvas><div hidden aria-hidden="true" id="gateFocus" class="selectionBox"></div></div></figure>
 <figure id="ref" hidden><figcaption><span id="capB">對照情境</span><span id="heatB" class="thermo" hidden></span><span class="smokeNow" id="smokeNowB" hidden></span></figcaption><div class="box"><canvas id="cvB" aria-label="同步對照模型，可直接點選部位"></canvas><div hidden aria-hidden="true" id="gateFocusB" class="selectionBox"></div></div></figure></div>
@@ -697,4 +744,5 @@ body.projector #burnLab{margin:0;border-radius:0;border:0}
 </aside></div>
 <dialog id="modal"><div class="split closeRow"><h2 id="dialogTitle"></h2><button id="close">關閉</button></div><div id="dialogBody"></div></dialog><input type="file" id="reader" accept=".json,application/json" hidden>
 <noscript>這份教材需要用支援 JavaScript 的瀏覽器開啟。</noscript>
-<script src="classroom-07e24be6ec.js"></script></body></html>
+<div class="zaStrip" role="contentinfo"><a href="https://www.tw119.com.tw/" target="_blank" rel="noopener noreferrer" title="正安公共安全檢查股份有限公司"><span class="fullBrand">© 2026 正安公共安全檢查股份有限公司　TW119</span><span class="smallBrand">© 2026 正安 TW119</span></a><a href="https://www.tw119.com.tw/news.php?act=view&amp;id=110" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2h12l4 4v16H4zM7 8v2h9V8zm0 5v2h9v-2z" fill-rule="evenodd"/></svg>集合住宅懶人包</a><a href="https://page.line.me/119tw?openQrModal=true" target="_blank" rel="noopener noreferrer" aria-label="正安 LINE 官方帳號"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6 2 1 6 1 11c0 4.5 4.1 8 9.3 8.6l-.4 3c5-1.7 13.1-6.1 13.1-11.6C23 6 18 2 12 2Z"/></svg>LINE</a></div>
+<script src="classroom-a7ed7b8083.js"></script></body></html>

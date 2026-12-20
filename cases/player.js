@@ -1,6 +1,14 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const data={
+xizhi:{
+ tag:'臺灣汐止　東方科學園區 A 棟　｜　2001.05.12',
+ title:'低樓層火勢受控，管道間的火卻燒到 16 樓',
+ labels:['3F 起火','管道間延燒','16F 竄出','延燒至 26F'],at:[0,.32,.593,1],
+ caption:['A 棟 3 樓辦公室起火，火勢擴大，延燒至 5 樓時受到控制。','管道間內的管材與電纜仍在燃燒，火沿著垂直空間向上蔓延。','約 13 小時後，火從 16 樓管道間竄出，室內火勢擴大，玻璃帷幕破裂。','從 16 樓燒到 26 樓只約 2.5 小時。樓板邊緣的縫隙和窗外噴焰都是延燒路徑。'],
+ story:['民國 90 年 5 月 12 日凌晨，汐止東方科學園區 A 棟 3 樓辦公室起火。低樓層火勢約 2 小時受控，管道間內的火仍緩慢燃燒。建研所記載約 13 小時後，16 樓再度出現火勢。從 16 樓延燒至 26 樓約 2 小時 30 分鐘。','建研所指出管道間缺乏防火檢修門及貫穿部防火填塞，帷幕牆與樓板交接處也缺少防火構造。此例還涉及消防供水等因素。','圖中只呈現 A 棟地上 26 層。兩層剖面放大管道間、樓板邊緣與外窗。樓層事件依研究紀錄，設備位置、開口、火焰和分佈皆為示意。播放時間經壓縮，各段速度不等於真實延燒速度。'],
+ links:[['內政部建研所《帷幕牆防火性能基準與評估驗證之研究》第 28–29 頁','https://ws.moi.gov.tw/Download.ashx?n=Y29tcGxldGUucGRm&u=LzAwMS9VcGxvYWQvT2xkRmlsZV9BYnJpX0dvdi9yZXNlYXJjaC85MTMvMTQ0NzkyOTg5MjEucGRm#page=22'],['建研所研究摘要　16 樓至 26 樓','https://www.abri.gov.tw/News_Content_Table.aspx?n=807&s=38283'],['建研所《帷幕牆層間縫隙構造防火性能及設計構法之研究》','https://www.abri.gov.tw/News_Content_Table.aspx?n=807&s=39474']]},
+
 plant:{
  tag:'英國朗科恩　Bass Charrington 啤酒廠',
  title:'火沿大片屋頂蔓延，區劃牆保住了裝瓶區',
@@ -40,7 +48,7 @@ india:{
  links:[['印度內政部國會說明','https://www.pib.gov.in/newsite/erelcontent.aspx?lang=2&reg=48&relid=2599'],['印度最高法院判決','https://api.sci.gov.in/jonew/bosir/orderpdfold/847970.pdf#page=1']]}}
 const model=$('model'),ctx=model.getContext('2d',{alpha:false}),range=$('range'),A=window.FireMotion,params=new URLSearchParams(location.search),cache={},loaded={};
 let key='plant',detail=false,wall=true,walls=[false,true],fraction=0,speed=1,running=true,ready=false,order=0,last=0,paintAt=0,hold=0,loopID=0,prevMsg='',hiddenPause=false;
-const scene=()=>key==='plant'&&detail?'bass':key, duration=()=>scene()==='plant'?15:12;
+const scene=()=>key==='plant'&&detail?'bass':key, duration=()=>scene()==='xizhi'?20:scene()==='plant'?15:12;
 function asset(id){return cache[id]??=new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>{loaded[id]=i;resolve(i)};i.onerror=()=>{delete cache[id];reject(new Error(id))};i.src=window.plates?.[id]||id+'.webp'})}
 const walkers=document.createElement('canvas'),wc=walkers.getContext('2d',{alpha:false});walkers.width=1152;walkers.height=704;let lastWalk=-1;
 function walk(n){if(n!==lastWalk){wc.drawImage(loaded.india,0,0);if(n){let [off,...f]=walkTiles[n];for(let i=0;i<f.length;i++){let v=off+i,a=f[i];wc.drawImage(loaded.walk,(v%96)*32,(v/96|0)*32,32,32,(a%36)*32,(a/36|0)*32,32,32)}}lastWalk=n}return walkers}
@@ -58,7 +66,7 @@ function refresh(){
  $('wall').textContent=wall?'移除區劃牆':'恢復區劃牆';if(local)$('wall').textContent=wall?'牆頂留縫':'封閉牆頂';
  $('wall').setAttribute('aria-pressed',String(wall));$('wall').title=wall?'切換至假設情境':'回到完整分隔';
  $('aerial').setAttribute('aria-pressed',String(!local));$('detail').setAttribute('aria-pressed',String(local));
- $('mode').textContent=pair?'假設對照':brewer?(!wall?'假設情境':local?'局部示意':'全廠示意'):'歷程示意';
+ $('mode').textContent=pair?'假設對照':brewer?(!wall?'假設情境':local?'局部示意':'全廠示意'):k==='xizhi'?'時間壓縮':'歷程示意';
  $('ticks').replaceChildren();
  let captions=brewer?(local?['廠房分隔','屋頂延燒',wall?'擋住火勢':'煙穿過牆頂',wall?'裝瓶區保留':'鄰區受火']:wall?d.labels:['假設無牆','屋頂延燒','火勢跨區','火災後']):pair&&walls[0]&&walls[1]?['倉間起火','煙層形成','牆頂阻隔','火勢受限']:d.labels;
  captions.forEach((m,i)=>{let b=document.createElement('button');b.textContent=m;b.onclick=()=>seek(d.at[i]);$('ticks').append(b)})
@@ -66,7 +74,9 @@ function refresh(){
  model.style.cursor=pair||brewer?'pointer':'default';model.title=brewer?'點選區劃線切換牆體':pair?'點選左側或右側倉間來切換牆體':'點一下播放或暫停';prevMsg='';player()
 }
 function fit(){
- let [w,h]=A.SZ[scene()],b=$('stage').getBoundingClientRect(),s=Math.max(.001,Math.min(b.width/w,b.height/h)),r=Math.min(Math.max(1,window.devicePixelRatio||1),2.1,2260/(w*s));
+ let [w,h]=A.SZ[scene()],b=$('stage').getBoundingClientRect();
+ if(scene()==='xizhi'&&b.width<1.24*b.height){w=762;h=1190}
+ let s=Math.max(.001,Math.min(b.width/w,b.height/h)),r=Math.min(Math.max(1,window.devicePixelRatio||1),2.1,2260/(w*s));
  model.style.width=(s*w)+'px';model.style.height=(s*h)+'px';let ww=Math.max(2,Math.round(s*w*r)),hh=Math.max(2,Math.round(s*h*r));
  if(ww!==model.width||hh!==model.height){model.width=ww;model.height=hh}
  draw()
@@ -75,8 +85,8 @@ function draw(){
  if(!ready)return;let k=scene(),t=fraction*duration(),d=data[key],I=loaded;
  if(k==='india')I={...loaded,india:walk(A.indiaIndex(t))};
  A.draw(ctx,I,k,t,{wall,walls});range.value=fraction;range.style.setProperty('--fill',fraction*100+'%');
- let major=({plant:.458,bass:.474,glasgow:.405,wei:.445,chi:.441,india:.418})[k];
- let phase=fraction>=(k==='india'?.88:.91)?3:fraction>=major?2:fraction>=.18?1:0;
+ let major=({xizhi:.54,plant:.458,bass:.474,glasgow:.405,wei:.445,chi:.441,india:.418})[k];
+ let phase=fraction>=(k==='xizhi'?.932:k==='india'?.88:.91)?3:fraction>=major?2:fraction>=.18?1:0;
  let msg=(key==='plant'&&!wall?d.compare:k==='bass'?d.detail:d.caption)[phase]
  if(k==='bass'&&!wall)msg=['牆頂和上方構造間留有空隙。','上升的熱煙接近牆頂。','熱煙可能越過牆頂。','火勢也可能進入裝瓶區。'][phase]
  if(k==='glasgow'&&walls[0]===walls[1])msg=walls[0]?'兩道牆都已封至頂部。點選任一側可改變牆頂。':'兩道牆頂都有缺口。點選任一側可封閉牆頂。'
@@ -99,8 +109,8 @@ async function loadScene(id,keep=false,push=false){
  key=Object.hasOwn(data,id)?id:'wei';if(!keep){fraction=0;detail=false;wall=true;walls=[false,true];running=true;hold=0}
  const epoch=++order,ks=scene();ready=false;model.style.visibility='hidden';$('status').hidden=false;$('status').textContent='載入模型中…';$('message').textContent='';refresh();fit();
  if(push&&location.protocol!=='file:'){const u=new URL(location.href);u.searchParams.set('case',key);history.replaceState(null,'',u)}
- document.title=data[key].tag+'｜經典案例';
- const ids={plant:['plant','ruin','open','over','lost'],bass:['bs','bg'],glasgow:['gs','gg'],chi:['chi'],wei:['wei'],india:['india','walk']}[ks]
+ document.title=data[key].tag+'｜正安 TW119';
+ const ids={xizhi:[],plant:['plant','ruin','open','over','lost'],bass:['bs','bg'],glasgow:['gs','gg'],chi:['chi'],wei:['wei'],india:['india','walk']}[ks]
  try{await Promise.all([...ids,'fire','fog'].map(asset))}catch(e){if(epoch===order){$('status').textContent='模型未載入，請點此重試';$('status').onclick=()=>loadScene(key,true)}return}
  if(epoch!==order)return;ready=true;$('status').hidden=true;model.style.visibility='';fit();kick()
 }

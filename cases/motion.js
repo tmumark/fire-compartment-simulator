@@ -1,11 +1,13 @@
 /* Spatial teaching scenes. All timing is normalized for narration. */
 (function(root){
 'use strict';
-const NAVY='#11354a',TEAL='#006d65',RUST='#ae3612',W='#fff',INK='#34305a',SZ={wei:[825,564],chi:[710,463],india:[700,430],glasgow:[1390,548],plant:[1200,600],bass:[690,490]};
+const NAVY='#11354a',TEAL='#006d65',RUST='#ae3612',W='#fff',INK='#34305a',SZ={xizhi:[1250,620],wei:[825,564],chi:[710,463],india:[700,430],glasgow:[1390,548],plant:[1200,600],bass:[690,490]};
 const interp=(a,b,t)=>a+(b-a)*t,cl=(x)=>Math.max(0,Math.min(1,x)),S=(x,a=0,b=1)=>{let t=cl((x-a)/(b-a));return t*t*(3-2*t)},sin=Math.sin,cos=Math.cos;
 const indiaIndex=t=>Math.min(60,Math.round(Math.max(0,t-1.15)*6.3))
 function draw(c,I,key,t,opt={}){
- let [w,h]=SZ[key];t=Math.min(t,key==='plant'?15:12);
+ let [w,h]=SZ[key];const stacked=key==='xizhi'&&c.canvas.width<c.canvas.height;
+ if(stacked){w=762;h=1190}
+ t=Math.min(t,key==='xizhi'?20:key==='plant'?15:12);
  c.save();c.scale(c.canvas.width/w,c.canvas.height/h);c.fillStyle=W;c.fillRect(0,0,w,h);c.lineCap='round';c.lineJoin='round';c.textBaseline='middle';c.imageSmoothingEnabled=true;
  const mask=(pts,fn)=>{c.save();c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.clip();fn();c.restore()}
  function fade(a,fn){if(a<=0)return;c.save();c.globalAlpha*=cl(a);fn();c.restore()}
@@ -235,7 +237,7 @@ function aerial(){
  }
 }
 
- if(key==='plant')aerial();else if(key==='wei')wei();else if(key==='chi')chi();else if(key==='india')india();else if(key==='glasgow')pair();else{
+ if(key==='xizhi')root.xizhiScene(c,t,{stroke,mask,disc,text,lab,halo,flame,smoke,fade,S,cl,NAVY,TEAL,RUST,stacked});else if(key==='plant')aerial();else if(key==='wei')wei();else if(key==='chi')chi();else if(key==='india')india();else if(key==='glasgow')pair();else{
  let full=opt.wall!==false;bay(full,true)
  let msg=full?(t<2.75?'主廠房起火':t<5.8?'火沿屋頂隔熱層擴散':'區劃牆擋住火勢，裝瓶區得以保留'):(t<4.1?'假設牆頂留縫':t<8?'熱煙越過牆頂':'火勢可能延燒至裝瓶區')
  text(msg,345,465,23.5,full&&t>5.8?TEAL:RUST,'center')
