@@ -672,6 +672,32 @@ body:is(.big,.projector) .zaStrip a:first-child::before{display:block}
  #actionRow #heatLegend .scaleTemps{font-size:11px}
  #actionRow #doorCount{display:none}
 }
+/* Medium-width screens retain all functions. Only redundant text on
+   the named camera icons disappears as the temperature key appears. */
+@media(min-width:760px) and (max-width:1220px){
+ #actionRow:has(#heatLegend:not([hidden])) #orbitBar .modeStrip button span{display:none}
+ #actionRow:has(#heatLegend:not([hidden])) #orbitScale{display:none}
+ #work #actionRow:has(#heatLegend:not([hidden])){column-gap:7px}
+ #work #actionRow #heatLegend:not([hidden]) .scaleTemps:not(.relative){width:196px;font-size:11.5px}
+ #work #actionRow #heatViews button{padding-inline:.57em}
+}
+@media(min-width:760px) and (max-width:960px){
+ #actionRow #viewRail #orbitBar .modeStrip button{padding-inline:.38em}
+ #actionRow #tools button,#actionRow #allDoors button{padding-inline:.44em}
+ #work #actionRow:has(#heatLegend:not([hidden])) #thermalInfo{font-size:12px}
+}
+@media(min-width:1120px){
+ body.projector:has(#work:not([hidden]) #lessonOptions:not([hidden])) #mast{
+  position:absolute;inset:0 0 auto 0;height:37px;background:none;border:0;pointer-events:none;z-index:6;padding-inline:12px
+ }
+ body.projector:has(#work:not([hidden]) #lessonOptions:not([hidden])) #mast:before{max-width:18vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ body.projector #project{pointer-events:auto}
+ body.projector #work #actionRow:has(#lessonOptions:not([hidden])){min-height:37px;padding:2px 9vw 2px 20vw;justify-content:center}
+ body.projector #work #actionRow #ductKey{display:none}
+}
+#work #actionRow #lessonOptions #heatViews button[aria-pressed=true],#caseViews button[aria-pressed=true]{background:#006b68;color:#fff}
+#work #readBar #stairRule{font-variant-numeric:tabular-nums}
+#work #area:not(.lining) :is(#heatA,#heatB){display:none}
 
 </style></head>
 <body>
@@ -831,4 +857,4 @@ body:is(.big,.projector) .zaStrip a:first-child::before{display:block}
 <dialog id="modal"><div class="split closeRow"><h2 id="dialogTitle"></h2><button id="close">關閉</button></div><div id="dialogBody"></div></dialog><input type="file" id="reader" accept=".json,application/json" hidden>
 <noscript>這份教材需要用支援 JavaScript 的瀏覽器開啟。</noscript>
 <div class="zaStrip" role="contentinfo"><a href="https://www.tw119.com.tw/" target="_blank" rel="noopener noreferrer" title="正安公共安全檢查股份有限公司"><span class="fullBrand">© 2026 正安公共安全檢查股份有限公司　TW119</span><span class="smallBrand">© 2026 正安 TW119</span></a><a href="https://www.tw119.com.tw/news.php?act=view&amp;id=110" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2h12l4 4v16H4zM7 8v2h9V8zm0 5v2h9v-2z" fill-rule="evenodd"/></svg>集合住宅懶人包</a><a href="https://page.line.me/119tw?openQrModal=true" target="_blank" rel="noopener noreferrer" aria-label="正安 LINE 官方帳號"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6 2 1 6 1 11c0 4.5 4.1 8 9.3 8.6l-.4 3c5-1.7 13.1-6.1 13.1-11.6C23 6 18 2 12 2Z"/></svg>LINE</a></div>
-<script src="classroom-43e943e906.js"></script></body></html>
+<script src="classroom-1f28997e94.js"></script></body></html>

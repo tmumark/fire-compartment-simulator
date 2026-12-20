@@ -90,7 +90,7 @@ function draw(){
  if(k==='xizhi'||k==='wei'||k==='glasgow'){
    // Each side can also be used as a separate crop during a presentation.
    const narrow=model.width<model.height;
-   const regions=narrow?(k==='wei'?[[.5,.393,1,.55],[.5,.887,.76,.45]]:[[.5,.367,.75,.5],[.5,.861,.94,.5]]):
+   const regions=narrow?(k==='wei'?[[.5,.377,1,.55],[.5,.797,.68,.45]]:[[.5,.367,.75,.5],[.5,.861,.94,.5]]):
      k==='xizhi'?[[.203,.735,.397,1],[.702,.744,.603,1]]:
      k==='wei'?[[.321,.781,.641,1],[.829,.624,.35,1]]:[[.25,.743,.5,1],[.75,.743,.5,1]];
    for(let [x,y,w,h] of regions)lessonMark(model,brand,{x,y,w,h})
